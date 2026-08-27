@@ -9,6 +9,7 @@ import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
 import { useTheme } from '../context/ThemeContext';
+import { useAccessibility } from '../context/AccessibilityContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { supportedLanguages } from '../localization/i18n';
 import { PRESET_SWATCH } from '../theme/colors';
@@ -24,6 +25,7 @@ export const ProfileScreen: React.FC = () => {
   const { t, i18n } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { profile, setProfile } = useLocalStorage();
+  const { reduceMotion, setReduceMotion, reduceEffects, setReduceEffects } = useAccessibility();
 
   if (!profile) return null;
 
@@ -133,18 +135,12 @@ export const ProfileScreen: React.FC = () => {
 
           <View style={styles.settingRow}>
             <Text style={{ color: colors.textPrimary }}>{t('profile.reduceMotion')}</Text>
-            <Switch
-              value={profile.reduceMotion}
-              onValueChange={(value) => setProfile((prev) => (prev ? { ...prev, reduceMotion: value } : prev))}
-            />
+            <Switch value={reduceMotion} onValueChange={setReduceMotion} />
           </View>
 
           <View style={styles.settingRow}>
             <Text style={{ color: colors.textPrimary }}>{t('profile.reduceEffects')}</Text>
-            <Switch
-              value={profile.reduceEffects}
-              onValueChange={(value) => setProfile((prev) => (prev ? { ...prev, reduceEffects: value } : prev))}
-            />
+            <Switch value={reduceEffects} onValueChange={setReduceEffects} />
           </View>
 
           <View style={styles.settingRow}>

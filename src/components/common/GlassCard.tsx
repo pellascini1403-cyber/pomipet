@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View, ViewProps, ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useTheme } from '../../context/ThemeContext';
-import { useLocalStorage } from '../../context/LocalStorageContext';
+import { useAccessibility } from '../../context/AccessibilityContext';
 import { radii, glassShadow } from '../../theme/styles';
 
 interface GlassCardProps extends ViewProps {
@@ -20,8 +20,8 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   ...rest
 }) => {
   const { palette: colors } = useTheme();
-  const { profile } = useLocalStorage();
-  const effectiveIntensity = profile?.reduceEffects ? Math.min(intensity, 12) : intensity;
+  const { reduceEffects } = useAccessibility();
+  const effectiveIntensity = reduceEffects ? Math.min(intensity, 12) : intensity;
 
   return (
     <View

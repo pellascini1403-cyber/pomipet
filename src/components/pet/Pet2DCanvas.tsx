@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, G, Path } from 'react-native-svg';
 import { PetPresenceState } from '../../models/types';
-import { useLocalStorage } from '../../context/LocalStorageContext';
+import { useAccessibility } from '../../context/AccessibilityContext';
 
 type EarStyle = 'round' | 'pointy' | 'wings' | 'antenna';
 
@@ -123,8 +123,7 @@ interface Pet2DCanvasProps {
 }
 
 export const Pet2DCanvas: React.FC<Pet2DCanvasProps> = ({ species, state, size = 160 }) => {
-  const { profile } = useLocalStorage();
-  const reduceMotion = profile?.reduceMotion ?? false;
+  const { reduceMotion } = useAccessibility();
   const bounce = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
