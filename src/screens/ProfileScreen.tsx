@@ -20,7 +20,7 @@ const PRESETS: GlassThemePreset[] = ['lavender', 'rose', 'mint', 'peach'];
 const COACH_TONES: UserProfile['coachTone'][] = ['gentle', 'direct', 'playful'];
 
 export const ProfileScreen: React.FC = () => {
-  const { colors, preset, setPreset } = useTheme();
+  const { palette: colors, themePreset, setThemePreset } = useTheme();
   const { t, i18n } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { profile, setProfile } = useLocalStorage();
@@ -90,11 +90,11 @@ export const ProfileScreen: React.FC = () => {
             {PRESETS.map((value) => (
               <Pressable
                 key={value}
-                onPress={() => setPreset(value)}
+                onPress={() => setThemePreset(value)}
                 style={[
                   styles.presetChip,
                   {
-                    borderColor: preset === value ? colors.textPrimary : colors.glassBorder,
+                    borderColor: themePreset === value ? colors.textPrimary : colors.glassBorder,
                   },
                 ]}
               >

@@ -11,7 +11,7 @@ interface TopHeaderProps {
 }
 
 export const TopHeader: React.FC<TopHeaderProps> = ({ title, onBack, rightSlot }) => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const insets = useSafeAreaInsets();
 
   return (

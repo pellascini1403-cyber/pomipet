@@ -20,7 +20,7 @@ function lastSevenDays(): string[] {
 }
 
 export const StatsScreen: React.FC = () => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t } = useTranslation();
   const { habits, habitLogs, dailyStats } = useLocalStorage();
 

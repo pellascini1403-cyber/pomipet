@@ -22,7 +22,7 @@ const ICON_BY_TYPE: Record<ShopItem['type'], string> = {
 };
 
 export const ShopScreen: React.FC = () => {
-  const { colors, preset, setPreset } = useTheme();
+  const { palette: colors, themePreset, setThemePreset } = useTheme();
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { pet, setPet, profile, shopItems, ownedItemIds, setOwnedItemIds } = useLocalStorage();
@@ -42,7 +42,7 @@ export const ShopScreen: React.FC = () => {
       case 'pet':
         return pet.species === item.category;
       case 'theme':
-        return preset === item.category;
+        return themePreset === item.category;
       default:
         return false;
     }
@@ -70,7 +70,7 @@ export const ShopScreen: React.FC = () => {
     } else if (item.type === 'pet') {
       setPet((prev) => ({ ...prev, species: item.category, tier: item.tier }));
     } else if (item.type === 'theme') {
-      setPreset(item.category as GlassThemePreset);
+      setThemePreset(item.category as GlassThemePreset);
     }
   };
 

@@ -22,7 +22,7 @@ function generateUserId(): string {
 }
 
 export const OnboardingScreen: React.FC = () => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const { setPet, setProfile } = useLocalStorage();

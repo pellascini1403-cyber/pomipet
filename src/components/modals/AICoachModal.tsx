@@ -25,7 +25,7 @@ interface AICoachModalProps {
 }
 
 export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { pet, habits, profile } = useLocalStorage();

@@ -15,7 +15,7 @@ import { spacing, fontSizes } from '../theme/styles';
 const FEATURE_KEYS = ['paywall.featureCoach', 'paywall.featureThemes', 'paywall.featureStats'] as const;
 
 export const ProPaywallScreen: React.FC = () => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { setProfile } = useLocalStorage();

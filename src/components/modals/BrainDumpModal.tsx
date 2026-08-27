@@ -25,7 +25,7 @@ interface BrainDumpModalProps {
 }
 
 export const BrainDumpModal: React.FC<BrainDumpModalProps> = ({ visible, onClose }) => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { brainDump, setBrainDump, setHabits, profile } = useLocalStorage();

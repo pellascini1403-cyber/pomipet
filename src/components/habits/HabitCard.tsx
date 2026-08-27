@@ -18,7 +18,7 @@ interface HabitCardProps {
 }
 
 export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, onSkip, onPress }) => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t } = useTranslation();
   const completedToday = isDoneOn(logs, todayKey());
   const streak = computeStreak(logs);

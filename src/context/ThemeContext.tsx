@@ -1,35 +1,41 @@
-import React, { createContext, useContext, useMemo } from 'react';
-import { PRESET_PALETTES, ThemePalette } from '../theme/colors';
+import React, { createContext, useContext } from 'react';
 import { GlassThemePreset } from '../models/types';
+import { GlassPalettes } from '../theme/colors';
 import { useLocalStorage } from './LocalStorageContext';
 
 const DEFAULT_PRESET: GlassThemePreset = 'lavender';
 
-interface ThemeContextValue {
-  preset: GlassThemePreset;
-  colors: ThemePalette;
-  setPreset: (preset: GlassThemePreset) => void;
+interface ThemeContextType {
+  themePreset: GlassThemePreset;
+  setThemePreset: (preset: GlassThemePreset) => void;
+  palette: (typeof GlassPalettes)['lavender'];
 }
 
-const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { profile, setProfile } = useLocalStorage();
+  const themePreset = profile?.uiTheme ?? DEFAULT_PRESET;
 
-  const preset = profile?.uiTheme ?? DEFAULT_PRESET;
-  const colors = PRESET_PALETTES[preset];
-
-  const setPreset = (next: GlassThemePreset) => {
-    setProfile((prev) => (prev ? { ...prev, uiTheme: next } : prev));
+  const setThemePreset = (preset: GlassThemePreset) => {
+    setProfile((prev) => (prev ? { ...prev, uiTheme: preset } : prev));
   };
 
-  const value = useMemo(() => ({ preset, colors, setPreset }), [preset, colors]);
-
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider
+      value={{
+        themePreset,
+        setThemePreset,
+        palette: GlassPalettes[themePreset],
+      }}
+    >
+      {children}
+    </ThemeContext.Provider>
+  );
 };
 
-export const useTheme = (): ThemeContextValue => {
+export const useTheme = () => {
   const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error('useTheme must be used within a ThemeProvider');
+  if (!ctx) throw new Error('useTheme must be used within ThemeProvider');
   return ctx;
 };

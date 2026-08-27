@@ -31,7 +31,7 @@ const StatBar: React.FC<{ label: string; value: number; color: string; trackColo
 );
 
 export const HomeScreen: React.FC = () => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t } = useTranslation();
   const { pet, profile } = useLocalStorage();
   const { playWithPet } = usePet();

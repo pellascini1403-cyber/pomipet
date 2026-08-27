@@ -40,7 +40,7 @@ const TAB_ICONS: Record<keyof MainTabParamList, string> = {
 };
 
 const MainTabs: React.FC = () => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t } = useTranslation();
 
   return (

@@ -8,7 +8,7 @@ interface FloatingClockProps {
 }
 
 export const FloatingClock: React.FC<FloatingClockProps> = ({ label }) => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const [now, setNow] = useState(new Date());
 
   useEffect(() => {

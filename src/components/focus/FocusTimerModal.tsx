@@ -38,7 +38,7 @@ export const FocusTimerModal: React.FC<FocusTimerModalProps> = ({
   onClose,
   onComplete,
 }) => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t } = useTranslation();
   const { rewardFocusSession } = usePet();
   const { setDailyStats } = useLocalStorage();

@@ -19,7 +19,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   padded = true,
   ...rest
 }) => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { profile } = useLocalStorage();
   const effectiveIntensity = profile?.reduceEffects ? Math.min(intensity, 12) : intensity;
 

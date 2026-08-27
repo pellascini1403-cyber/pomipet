@@ -15,7 +15,7 @@ import { isDoneOn, todayKey } from '../utils/habitStats';
 import { spacing, fontSizes, radii } from '../theme/styles';
 
 export const HabitsScreen: React.FC = () => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t } = useTranslation();
   const { habits, setHabits, habitLogs, setHabitLogs, profile } = useLocalStorage();
   const { rewardHabitCompletion } = usePet();

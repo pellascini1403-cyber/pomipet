@@ -15,7 +15,7 @@ interface StartNowModalProps {
 }
 
 export const StartNowModal: React.FC<StartNowModalProps> = ({ visible, habit, onStart, onDismiss }) => {
-  const { colors } = useTheme();
+  const { palette: colors } = useTheme();
   const { t } = useTranslation();
 
   return (
