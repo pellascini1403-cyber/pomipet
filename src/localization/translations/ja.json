@@ -56,7 +56,11 @@
     "streak": "{{count}}日連続",
     "empty": "まだ習慣がありません。最初の習慣を追加しましょう！",
     "startNow": "今すぐ始めますか？",
-    "startNowSubtitle": "短いフォーカスセッションで弾みをつけましょう。"
+    "startNowSubtitle": "短いフォーカスセッションで弾みをつけましょう。",
+    "getReady": "準備して...",
+    "firstStepOnly": "最初の一歩だけ（残りは任意）：",
+    "defaultFirstStep": "深呼吸をして始めましょう。",
+    "didFirstStep": "最初の一歩をやりました！"
   },
   "shop": {
     "title": "ショップ",

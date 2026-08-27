@@ -56,7 +56,11 @@
     "streak": "{{count}} day streak",
     "empty": "No habits yet. Add your first one!",
     "startNow": "Start now?",
-    "startNowSubtitle": "A quick focus session helps you build momentum."
+    "startNowSubtitle": "A quick focus session helps you build momentum.",
+    "getReady": "Get ready...",
+    "firstStepOnly": "First step only (the rest is optional):",
+    "defaultFirstStep": "Take one deep breath and begin.",
+    "didFirstStep": "I did the first step!"
   },
   "shop": {
     "title": "Shop",

@@ -6,7 +6,6 @@ import { TopHeader } from '../components/common/TopHeader';
 import { GlassButton } from '../components/common/GlassButton';
 import { HabitCard } from '../components/habits/HabitCard';
 import { StartNowModal } from '../components/habits/StartNowModal';
-import { FocusTimerModal } from '../components/focus/FocusTimerModal';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
@@ -22,8 +21,7 @@ export const HabitsScreen: React.FC = () => {
   const [newHabitTitle, setNewHabitTitle] = useState('');
   const [newSmallestStep, setNewSmallestStep] = useState('');
   const [survivalModeEnabled, setSurvivalModeEnabled] = useState(false);
-  const [pendingStartHabit, setPendingStartHabit] = useState<Habit | undefined>();
-  const [focusHabitId, setFocusHabitId] = useState<string | undefined>();
+  const [pendingStartHabit, setPendingStartHabit] = useState<Habit | null>(null);
 
   const visibleHabits = habits.filter((habit) => habit.active);
   const logsFor = (habitId: string) => habitLogs.filter((log) => log.habitId === habitId);
@@ -57,11 +55,11 @@ export const HabitsScreen: React.FC = () => {
     });
   };
 
-  const completeHabit = (habit: Habit) => {
+  const completeHabit = (habit: Habit, usedSurvivalMode = false) => {
     const already = isDoneOn(logsFor(habit.habitId), todayKey());
     replaceTodayLog(
       habit.habitId,
-      already ? null : { habitId: habit.habitId, date: todayKey(), status: 'done', completedAt: Date.now(), usedSurvivalMode: false },
+      already ? null : { habitId: habit.habitId, date: todayKey(), status: 'done', completedAt: Date.now(), usedSurvivalMode },
     );
     if (!already) rewardHabitCompletion();
   };
@@ -118,28 +116,9 @@ export const HabitsScreen: React.FC = () => {
       <StartNowModal
         visible={Boolean(pendingStartHabit)}
         habit={pendingStartHabit}
-        onDismiss={() => setPendingStartHabit(undefined)}
-        onStart={() => {
-          if (pendingStartHabit) {
-            replaceTodayLog(pendingStartHabit.habitId, {
-              habitId: pendingStartHabit.habitId,
-              date: todayKey(),
-              status: 'started',
-              usedSurvivalMode: false,
-            });
-            setFocusHabitId(pendingStartHabit.habitId);
-          }
-          setPendingStartHabit(undefined);
-        }}
-      />
-
-      <FocusTimerModal
-        visible={Boolean(focusHabitId)}
-        habitId={focusHabitId}
-        onClose={() => setFocusHabitId(undefined)}
-        onComplete={(habitId) => {
-          const habit = habits.find((item) => item.habitId === habitId);
-          if (habit) completeHabit(habit);
+        onClose={() => setPendingStartHabit(null)}
+        onComplete={() => {
+          if (pendingStartHabit) completeHabit(pendingStartHabit, true);
         }}
       />
     </LinearGradient>

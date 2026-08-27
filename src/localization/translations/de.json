@@ -56,7 +56,11 @@
     "streak": "{{count}} Tage in Folge",
     "empty": "Noch keine Gewohnheiten. Füge die erste hinzu!",
     "startNow": "Jetzt starten?",
-    "startNowSubtitle": "Eine kurze Fokus-Sitzung hilft dir, Schwung zu holen."
+    "startNowSubtitle": "Eine kurze Fokus-Sitzung hilft dir, Schwung zu holen.",
+    "getReady": "Mach dich bereit...",
+    "firstStepOnly": "Nur der erste Schritt (der Rest ist optional):",
+    "defaultFirstStep": "Atme einmal tief durch und leg los.",
+    "didFirstStep": "Ich habe den ersten Schritt gemacht!"
   },
   "shop": {
     "title": "Shop",

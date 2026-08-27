@@ -56,7 +56,11 @@
     "streak": "Serie di {{count}} giorni",
     "empty": "Ancora nessuna abitudine. Aggiungi la prima!",
     "startNow": "Iniziare ora?",
-    "startNowSubtitle": "Una breve sessione di concentrazione ti aiuta a prendere slancio."
+    "startNowSubtitle": "Una breve sessione di concentrazione ti aiuta a prendere slancio.",
+    "getReady": "Preparati...",
+    "firstStepOnly": "Solo il primo passo (il resto è facoltativo):",
+    "defaultFirstStep": "Fai un respiro profondo e inizia.",
+    "didFirstStep": "Ho fatto il primo passo!"
   },
   "shop": {
     "title": "Negozio",

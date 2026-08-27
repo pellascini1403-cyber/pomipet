@@ -56,7 +56,11 @@
     "streak": "连续 {{count}} 天",
     "empty": "还没有习惯，添加第一个吧！",
     "startNow": "现在开始吗？",
-    "startNowSubtitle": "一次简短的专注练习能帮你积累动力。"
+    "startNowSubtitle": "一次简短的专注练习能帮你积累动力。",
+    "getReady": "准备好...",
+    "firstStepOnly": "只需第一步（其余为可选）：",
+    "defaultFirstStep": "深呼吸一下，开始吧。",
+    "didFirstStep": "我完成了第一步！"
   },
   "shop": {
     "title": "商店",

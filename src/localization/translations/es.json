@@ -56,7 +56,11 @@
     "streak": "Racha de {{count}} días",
     "empty": "Aún no hay hábitos. ¡Añade el primero!",
     "startNow": "¿Empezar ahora?",
-    "startNowSubtitle": "Una sesión de enfoque rápida te ayuda a tomar impulso."
+    "startNowSubtitle": "Una sesión de enfoque rápida te ayuda a tomar impulso.",
+    "getReady": "Prepárate...",
+    "firstStepOnly": "Solo el primer paso (el resto es opcional):",
+    "defaultFirstStep": "Respira hondo y comienza.",
+    "didFirstStep": "¡Hice el primer paso!"
   },
   "shop": {
     "title": "Tienda",

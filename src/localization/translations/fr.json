@@ -56,7 +56,11 @@
     "streak": "Série de {{count}} jours",
     "empty": "Pas encore d'habitudes. Ajoutez la première !",
     "startNow": "Commencer maintenant ?",
-    "startNowSubtitle": "Une courte session de concentration vous aide à prendre de l'élan."
+    "startNowSubtitle": "Une courte session de concentration vous aide à prendre de l'élan.",
+    "getReady": "Prépare-toi...",
+    "firstStepOnly": "Juste la première étape (le reste est facultatif) :",
+    "defaultFirstStep": "Prends une grande respiration et commence.",
+    "didFirstStep": "J'ai fait la première étape !"
   },
   "shop": {
     "title": "Boutique",
