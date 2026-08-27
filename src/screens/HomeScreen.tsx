@@ -114,7 +114,7 @@ export const HomeScreen: React.FC = () => {
 
         <View style={styles.petSection}>
           <Pressable onPress={playWithPet}>
-            <Pet2DCanvas species={pet.species} state={pet.state} />
+            <Pet2DCanvas species={pet.species} isSleeping={pet.state === 'asleep'} />
           </Pressable>
           <View style={styles.clockOverlay}>
             <FloatingClock label={stateLabel} />

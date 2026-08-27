@@ -76,7 +76,7 @@ export const OnboardingScreen: React.FC = () => {
       <GlassCard style={styles.card}>
         {step === 0 && (
           <>
-            <Pet2DCanvas species="sprout" state="awake" size={140} />
+            <Pet2DCanvas species="sprout" />
             <Text style={[styles.title, { color: colors.textPrimary }]}>{t('onboarding.welcomeTitle')}</Text>
             <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
               {t('onboarding.welcomeSubtitle')}
