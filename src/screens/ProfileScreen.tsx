@@ -11,7 +11,7 @@ import { GlassButton } from '../components/common/GlassButton';
 import { useTheme } from '../context/ThemeContext';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
-import { supportedLanguages } from '../localization/i18n';
+import { changeAppLanguage, supportedLanguages } from '../localization/i18n';
 import { PRESET_SWATCH } from '../theme/colors';
 import { RootStackParamList } from '../navigation/AppNavigator';
 import { GlassThemePreset, UserProfile } from '../models/types';
@@ -34,7 +34,7 @@ export const ProfileScreen: React.FC = () => {
     t(`profile.coachTone${value.charAt(0).toUpperCase()}${value.slice(1)}`);
 
   const changeLanguage = (lang: string) => {
-    i18n.changeLanguage(lang);
+    changeAppLanguage(lang);
     setProfile((prev) => (prev ? { ...prev, language: lang } : prev));
   };
 

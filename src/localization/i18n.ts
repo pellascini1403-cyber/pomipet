@@ -1,6 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import * as Localization from 'expo-localization';
+import { I18nManager } from 'react-native';
 
 import en from './translations/en.json';
 import es from './translations/es.json';
@@ -24,23 +24,26 @@ export const resources = {
   it: { translation: it },
   fr: { translation: fr },
   ar: { translation: ar },
-} as const;
+};
 
 export const supportedLanguages = Object.keys(resources);
 
-export const rtlLanguages = ['ar'];
-
-const deviceLanguage = Localization.getLocales()[0]?.languageCode ?? 'en';
-const initialLanguage = supportedLanguages.includes(deviceLanguage) ? deviceLanguage : 'en';
-
 i18n.use(initReactI18next).init({
   resources,
-  lng: initialLanguage,
+  lng: 'en',
   fallbackLng: 'en',
   interpolation: {
     escapeValue: false,
   },
-  compatibilityJSON: 'v3',
 });
+
+export const changeAppLanguage = (lang: string) => {
+  i18n.changeLanguage(lang);
+  const isRTL = lang === 'ar';
+  if (I18nManager.isRTL !== isRTL) {
+    I18nManager.allowRTL(isRTL);
+    I18nManager.forceRTL(isRTL);
+  }
+};
 
 export default i18n;
