@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../context/ThemeContext';
-import { spacing, fontSizes } from '../../theme/styles';
+import { spacing, fontSizes, fontFamily } from '../../theme/styles';
 
 interface TopHeaderProps {
   title: string;
@@ -54,5 +54,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: fontSizes.lg,
     fontWeight: '700',
+    fontFamily,
   },
 });

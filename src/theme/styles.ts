@@ -30,3 +30,7 @@ export const glassShadow = {
   shadowRadius: 20,
   elevation: 6,
 } as const;
+
+// Single-weight rounded font (see App.tsx useFonts); visual hierarchy comes
+// from size and color rather than weight since no bold instance is bundled.
+export const fontFamily = 'VarelaRound-Regular';

@@ -6,7 +6,7 @@ import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
-import { spacing, fontSizes, radii } from '../theme/styles';
+import { spacing, fontSizes, radii, fontFamily } from '../theme/styles';
 
 const DAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
@@ -131,6 +131,7 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: fontSizes.lg,
     fontWeight: '700',
+    fontFamily,
   },
   statLabel: {
     fontSize: fontSizes.xs,

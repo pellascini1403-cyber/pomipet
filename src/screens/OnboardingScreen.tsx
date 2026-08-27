@@ -8,7 +8,7 @@ import { GlassButton } from '../components/common/GlassButton';
 import { Pet2DCanvas } from '../components/pet/Pet2DCanvas';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
-import { spacing, fontSizes, radii } from '../theme/styles';
+import { spacing, fontSizes, radii, fontFamily } from '../theme/styles';
 
 export const OnboardingScreen: React.FC = () => {
   const { colors } = useTheme();
@@ -83,6 +83,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: fontSizes.lg,
     fontWeight: '700',
+    fontFamily,
     textAlign: 'center',
     marginTop: spacing.md,
     marginBottom: spacing.xs,

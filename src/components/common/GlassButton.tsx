@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { useTheme } from '../../context/ThemeContext';
-import { radii, spacing, fontSizes } from '../../theme/styles';
+import { radii, spacing, fontSizes, fontFamily } from '../../theme/styles';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
 
@@ -82,5 +82,6 @@ const styles = StyleSheet.create({
   label: {
     fontSize: fontSizes.md,
     fontWeight: '600',
+    fontFamily,
   },
 });

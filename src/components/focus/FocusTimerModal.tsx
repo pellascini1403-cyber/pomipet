@@ -7,7 +7,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { usePet } from '../../context/PetContext';
 import { useLocalStorage } from '../../context/LocalStorageContext';
 import { FocusSession } from '../../models/types';
-import { spacing, fontSizes, radii } from '../../theme/styles';
+import { spacing, fontSizes, radii, fontFamily } from '../../theme/styles';
 
 function todayKey(): string {
   return new Date().toISOString().slice(0, 10);
@@ -196,6 +196,7 @@ const styles = StyleSheet.create({
   timeText: {
     fontSize: fontSizes.xxl,
     fontWeight: '700',
+    fontFamily,
   },
   complete: {
     fontSize: fontSizes.md,
