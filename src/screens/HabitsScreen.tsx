@@ -89,7 +89,7 @@ export const HabitsScreen: React.FC = () => {
             onChangeText={setNewHabitTitle}
             onSubmitEditing={addHabit}
           />
-          <GlassButton label={t('habits.addHabit')} onPress={addHabit} />
+          <GlassButton title={t('habits.addHabit')} onPress={addHabit} primary />
         </View>
         <TextInput
           style={[styles.input, styles.secondaryInput, { color: colors.textPrimary, borderColor: colors.glassBorder }]}

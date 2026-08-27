@@ -81,7 +81,7 @@ export const OnboardingScreen: React.FC = () => {
             <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
               {t('onboarding.welcomeSubtitle')}
             </Text>
-            <GlassButton label={t('common.continue')} onPress={() => setStep(1)} style={styles.button} />
+            <GlassButton title={t('common.continue')} onPress={() => setStep(1)} primary style={styles.button} />
           </>
         )}
 
@@ -96,7 +96,7 @@ export const OnboardingScreen: React.FC = () => {
               onChangeText={setDisplayName}
               autoFocus
             />
-            <GlassButton label={t('common.continue')} onPress={() => setStep(2)} style={styles.button} />
+            <GlassButton title={t('common.continue')} onPress={() => setStep(2)} primary style={styles.button} />
           </>
         )}
 
@@ -129,7 +129,7 @@ export const OnboardingScreen: React.FC = () => {
               value={petName}
               onChangeText={setPetName}
             />
-            <GlassButton label={t('common.continue')} onPress={() => setStep(3)} style={styles.button} />
+            <GlassButton title={t('common.continue')} onPress={() => setStep(3)} primary style={styles.button} />
           </>
         )}
 
@@ -140,8 +140,8 @@ export const OnboardingScreen: React.FC = () => {
             <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
               {t('onboarding.locationSubtitle')}
             </Text>
-            <GlassButton label={t('onboarding.allowLocation')} onPress={requestLocation} style={styles.button} />
-            <GlassButton label={t('common.skip')} variant="ghost" onPress={() => setStep(4)} style={styles.button} />
+            <GlassButton title={t('onboarding.allowLocation')} onPress={requestLocation} primary style={styles.button} />
+            <GlassButton title={t('common.skip')} onPress={() => setStep(4)} style={styles.button} />
           </>
         )}
 
@@ -152,7 +152,7 @@ export const OnboardingScreen: React.FC = () => {
             <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
               {t('onboarding.notificationsSubtitle')}
             </Text>
-            <GlassButton label={t('onboarding.getStarted')} onPress={finish} style={styles.button} />
+            <GlassButton title={t('onboarding.getStarted')} onPress={finish} primary style={styles.button} />
           </>
         )}
       </GlassCard>

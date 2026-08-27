@@ -100,7 +100,7 @@ export const HomeScreen: React.FC = () => {
         {showMissedYouNudge && (
           <GlassCard style={styles.nudgeCard}>
             <Text style={[styles.nudgeText, { color: colors.textPrimary }]}>{t('common.missedYou')}</Text>
-            <GlassButton label={t('common.oneMinVersion')} onPress={startOneMinVersion} style={styles.nudgeButton} />
+            <GlassButton title={t('common.oneMinVersion')} onPress={startOneMinVersion} primary style={styles.nudgeButton} />
           </GlassCard>
         )}
 
@@ -132,18 +132,19 @@ export const HomeScreen: React.FC = () => {
         </GlassCard>
 
         <View style={styles.actions}>
-          <GlassButton icon="⏱️" label={t('common.focusTimer')} onPress={() => setShowFocus(true)} style={styles.actionButton} />
           <GlassButton
-            icon="🤖"
-            label={t('home.askCoach')}
-            variant="secondary"
+            title={`⏱️ ${t('common.focusTimer')}`}
+            onPress={() => setShowFocus(true)}
+            primary
+            style={styles.actionButton}
+          />
+          <GlassButton
+            title={`🤖 ${t('home.askCoach')}`}
             onPress={() => setShowCoach(true)}
             style={styles.actionButton}
           />
           <GlassButton
-            icon="🧠"
-            label={t('common.brainDump')}
-            variant="ghost"
+            title={`🧠 ${t('common.brainDump')}`}
             onPress={() => setShowBrainDump(true)}
             style={styles.actionButton}
           />

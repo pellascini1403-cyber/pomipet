@@ -92,14 +92,12 @@ export const BrainDumpModal: React.FC<BrainDumpModalProps> = ({ visible, onClose
               <Text style={{ color: colors.textPrimary, marginBottom: spacing.sm }}>{item.text}</Text>
               <View style={styles.entryActions}>
                 <GlassButton
-                  label={t('brainDump.convertToHabit')}
-                  variant="secondary"
+                  title={t('brainDump.convertToHabit')}
                   onPress={() => convertToHabit(item)}
                   style={styles.entryButton}
                 />
                 <GlassButton
-                  label={t('brainDump.markResolved')}
-                  variant="ghost"
+                  title={t('brainDump.markResolved')}
                   onPress={() => markResolved(item.id)}
                   style={styles.entryButton}
                 />
@@ -117,7 +115,7 @@ export const BrainDumpModal: React.FC<BrainDumpModalProps> = ({ visible, onClose
             onChangeText={setText}
             onSubmitEditing={addEntry}
           />
-          <GlassButton label={t('common.add')} onPress={addEntry} />
+          <GlassButton title={t('common.add')} onPress={addEntry} primary />
         </View>
       </KeyboardAvoidingView>
     </Modal>

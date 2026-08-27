@@ -91,14 +91,12 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
 
         <View style={styles.quickActions}>
           <GlassButton
-            label={t('coach.tinyStep')}
-            variant="secondary"
+            title={t('coach.tinyStep')}
             onPress={() => sendMessage(t('coach.tinyStep'))}
             style={styles.quickActionButton}
           />
           <GlassButton
-            label={t('coach.startFocus')}
-            variant="ghost"
+            title={t('coach.startFocus')}
             onPress={() => setShowFocus(true)}
             style={styles.quickActionButton}
           />
@@ -137,7 +135,7 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
             onChangeText={setInput}
             onSubmitEditing={() => sendMessage()}
           />
-          <GlassButton label={t('common.confirm')} onPress={() => sendMessage()} loading={isThinking} />
+          <GlassButton title={t('common.confirm')} onPress={() => sendMessage()} primary />
         </View>
       </KeyboardAvoidingView>
 

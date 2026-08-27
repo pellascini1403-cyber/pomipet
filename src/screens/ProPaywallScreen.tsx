@@ -41,16 +41,14 @@ export const ProPaywallScreen: React.FC = () => {
           ))}
         </GlassCard>
 
-        <GlassButton label={t('paywall.subscribe')} onPress={subscribe} style={styles.button} />
+        <GlassButton title={t('paywall.subscribe')} onPress={subscribe} primary style={styles.button} />
         <GlassButton
-          label={t('paywall.restore')}
-          variant="ghost"
+          title={t('paywall.restore')}
           onPress={() => navigation.goBack()}
           style={styles.button}
         />
         <GlassButton
-          label={t('paywall.maybeLater')}
-          variant="ghost"
+          title={t('paywall.maybeLater')}
           onPress={() => navigation.goBack()}
           style={styles.button}
         />

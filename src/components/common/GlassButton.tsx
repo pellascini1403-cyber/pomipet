@@ -1,87 +1,67 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  ViewStyle,
-} from 'react-native';
+import { TouchableOpacity, Text, StyleSheet, ViewStyle, TextStyle } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { useTheme } from '../../context/ThemeContext';
-import { radii, spacing, fontSizes, fontFamily } from '../../theme/styles';
-
-type Variant = 'primary' | 'secondary' | 'ghost';
+import { fontFamily } from '../../theme/styles';
+import { GlassCard } from './GlassCard';
 
 interface GlassButtonProps {
-  label: string;
+  title: string;
   onPress: () => void;
-  icon?: string;
-  variant?: Variant;
-  disabled?: boolean;
-  loading?: boolean;
   style?: ViewStyle;
+  textStyle?: TextStyle;
+  primary?: boolean;
 }
 
 export const GlassButton: React.FC<GlassButtonProps> = ({
-  label,
+  title,
   onPress,
-  icon,
-  variant = 'primary',
-  disabled,
-  loading,
   style,
+  textStyle,
+  primary = false,
 }) => {
-  const { palette: colors } = useTheme();
-
-  const backgroundColor =
-    variant === 'primary' ? colors.accent : variant === 'secondary' ? colors.accentSoft : 'transparent';
-  const textColor = variant === 'ghost' ? colors.textPrimary : colors.textInverse;
+  const { palette } = useTheme();
 
   const handlePress = () => {
-    if (disabled || loading) return;
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     onPress();
   };
 
   return (
-    <Pressable
-      onPress={handlePress}
-      disabled={disabled || loading}
-      style={({ pressed }) => [
-        styles.base,
-        { backgroundColor, borderColor: colors.glassBorder, opacity: disabled ? 0.5 : pressed ? 0.8 : 1 },
-        variant === 'ghost' && styles.ghostBorder,
-        style,
-      ]}
-    >
-      {loading ? (
-        <ActivityIndicator color={textColor} />
-      ) : (
-        <Text style={[styles.label, { color: textColor }]}>
-          {icon ? `${icon} ` : ''}
-          {label}
+    <TouchableOpacity onPress={handlePress} activeOpacity={0.8} style={style}>
+      <GlassCard
+        style={[
+          styles.btn,
+          primary && { backgroundColor: palette.accent, borderColor: 'rgba(255,255,255,0.7)' },
+        ]}
+      >
+        <Text
+          style={[
+            styles.text,
+            { color: primary ? '#FFFFFF' : palette.textPrimary },
+            textStyle,
+          ]}
+        >
+          {title}
         </Text>
-      )}
-    </Pressable>
+      </GlassCard>
+    </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
-  base: {
-    borderRadius: radii.round,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.lg,
+  btn: {
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'transparent',
+    paddingVertical: 14,
+    paddingHorizontal: 24,
+    borderRadius: 30,
+    minHeight: 48, // Accessibility target
   },
-  ghostBorder: {
-    borderWidth: 1,
-  },
-  label: {
-    fontSize: fontSizes.md,
+  text: {
+    fontSize: 16,
     fontWeight: '600',
+    letterSpacing: 0.3,
     fontFamily,
   },
 });

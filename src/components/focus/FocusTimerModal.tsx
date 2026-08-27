@@ -139,16 +139,17 @@ export const FocusTimerModal: React.FC<FocusTimerModalProps> = ({
             <Text style={[styles.complete, { color: colors.success }]}>{t('focusTimer.sessionComplete')}</Text>
           ) : (
             <View style={styles.actions}>
-              <GlassButton label={t('focusTimer.reset')} variant="ghost" onPress={reset} style={styles.actionButton} />
+              <GlassButton title={t('focusTimer.reset')} onPress={reset} style={styles.actionButton} />
               <GlassButton
-                label={isRunning ? t('focusTimer.pause') : t('focusTimer.resume')}
+                title={isRunning ? t('focusTimer.pause') : t('focusTimer.resume')}
                 onPress={() => setIsRunning((prev) => !prev)}
+                primary
                 style={styles.actionButton}
               />
             </View>
           )}
 
-          {isComplete && <GlassButton label={t('common.done')} onPress={onClose} style={styles.doneButton} />}
+          {isComplete && <GlassButton title={t('common.done')} onPress={onClose} primary style={styles.doneButton} />}
         </GlassCard>
       </View>
     </Modal>

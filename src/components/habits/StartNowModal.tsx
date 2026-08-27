@@ -28,8 +28,8 @@ export const StartNowModal: React.FC<StartNowModalProps> = ({ visible, habit, on
             {habit?.smallestNextStep || t('habits.startNowSubtitle')}
           </Text>
           <View style={styles.actions}>
-            <GlassButton label={t('common.skip')} variant="ghost" onPress={onDismiss} style={styles.actionButton} />
-            <GlassButton label={t('common.startNow')} onPress={onStart} style={styles.actionButton} />
+            <GlassButton title={t('common.skip')} onPress={onDismiss} style={styles.actionButton} />
+            <GlassButton title={t('common.startNow')} onPress={onStart} primary style={styles.actionButton} />
           </View>
         </GlassCard>
       </View>

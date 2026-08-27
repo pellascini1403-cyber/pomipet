@@ -102,16 +102,15 @@ export const ShopScreen: React.FC = () => {
               </Text>
               {owned ? (
                 <GlassButton
-                  label={equipped ? t('common.done') : t('shop.equip')}
-                  variant={equipped ? 'secondary' : 'ghost'}
+                  title={equipped ? t('common.done') : t('shop.equip')}
                   onPress={() => equipItem(item)}
                   style={styles.itemButton}
                 />
               ) : (
                 <GlassButton
-                  label={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} 🪙${item.tokenPrice}`}
+                  title={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} 🪙${item.tokenPrice}`}
                   onPress={() => buyItem(item)}
-                  disabled={!locked && profile.tokens < item.tokenPrice}
+                  primary
                   style={styles.itemButton}
                 />
               )}

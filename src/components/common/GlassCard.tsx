@@ -6,7 +6,7 @@ import { useAccessibility } from '../../context/AccessibilityContext';
 
 interface GlassCardProps {
   children: React.ReactNode;
-  style?: ViewStyle;
+  style?: ViewStyle | (ViewStyle | false | undefined)[];
   intensity?: number;
 }
 

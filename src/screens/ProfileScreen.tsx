@@ -150,7 +150,7 @@ export const ProfileScreen: React.FC = () => {
         </GlassCard>
 
         {profile.proStatus !== 'pro' && (
-          <GlassButton label={t('profile.goPro')} onPress={() => navigation.navigate('ProPaywall')} style={styles.proButton} />
+          <GlassButton title={t('profile.goPro')} onPress={() => navigation.navigate('ProPaywall')} primary style={styles.proButton} />
         )}
       </ScrollView>
     </LinearGradient>
