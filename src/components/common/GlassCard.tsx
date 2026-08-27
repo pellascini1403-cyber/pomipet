@@ -1,59 +1,61 @@
 import React from 'react';
-import { StyleSheet, View, ViewProps, ViewStyle } from 'react-native';
+import { View, StyleSheet, ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useTheme } from '../../context/ThemeContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
-import { radii, glassShadow } from '../../theme/styles';
 
-interface GlassCardProps extends ViewProps {
+interface GlassCardProps {
   children: React.ReactNode;
-  style?: ViewStyle | ViewStyle[];
+  style?: ViewStyle;
   intensity?: number;
-  padded?: boolean;
 }
 
-export const GlassCard: React.FC<GlassCardProps> = ({
-  children,
-  style,
-  intensity = 40,
-  padded = true,
-  ...rest
-}) => {
-  const { palette: colors } = useTheme();
+export const GlassCard: React.FC<GlassCardProps> = ({ children, style, intensity = 40 }) => {
+  const { palette } = useTheme();
   const { reduceEffects } = useAccessibility();
-  const effectiveIntensity = reduceEffects ? Math.min(intensity, 12) : intensity;
 
-  return (
-    <View
-      style={[
-        styles.wrapper,
-        { shadowColor: colors.shadow, borderColor: colors.glassBorder },
-        style,
-      ]}
-      {...rest}
-    >
-      <BlurView intensity={effectiveIntensity} tint="light" style={[StyleSheet.absoluteFill, styles.blur]} />
-      <View style={[styles.overlay, { backgroundColor: colors.glassBg }, padded && styles.padded]}>
+  if (reduceEffects) {
+    return (
+      <View
+        style={[
+          styles.solidFallback,
+          { backgroundColor: palette.glassBg, borderColor: palette.glassBorder },
+          style,
+        ]}
+      >
         {children}
       </View>
-    </View>
+    );
+  }
+
+  return (
+    <BlurView
+      intensity={intensity}
+      tint="light"
+      style={[
+        styles.glass,
+        {
+          borderColor: palette.glassBorder,
+          backgroundColor: palette.glassBg,
+        },
+        style,
+      ]}
+    >
+      {children}
+    </BlurView>
   );
 };
 
 const styles = StyleSheet.create({
-  wrapper: {
-    borderRadius: radii.lg,
-    borderWidth: 1,
+  glass: {
+    borderRadius: 24,
+    borderWidth: 1.5,
+    padding: 16,
     overflow: 'hidden',
-    ...glassShadow,
   },
-  blur: {
-    borderRadius: radii.lg,
-  },
-  overlay: {
-    borderRadius: radii.lg,
-  },
-  padded: {
+  solidFallback: {
+    borderRadius: 24,
+    borderWidth: 1.5,
     padding: 16,
   },
 });
