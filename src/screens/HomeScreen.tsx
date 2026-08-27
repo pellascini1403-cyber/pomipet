@@ -21,21 +21,6 @@ import { spacing, fontSizes, radii } from '../theme/styles';
 
 const SIMPLIFY_THRESHOLD = 3;
 
-const StatBar: React.FC<{ label: string; value: number; color: string; trackColor: string; textColor: string }> = ({
-  label,
-  value,
-  color,
-  trackColor,
-  textColor,
-}) => (
-  <View style={styles.statRow}>
-    <Text style={[styles.statLabel, { color: textColor }]}>{label}</Text>
-    <View style={[styles.statTrack, { backgroundColor: trackColor }]}>
-      <View style={[styles.statFill, { width: `${Math.round(value)}%`, backgroundColor: color }]} />
-    </View>
-  </View>
-);
-
 export const HomeScreen: React.FC = () => {
   const { palette: colors } = useTheme();
   const { t } = useTranslation();
@@ -91,11 +76,15 @@ export const HomeScreen: React.FC = () => {
         }
       />
       <ScrollView contentContainerStyle={styles.scroll}>
-        {activeHabits.length > 0 && (
-          <Text style={[styles.progressLine, { color: colors.textSecondary }]}>
-            {t('common.todayHabits', { done: doneToday, total: activeHabits.length })}
+        {/* Real-time clock & date */}
+        <GlassCard style={styles.clockCard}>
+          <Text style={[styles.clockText, { color: colors.textPrimary }]}>
+            {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </Text>
-        )}
+          <Text style={[styles.dateText, { color: colors.textSecondary }]}>
+            {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}
+          </Text>
+        </GlassCard>
 
         {showMissedYouNudge && (
           <GlassCard style={styles.nudgeCard}>
@@ -116,28 +105,32 @@ export const HomeScreen: React.FC = () => {
           <Pressable onPress={playWithPet}>
             <Pet2DCanvas species={pet.species} isSleeping={pet.state === 'asleep'} />
           </Pressable>
+          <Text style={[styles.petName, { color: colors.textPrimary }]}>{pet.name}</Text>
           <View style={styles.clockOverlay}>
             <FloatingClock label={stateLabel} />
           </View>
         </View>
 
-        <GlassCard style={styles.statsCard}>
-          <StatBar
-            label={t('home.energyLabel')}
-            value={pet.energy}
-            color={colors.accentSoft}
-            trackColor={colors.glassBorder}
-            textColor={colors.textPrimary}
-          />
+        {/* Combined energy + today's-progress status card */}
+        <GlassCard style={styles.statusCard}>
+          <View style={styles.row}>
+            <Text style={{ color: colors.textSecondary }}>{t('home.energyLabel')}</Text>
+            <Text style={{ color: colors.textPrimary, fontWeight: 'bold' }}>{Math.round(pet.energy)}%</Text>
+          </View>
+          <View style={[styles.barBg, { backgroundColor: colors.glassBorder }]}>
+            <View style={[styles.barFill, { width: `${Math.round(pet.energy)}%`, backgroundColor: colors.accent }]} />
+          </View>
+
+          {activeHabits.length > 0 && (
+            <Text style={[styles.neutralCounter, { color: colors.textPrimary }]}>
+              {t('common.todayHabits', { done: doneToday, total: activeHabits.length })}
+            </Text>
+          )}
         </GlassCard>
 
+        <GlassButton title={t('common.startNow')} primary onPress={() => setShowFocus(true)} style={styles.startBtn} />
+
         <View style={styles.actions}>
-          <GlassButton
-            title={`⏱️ ${t('common.focusTimer')}`}
-            onPress={() => setShowFocus(true)}
-            primary
-            style={styles.actionButton}
-          />
           <GlassButton
             title={`🤖 ${t('home.askCoach')}`}
             onPress={() => setShowCoach(true)}
@@ -172,6 +165,7 @@ const styles = StyleSheet.create({
   scroll: {
     padding: spacing.md,
     paddingBottom: spacing.xxl,
+    gap: spacing.md,
   },
   coinPill: {
     borderWidth: 1,
@@ -179,13 +173,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
   },
-  progressLine: {
+  clockCard: {
+    alignItems: 'center',
+    paddingVertical: spacing.md,
+  },
+  clockText: {
+    fontSize: 32,
+    fontWeight: 'bold',
+  },
+  dateText: {
     fontSize: fontSizes.sm,
-    textAlign: 'center',
-    marginBottom: spacing.sm,
   },
   nudgeCard: {
-    marginBottom: spacing.md,
     alignItems: 'center',
   },
   nudgeText: {
@@ -198,29 +197,38 @@ const styles = StyleSheet.create({
   },
   petSection: {
     alignItems: 'center',
-    marginBottom: spacing.lg,
+  },
+  petName: {
+    fontSize: fontSizes.lg,
+    fontWeight: '700',
+    marginTop: spacing.xs,
   },
   clockOverlay: {
     marginTop: spacing.sm,
   },
-  statsCard: {
-    marginBottom: spacing.lg,
+  statusCard: {
+    gap: spacing.sm,
   },
-  statRow: {
-    marginBottom: spacing.sm,
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
-  statLabel: {
-    fontSize: fontSizes.sm,
-    marginBottom: 4,
-  },
-  statTrack: {
-    height: 8,
-    borderRadius: radii.round,
+  barBg: {
+    height: 10,
+    borderRadius: 5,
     overflow: 'hidden',
   },
-  statFill: {
+  barFill: {
     height: '100%',
-    borderRadius: radii.round,
+    borderRadius: 5,
+  },
+  neutralCounter: {
+    fontSize: fontSizes.sm,
+    textAlign: 'center',
+    marginTop: spacing.xs,
+  },
+  startBtn: {
+    width: '100%',
   },
   actions: {
     gap: spacing.sm,
