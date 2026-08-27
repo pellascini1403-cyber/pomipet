@@ -12,7 +12,15 @@
     "no": "否",
     "delete": "删除",
     "add": "添加",
-    "coins": "代币"
+    "coins": "代币",
+    "startNow": "立即开始",
+    "oneMinVersion": "1分钟版本",
+    "noPressure": "不用有压力",
+    "todayHabits": "今天 {{total}} 项中已完成 {{done}} 项 — 不用有压力",
+    "brainDump": "清空思绪",
+    "focusTimer": "宠物专注",
+    "simplifyTo3": "今天任务有点多 — 简化到 3 项",
+    "missedYou": "你的宠物想你了！今天试试完成 1 个习惯吧？"
   },
   "onboarding": {
     "welcomeTitle": "认识你的新伙伴",
@@ -30,10 +38,9 @@
   },
   "home": {
     "greeting": "你好，{{name}}",
-    "startFocus": "开始专注",
     "askCoach": "咨询教练",
-    "brainDump": "清空思绪",
-    "energy": "精力"
+    "energyLabel": "精力",
+    "sleeping": "正在安睡..."
   },
   "pet": {
     "awake": "醒着",
@@ -101,11 +108,13 @@
     "reset": "重置",
     "sessionComplete": "专注得很棒！你的宠物为你感到骄傲。"
   },
-  "aiCoach": {
+  "coach": {
     "title": "AI 教练",
-    "placeholder": "寻求建议...",
+    "placeholder": "感到不知所措？写下你的想法...",
     "thinking": "思考中...",
-    "errorMessage": "出了点问题，请重试。"
+    "errorMessage": "出了点问题，请重试。",
+    "tinyStep": "给我一个小小的第一步",
+    "startFocus": "开始一次专注"
   },
   "brainDump": {
     "title": "清空思绪",

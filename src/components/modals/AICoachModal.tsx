@@ -13,6 +13,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GlassButton } from '../common/GlassButton';
+import { FocusTimerModal } from '../focus/FocusTimerModal';
 import { useTheme } from '../../context/ThemeContext';
 import { useLocalStorage } from '../../context/LocalStorageContext';
 import { getCoachReply } from '../../api/claude';
@@ -32,9 +33,10 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
   const [messages, setMessages] = useState<AICoachMessage[]>([]);
   const [input, setInput] = useState('');
   const [isThinking, setIsThinking] = useState(false);
+  const [showFocus, setShowFocus] = useState(false);
 
-  const sendMessage = async () => {
-    const trimmed = input.trim();
+  const sendMessage = async (overrideText?: string) => {
+    const trimmed = (overrideText ?? input).trim();
     if (!trimmed || isThinking) return;
 
     const userMessage: AICoachMessage = {
@@ -65,7 +67,7 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
         {
           id: `${Date.now()}-error`,
           role: 'assistant',
-          content: t('aiCoach.errorMessage'),
+          content: t('coach.errorMessage'),
           createdAt: new Date().toISOString(),
         },
       ]);
@@ -81,10 +83,25 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.header}>
-          <Text style={[styles.title, { color: colors.textPrimary }]}>{t('aiCoach.title')}</Text>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>{t('coach.title')}</Text>
           <Pressable onPress={onClose} hitSlop={12}>
             <Text style={[styles.close, { color: colors.textPrimary }]}>✕</Text>
           </Pressable>
+        </View>
+
+        <View style={styles.quickActions}>
+          <GlassButton
+            label={t('coach.tinyStep')}
+            variant="secondary"
+            onPress={() => sendMessage(t('coach.tinyStep'))}
+            style={styles.quickActionButton}
+          />
+          <GlassButton
+            label={t('coach.startFocus')}
+            variant="ghost"
+            onPress={() => setShowFocus(true)}
+            style={styles.quickActionButton}
+          />
         </View>
 
         <FlatList
@@ -108,21 +125,23 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
         />
 
         {isThinking && (
-          <Text style={[styles.thinking, { color: colors.textSecondary }]}>{t('aiCoach.thinking')}</Text>
+          <Text style={[styles.thinking, { color: colors.textSecondary }]}>{t('coach.thinking')}</Text>
         )}
 
         <View style={[styles.inputRow, { paddingBottom: insets.bottom + spacing.sm }]}>
           <TextInput
             style={[styles.input, { color: colors.textPrimary, borderColor: colors.glassBorder }]}
-            placeholder={t('aiCoach.placeholder') ?? undefined}
+            placeholder={t('coach.placeholder') ?? undefined}
             placeholderTextColor={colors.textSecondary}
             value={input}
             onChangeText={setInput}
-            onSubmitEditing={sendMessage}
+            onSubmitEditing={() => sendMessage()}
           />
-          <GlassButton label={t('common.confirm')} onPress={sendMessage} loading={isThinking} />
+          <GlassButton label={t('common.confirm')} onPress={() => sendMessage()} loading={isThinking} />
         </View>
       </KeyboardAvoidingView>
+
+      <FocusTimerModal visible={showFocus} onClose={() => setShowFocus(false)} />
     </Modal>
   );
 };
@@ -144,6 +163,15 @@ const styles = StyleSheet.create({
   },
   close: {
     fontSize: fontSizes.lg,
+  },
+  quickActions: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.sm,
+  },
+  quickActionButton: {
+    flex: 1,
   },
   list: {
     padding: spacing.md,

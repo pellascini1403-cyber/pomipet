@@ -12,7 +12,15 @@
     "no": "لا",
     "delete": "حذف",
     "add": "إضافة",
-    "coins": "رموز"
+    "coins": "رموز",
+    "startNow": "ابدأ الآن",
+    "oneMinVersion": "نسخة الدقيقة الواحدة",
+    "noPressure": "بلا ضغط",
+    "todayHabits": "{{done}} من {{total}} اليوم — بلا ضغط",
+    "brainDump": "تفريغ الأفكار",
+    "focusTimer": "تركيز مع الحيوان الأليف",
+    "simplifyTo3": "اليوم مزدحم — بسّطه إلى 3",
+    "missedYou": "اشتاق إليك حيوانك الأليف! هل نجرب عادة واحدة اليوم؟"
   },
   "onboarding": {
     "welcomeTitle": "تعرّف على رفيقك الجديد",
@@ -30,10 +38,9 @@
   },
   "home": {
     "greeting": "مرحبًا، {{name}}",
-    "startFocus": "بدء التركيز",
     "askCoach": "اسأل المدرّب",
-    "brainDump": "تفريغ الأفكار",
-    "energy": "الطاقة"
+    "energyLabel": "الطاقة",
+    "sleeping": "ينام بهدوء..."
   },
   "pet": {
     "awake": "مستيقظ",
@@ -101,11 +108,13 @@
     "reset": "إعادة تعيين",
     "sessionComplete": "تركيز رائع! حيوانك الأليف فخور بك."
   },
-  "aiCoach": {
+  "coach": {
     "title": "المدرّب الذكي",
-    "placeholder": "اطلب نصيحة...",
+    "placeholder": "تشعر بالإرهاق؟ اكتب ما يدور في ذهنك...",
     "thinking": "يفكّر...",
-    "errorMessage": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+    "errorMessage": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "tinyStep": "أعطني خطوة صغيرة جدًا",
+    "startFocus": "بدء جلسة تركيز"
   },
   "brainDump": {
     "title": "تفريغ الأفكار",

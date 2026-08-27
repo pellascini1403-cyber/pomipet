@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
+import { useNavigation } from '@react-navigation/native';
+import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
@@ -13,7 +15,11 @@ import { BrainDumpModal } from '../components/modals/BrainDumpModal';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
+import { MainTabParamList } from '../navigation/AppNavigator';
+import { isDoneOn, todayKey } from '../utils/habitStats';
 import { spacing, fontSizes, radii } from '../theme/styles';
+
+const SIMPLIFY_THRESHOLD = 3;
 
 const StatBar: React.FC<{ label: string; value: number; color: string; trackColor: string; textColor: string }> = ({
   label,
@@ -33,16 +39,46 @@ const StatBar: React.FC<{ label: string; value: number; color: string; trackColo
 export const HomeScreen: React.FC = () => {
   const { palette: colors } = useTheme();
   const { t } = useTranslation();
-  const { pet, profile } = useLocalStorage();
-  const { playWithPet } = usePet();
+  const navigation = useNavigation<BottomTabNavigationProp<MainTabParamList>>();
+  const { pet, profile, habits, habitLogs, setHabitLogs } = useLocalStorage();
+  const { playWithPet, rewardHabitCompletion } = usePet();
   const [showFocus, setShowFocus] = useState(false);
   const [showCoach, setShowCoach] = useState(false);
   const [showBrainDump, setShowBrainDump] = useState(false);
+  const [oneMinHabitId, setOneMinHabitId] = useState<string | undefined>();
 
   if (!profile) return null;
 
-  const stateLabel =
-    pet.state === 'awake' ? t('pet.awake') : pet.state === 'asleep' ? t('pet.asleep') : t('pet.missingYou');
+  const stateLabel = pet.state === 'awake' ? t('pet.awake') : pet.state === 'asleep' ? t('home.sleeping') : t('pet.missingYou');
+
+  const activeHabits = habits.filter((h) => h.active);
+  const doneToday = activeHabits.filter((h) =>
+    isDoneOn(
+      habitLogs.filter((log) => log.habitId === h.habitId),
+      todayKey(),
+    ),
+  ).length;
+
+  const showMissedYouNudge = pet.state === 'missing-you' && activeHabits.length > 0;
+  const showSimplifyNudge = !showMissedYouNudge && activeHabits.length > SIMPLIFY_THRESHOLD;
+
+  const startOneMinVersion = () => {
+    const target = activeHabits[0];
+    if (target) setOneMinHabitId(target.habitId);
+  };
+
+  const completeOneMinVersion = (habitId?: string) => {
+    if (!habitId) return;
+    const today = todayKey();
+    setHabitLogs((prev) => {
+      const withoutToday = prev.filter((log) => !(log.habitId === habitId && log.date === today));
+      return [
+        ...withoutToday,
+        { logId: `${Date.now()}`, habitId, date: today, status: 'done', completedAt: Date.now(), usedSurvivalMode: true },
+      ];
+    });
+    rewardHabitCompletion();
+  };
 
   return (
     <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
@@ -55,6 +91,27 @@ export const HomeScreen: React.FC = () => {
         }
       />
       <ScrollView contentContainerStyle={styles.scroll}>
+        {activeHabits.length > 0 && (
+          <Text style={[styles.progressLine, { color: colors.textSecondary }]}>
+            {t('common.todayHabits', { done: doneToday, total: activeHabits.length })}
+          </Text>
+        )}
+
+        {showMissedYouNudge && (
+          <GlassCard style={styles.nudgeCard}>
+            <Text style={[styles.nudgeText, { color: colors.textPrimary }]}>{t('common.missedYou')}</Text>
+            <GlassButton label={t('common.oneMinVersion')} onPress={startOneMinVersion} style={styles.nudgeButton} />
+          </GlassCard>
+        )}
+
+        {showSimplifyNudge && (
+          <Pressable onPress={() => navigation.navigate('Habits')}>
+            <GlassCard style={styles.nudgeCard}>
+              <Text style={[styles.nudgeText, { color: colors.textPrimary }]}>{t('common.simplifyTo3')}</Text>
+            </GlassCard>
+          </Pressable>
+        )}
+
         <View style={styles.petSection}>
           <Pressable onPress={playWithPet}>
             <Pet2DCanvas species={pet.species} state={pet.state} />
@@ -66,7 +123,7 @@ export const HomeScreen: React.FC = () => {
 
         <GlassCard style={styles.statsCard}>
           <StatBar
-            label={t('home.energy')}
+            label={t('home.energyLabel')}
             value={pet.energy}
             color={colors.accentSoft}
             trackColor={colors.glassBorder}
@@ -75,7 +132,7 @@ export const HomeScreen: React.FC = () => {
         </GlassCard>
 
         <View style={styles.actions}>
-          <GlassButton icon="⏱️" label={t('home.startFocus')} onPress={() => setShowFocus(true)} style={styles.actionButton} />
+          <GlassButton icon="⏱️" label={t('common.focusTimer')} onPress={() => setShowFocus(true)} style={styles.actionButton} />
           <GlassButton
             icon="🤖"
             label={t('home.askCoach')}
@@ -85,7 +142,7 @@ export const HomeScreen: React.FC = () => {
           />
           <GlassButton
             icon="🧠"
-            label={t('home.brainDump')}
+            label={t('common.brainDump')}
             variant="ghost"
             onPress={() => setShowBrainDump(true)}
             style={styles.actionButton}
@@ -96,6 +153,13 @@ export const HomeScreen: React.FC = () => {
       <FocusTimerModal visible={showFocus} onClose={() => setShowFocus(false)} />
       <AICoachModal visible={showCoach} onClose={() => setShowCoach(false)} />
       <BrainDumpModal visible={showBrainDump} onClose={() => setShowBrainDump(false)} />
+      <FocusTimerModal
+        visible={Boolean(oneMinHabitId)}
+        durationMinutes={1}
+        habitId={oneMinHabitId}
+        onClose={() => setOneMinHabitId(undefined)}
+        onComplete={completeOneMinVersion}
+      />
     </LinearGradient>
   );
 };
@@ -113,6 +177,23 @@ const styles = StyleSheet.create({
     borderRadius: radii.round,
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
+  },
+  progressLine: {
+    fontSize: fontSizes.sm,
+    textAlign: 'center',
+    marginBottom: spacing.sm,
+  },
+  nudgeCard: {
+    marginBottom: spacing.md,
+    alignItems: 'center',
+  },
+  nudgeText: {
+    fontSize: fontSizes.sm,
+    textAlign: 'center',
+    marginBottom: spacing.sm,
+  },
+  nudgeButton: {
+    width: '100%',
   },
   petSection: {
     alignItems: 'center',

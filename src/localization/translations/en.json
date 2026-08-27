@@ -12,7 +12,15 @@
     "no": "No",
     "delete": "Delete",
     "add": "Add",
-    "coins": "Tokens"
+    "coins": "Tokens",
+    "startNow": "Start Now",
+    "oneMinVersion": "1-Min Version",
+    "noPressure": "no pressure",
+    "todayHabits": "{{done}} of {{total}} today — no pressure",
+    "brainDump": "Brain Dump",
+    "focusTimer": "Pet Focus",
+    "simplifyTo3": "It's a lot today — simplify to 3",
+    "missedYou": "Your pet missed you! Shall we try 1 habit today?"
   },
   "onboarding": {
     "welcomeTitle": "Meet your new companion",
@@ -30,10 +38,9 @@
   },
   "home": {
     "greeting": "Hi, {{name}}",
-    "startFocus": "Start focus",
     "askCoach": "Ask coach",
-    "brainDump": "Brain dump",
-    "energy": "Energy"
+    "energyLabel": "Energy",
+    "sleeping": "Sleeping softly..."
   },
   "pet": {
     "awake": "Awake",
@@ -101,11 +108,13 @@
     "reset": "Reset",
     "sessionComplete": "Great focus! Your pet is proud of you."
   },
-  "aiCoach": {
+  "coach": {
     "title": "AI Coach",
-    "placeholder": "Ask for advice...",
+    "placeholder": "Feeling overwhelmed? Type what's on your mind...",
     "thinking": "Thinking...",
-    "errorMessage": "Something went wrong. Please try again."
+    "errorMessage": "Something went wrong. Please try again.",
+    "tinyStep": "Give me one tiny step",
+    "startFocus": "Start a Focus session"
   },
   "brainDump": {
     "title": "Brain dump",

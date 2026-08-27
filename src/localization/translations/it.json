@@ -12,7 +12,15 @@
     "no": "No",
     "delete": "Elimina",
     "add": "Aggiungi",
-    "coins": "Gettoni"
+    "coins": "Gettoni",
+    "startNow": "Inizia ora",
+    "oneMinVersion": "Versione da 1 min",
+    "noPressure": "senza pressione",
+    "todayHabits": "{{done}} di {{total}} oggi — senza pressione",
+    "brainDump": "Svuota la mente",
+    "focusTimer": "Focus con il pet",
+    "simplifyTo3": "Oggi è tanto — semplifica a 3",
+    "missedYou": "Il tuo pet sente la tua mancanza! Proviamo 1 abitudine oggi?"
   },
   "onboarding": {
     "welcomeTitle": "Incontra il tuo nuovo compagno",
@@ -30,10 +38,9 @@
   },
   "home": {
     "greeting": "Ciao, {{name}}",
-    "startFocus": "Avvia concentrazione",
     "askCoach": "Chiedi al coach",
-    "brainDump": "Svuota la mente",
-    "energy": "Energia"
+    "energyLabel": "Energia",
+    "sleeping": "Dorme serenamente..."
   },
   "pet": {
     "awake": "Sveglio",
@@ -101,11 +108,13 @@
     "reset": "Reimposta",
     "sessionComplete": "Ottima concentrazione! Il tuo pet è fiero di te."
   },
-  "aiCoach": {
+  "coach": {
     "title": "Coach IA",
-    "placeholder": "Chiedi un consiglio...",
+    "placeholder": "Ti senti sopraffatto? Scrivi cosa hai in mente...",
     "thinking": "Sto pensando...",
-    "errorMessage": "Qualcosa è andato storto. Riprova."
+    "errorMessage": "Qualcosa è andato storto. Riprova.",
+    "tinyStep": "Dammi un piccolissimo passo",
+    "startFocus": "Avvia una sessione di concentrazione"
   },
   "brainDump": {
     "title": "Svuota la mente",

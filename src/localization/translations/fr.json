@@ -12,7 +12,15 @@
     "no": "Non",
     "delete": "Supprimer",
     "add": "Ajouter",
-    "coins": "Jetons"
+    "coins": "Jetons",
+    "startNow": "Commencer maintenant",
+    "oneMinVersion": "Version 1 min",
+    "noPressure": "sans pression",
+    "todayHabits": "{{done}} sur {{total}} aujourd'hui — sans pression",
+    "brainDump": "Vider son esprit",
+    "focusTimer": "Focus compagnon",
+    "simplifyTo3": "C'est beaucoup aujourd'hui — simplifions à 3",
+    "missedYou": "Votre compagnon s'est ennuyé de vous ! On essaie 1 habitude aujourd'hui ?"
   },
   "onboarding": {
     "welcomeTitle": "Rencontrez votre nouveau compagnon",
@@ -30,10 +38,9 @@
   },
   "home": {
     "greeting": "Salut, {{name}}",
-    "startFocus": "Démarrer la concentration",
     "askCoach": "Demander au coach",
-    "brainDump": "Vider son esprit",
-    "energy": "Énergie"
+    "energyLabel": "Énergie",
+    "sleeping": "Dort paisiblement..."
   },
   "pet": {
     "awake": "Éveillé",
@@ -101,11 +108,13 @@
     "reset": "Réinitialiser",
     "sessionComplete": "Belle concentration ! Votre animal est fier de vous."
   },
-  "aiCoach": {
+  "coach": {
     "title": "Coach IA",
-    "placeholder": "Demandez un conseil...",
+    "placeholder": "Vous vous sentez dépassé ? Écrivez ce qui vous préoccupe...",
     "thinking": "Réflexion...",
-    "errorMessage": "Une erreur est survenue. Veuillez réessayer."
+    "errorMessage": "Une erreur est survenue. Veuillez réessayer.",
+    "tinyStep": "Donne-moi une toute petite étape",
+    "startFocus": "Démarrer une session de concentration"
   },
   "brainDump": {
     "title": "Vider son esprit",

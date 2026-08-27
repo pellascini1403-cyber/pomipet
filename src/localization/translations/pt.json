@@ -12,7 +12,15 @@
     "no": "Não",
     "delete": "Excluir",
     "add": "Adicionar",
-    "coins": "Fichas"
+    "coins": "Fichas",
+    "startNow": "Começar agora",
+    "oneMinVersion": "Versão de 1 min",
+    "noPressure": "sem pressão",
+    "todayHabits": "{{done}} de {{total}} hoje — sem pressão",
+    "brainDump": "Esvaziar mente",
+    "focusTimer": "Foco do bichinho",
+    "simplifyTo3": "Hoje está puxado — simplifique para 3",
+    "missedYou": "Seu bichinho sentiu sua falta! Vamos tentar 1 hábito hoje?"
   },
   "onboarding": {
     "welcomeTitle": "Conheça seu novo companheiro",
@@ -30,10 +38,9 @@
   },
   "home": {
     "greeting": "Olá, {{name}}",
-    "startFocus": "Iniciar foco",
     "askCoach": "Perguntar ao coach",
-    "brainDump": "Esvaziar a mente",
-    "energy": "Energia"
+    "energyLabel": "Energia",
+    "sleeping": "Dormindo tranquilamente..."
   },
   "pet": {
     "awake": "Acordado",
@@ -101,11 +108,13 @@
     "reset": "Reiniciar",
     "sessionComplete": "Ótimo foco! Seu bichinho está orgulhoso de você."
   },
-  "aiCoach": {
+  "coach": {
     "title": "Coach de IA",
-    "placeholder": "Peça um conselho...",
+    "placeholder": "Se sentindo sobrecarregado? Escreva o que está pensando...",
     "thinking": "Pensando...",
-    "errorMessage": "Algo deu errado. Tente novamente."
+    "errorMessage": "Algo deu errado. Tente novamente.",
+    "tinyStep": "Me dê um passo bem pequeno",
+    "startFocus": "Iniciar uma sessão de foco"
   },
   "brainDump": {
     "title": "Esvaziar a mente",

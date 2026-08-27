@@ -12,7 +12,15 @@
     "no": "No",
     "delete": "Eliminar",
     "add": "Añadir",
-    "coins": "Fichas"
+    "coins": "Fichas",
+    "startNow": "Empezar ahora",
+    "oneMinVersion": "Versión de 1 min",
+    "noPressure": "sin presión",
+    "todayHabits": "{{done}} de {{total}} hoy — sin presión",
+    "brainDump": "Vaciar mente",
+    "focusTimer": "Enfoque de mascota",
+    "simplifyTo3": "Hoy es mucho — simplifica a 3",
+    "missedYou": "¡Tu mascota te extrañó! ¿Probamos un hábito hoy?"
   },
   "onboarding": {
     "welcomeTitle": "Conoce a tu nueva mascota",
@@ -30,10 +38,9 @@
   },
   "home": {
     "greeting": "Hola, {{name}}",
-    "startFocus": "Iniciar enfoque",
     "askCoach": "Preguntar al coach",
-    "brainDump": "Vaciar mente",
-    "energy": "Energía"
+    "energyLabel": "Energía",
+    "sleeping": "Durmiendo plácidamente..."
   },
   "pet": {
     "awake": "Despierto",
@@ -101,11 +108,13 @@
     "reset": "Reiniciar",
     "sessionComplete": "¡Gran enfoque! Tu mascota está orgullosa de ti."
   },
-  "aiCoach": {
+  "coach": {
     "title": "Coach de IA",
-    "placeholder": "Pide un consejo...",
+    "placeholder": "¿Te sientes abrumado? Escribe lo que tienes en mente...",
     "thinking": "Pensando...",
-    "errorMessage": "Algo salió mal. Inténtalo de nuevo."
+    "errorMessage": "Algo salió mal. Inténtalo de nuevo.",
+    "tinyStep": "Dame un paso pequeñito",
+    "startFocus": "Iniciar una sesión de enfoque"
   },
   "brainDump": {
     "title": "Vaciar mente",

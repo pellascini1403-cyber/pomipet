@@ -12,7 +12,15 @@
     "no": "Nein",
     "delete": "Löschen",
     "add": "Hinzufügen",
-    "coins": "Token"
+    "coins": "Token",
+    "startNow": "Jetzt starten",
+    "oneMinVersion": "1-Min-Version",
+    "noPressure": "kein Druck",
+    "todayHabits": "{{done}} von {{total}} heute — kein Druck",
+    "brainDump": "Gedanken loswerden",
+    "focusTimer": "Haustier-Fokus",
+    "simplifyTo3": "Heute ist viel los — auf 3 vereinfachen",
+    "missedYou": "Dein Haustier hat dich vermisst! Sollen wir heute 1 Gewohnheit versuchen?"
   },
   "onboarding": {
     "welcomeTitle": "Lerne deinen neuen Begleiter kennen",
@@ -30,10 +38,9 @@
   },
   "home": {
     "greeting": "Hallo, {{name}}",
-    "startFocus": "Fokus starten",
     "askCoach": "Coach fragen",
-    "brainDump": "Gedanken loswerden",
-    "energy": "Energie"
+    "energyLabel": "Energie",
+    "sleeping": "Schläft friedlich..."
   },
   "pet": {
     "awake": "Wach",
@@ -101,11 +108,13 @@
     "reset": "Zurücksetzen",
     "sessionComplete": "Toller Fokus! Dein Haustier ist stolz auf dich."
   },
-  "aiCoach": {
+  "coach": {
     "title": "KI-Coach",
-    "placeholder": "Frag nach Rat...",
+    "placeholder": "Fühlst du dich überfordert? Schreib, was dich beschäftigt...",
     "thinking": "Denkt nach...",
-    "errorMessage": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    "errorMessage": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "tinyStep": "Gib mir einen winzigen Schritt",
+    "startFocus": "Eine Fokus-Sitzung starten"
   },
   "brainDump": {
     "title": "Gedanken loswerden",
