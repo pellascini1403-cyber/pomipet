@@ -1,0 +1,104 @@
+{
+  "common": {
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "done": "Готово",
+    "continue": "Продолжить",
+    "close": "Закрыть",
+    "start": "Начать",
+    "skip": "Пропустить",
+    "confirm": "Подтвердить",
+    "yes": "Да",
+    "no": "Нет",
+    "delete": "Удалить",
+    "add": "Добавить",
+    "coins": "Монеты"
+  },
+  "onboarding": {
+    "welcomeTitle": "Познакомьтесь со своим питомцем",
+    "welcomeSubtitle": "Формируйте привычки вместе и наблюдайте, как растёт ваш питомец.",
+    "namePetTitle": "Дайте имя питомцу",
+    "namePetPlaceholder": "Придумайте имя",
+    "notificationsTitle": "Не сбивайтесь с пути",
+    "notificationsSubtitle": "Разрешите напоминания, чтобы питомец никогда не голодал.",
+    "allowNotifications": "Разрешить уведомления",
+    "getStarted": "Начать"
+  },
+  "home": {
+    "greeting": "Привет, {{name}}",
+    "startFocus": "Начать фокус-сессию",
+    "askCoach": "Спросить коуча",
+    "brainDump": "Разгрузить мысли",
+    "level": "Уровень {{level}}",
+    "hunger": "Голод",
+    "energy": "Энергия",
+    "happiness": "Счастье"
+  },
+  "habits": {
+    "title": "Привычки",
+    "addHabit": "Добавить привычку",
+    "newHabitPlaceholder": "Что вы хотите развить?",
+    "streak": "Серия из {{count}} дней",
+    "empty": "Привычек пока нет. Добавьте первую!",
+    "startNow": "Начать сейчас?",
+    "startNowSubtitle": "Короткая фокус-сессия поможет набрать импульс."
+  },
+  "shop": {
+    "title": "Магазин",
+    "buy": "Купить",
+    "owned": "Куплено",
+    "equip": "Надеть",
+    "notEnoughCoins": "Недостаточно монет"
+  },
+  "stats": {
+    "title": "Статистика",
+    "weeklyOverview": "Обзор недели",
+    "totalFocusMinutes": "Всего минут фокуса",
+    "bestStreak": "Лучшая серия",
+    "completionRate": "Процент выполнения"
+  },
+  "profile": {
+    "title": "Профиль",
+    "language": "Язык",
+    "theme": "Тема",
+    "themeLight": "Светлая",
+    "themeDark": "Тёмная",
+    "themeSystem": "Системная",
+    "accessibility": "Доступность",
+    "fontSize": "Размер шрифта",
+    "reduceMotion": "Уменьшить анимацию",
+    "highContrast": "Высокий контраст",
+    "goPro": "Перейти на Pro"
+  },
+  "paywall": {
+    "title": "PomiPet Pro",
+    "subtitle": "Откройте полный доступ",
+    "featureCoach": "Безлимитное общение с ИИ-коучем",
+    "featureThemes": "Эксклюзивные темы и аксессуары для питомца",
+    "featureStats": "Расширенная статистика и аналитика",
+    "subscribe": "Оформить подписку",
+    "restore": "Восстановить покупку",
+    "maybeLater": "Может быть позже"
+  },
+  "focusTimer": {
+    "title": "Таймер фокуса",
+    "minutes": "{{count}} мин",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "reset": "Сбросить",
+    "sessionComplete": "Отличный фокус! Ваш питомец гордится вами."
+  },
+  "aiCoach": {
+    "title": "ИИ-коуч",
+    "placeholder": "Спросите совет...",
+    "thinking": "Думаю...",
+    "errorMessage": "Что-то пошло не так. Попробуйте снова."
+  },
+  "brainDump": {
+    "title": "Разгрузить мысли",
+    "placeholder": "Что у вас на уме?",
+    "convertToHabit": "Превратить в привычку",
+    "markResolved": "Отметить как решённое",
+    "empty": "Ваши мысли чисты!"
+  }
+}

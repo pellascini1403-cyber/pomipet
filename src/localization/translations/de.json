@@ -1,0 +1,104 @@
+{
+  "common": {
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "done": "Fertig",
+    "continue": "Weiter",
+    "close": "Schließen",
+    "start": "Starten",
+    "skip": "Überspringen",
+    "confirm": "Bestätigen",
+    "yes": "Ja",
+    "no": "Nein",
+    "delete": "Löschen",
+    "add": "Hinzufügen",
+    "coins": "Münzen"
+  },
+  "onboarding": {
+    "welcomeTitle": "Lerne deinen neuen Begleiter kennen",
+    "welcomeSubtitle": "Baut gemeinsam Gewohnheiten auf und seht euer Haustier wachsen.",
+    "namePetTitle": "Gib deinem Haustier einen Namen",
+    "namePetPlaceholder": "Wähle einen Namen",
+    "notificationsTitle": "Bleib auf Kurs",
+    "notificationsSubtitle": "Erlaube Erinnerungen, damit dein Haustier nie hungert.",
+    "allowNotifications": "Benachrichtigungen erlauben",
+    "getStarted": "Loslegen"
+  },
+  "home": {
+    "greeting": "Hallo, {{name}}",
+    "startFocus": "Fokus starten",
+    "askCoach": "Coach fragen",
+    "brainDump": "Gedanken loswerden",
+    "level": "Level {{level}}",
+    "hunger": "Hunger",
+    "energy": "Energie",
+    "happiness": "Glück"
+  },
+  "habits": {
+    "title": "Gewohnheiten",
+    "addHabit": "Gewohnheit hinzufügen",
+    "newHabitPlaceholder": "Was möchtest du aufbauen?",
+    "streak": "{{count}} Tage in Folge",
+    "empty": "Noch keine Gewohnheiten. Füge die erste hinzu!",
+    "startNow": "Jetzt starten?",
+    "startNowSubtitle": "Eine kurze Fokus-Sitzung hilft dir, Schwung zu holen."
+  },
+  "shop": {
+    "title": "Shop",
+    "buy": "Kaufen",
+    "owned": "Im Besitz",
+    "equip": "Ausrüsten",
+    "notEnoughCoins": "Nicht genug Münzen"
+  },
+  "stats": {
+    "title": "Statistiken",
+    "weeklyOverview": "Wochenübersicht",
+    "totalFocusMinutes": "Fokusminuten insgesamt",
+    "bestStreak": "Beste Serie",
+    "completionRate": "Abschlussrate"
+  },
+  "profile": {
+    "title": "Profil",
+    "language": "Sprache",
+    "theme": "Design",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeSystem": "System",
+    "accessibility": "Barrierefreiheit",
+    "fontSize": "Schriftgröße",
+    "reduceMotion": "Bewegung reduzieren",
+    "highContrast": "Hoher Kontrast",
+    "goPro": "Pro werden"
+  },
+  "paywall": {
+    "title": "PomiPet Pro",
+    "subtitle": "Schalte das volle Erlebnis frei",
+    "featureCoach": "Unbegrenzte Gespräche mit dem KI-Coach",
+    "featureThemes": "Exklusive Designs und Accessoires für dein Haustier",
+    "featureStats": "Erweiterte Statistiken und Einblicke",
+    "subscribe": "Abonnieren",
+    "restore": "Kauf wiederherstellen",
+    "maybeLater": "Vielleicht später"
+  },
+  "focusTimer": {
+    "title": "Fokus-Timer",
+    "minutes": "{{count}} Min",
+    "pause": "Pause",
+    "resume": "Fortsetzen",
+    "reset": "Zurücksetzen",
+    "sessionComplete": "Toller Fokus! Dein Haustier ist stolz auf dich."
+  },
+  "aiCoach": {
+    "title": "KI-Coach",
+    "placeholder": "Frag nach Rat...",
+    "thinking": "Denkt nach...",
+    "errorMessage": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  },
+  "brainDump": {
+    "title": "Gedanken loswerden",
+    "placeholder": "Was beschäftigt dich?",
+    "convertToHabit": "In Gewohnheit umwandeln",
+    "markResolved": "Als erledigt markieren",
+    "empty": "Dein Kopf ist frei!"
+  }
+}

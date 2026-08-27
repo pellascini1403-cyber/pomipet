@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "PomiPet",
+    "slug": "pomipet",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "pomipet",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#1B1730"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pomipet.app"
+    },
+    "android": {
+      "package": "com.pomipet.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1B1730"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "eas": {}
+    }
+  }
+}

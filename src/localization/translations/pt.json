@@ -1,0 +1,104 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "done": "Concluído",
+    "continue": "Continuar",
+    "close": "Fechar",
+    "start": "Começar",
+    "skip": "Pular",
+    "confirm": "Confirmar",
+    "yes": "Sim",
+    "no": "Não",
+    "delete": "Excluir",
+    "add": "Adicionar",
+    "coins": "Moedas"
+  },
+  "onboarding": {
+    "welcomeTitle": "Conheça seu novo companheiro",
+    "welcomeSubtitle": "Crie hábitos juntos e veja seu bichinho crescer.",
+    "namePetTitle": "Dê um nome ao seu bichinho",
+    "namePetPlaceholder": "Escolha um nome",
+    "notificationsTitle": "Mantenha-se no caminho",
+    "notificationsSubtitle": "Permita lembretes para que seu bichinho nunca passe fome.",
+    "allowNotifications": "Permitir notificações",
+    "getStarted": "Começar"
+  },
+  "home": {
+    "greeting": "Olá, {{name}}",
+    "startFocus": "Iniciar foco",
+    "askCoach": "Perguntar ao coach",
+    "brainDump": "Esvaziar a mente",
+    "level": "Nível {{level}}",
+    "hunger": "Fome",
+    "energy": "Energia",
+    "happiness": "Felicidade"
+  },
+  "habits": {
+    "title": "Hábitos",
+    "addHabit": "Adicionar hábito",
+    "newHabitPlaceholder": "O que você quer construir?",
+    "streak": "Sequência de {{count}} dias",
+    "empty": "Ainda não há hábitos. Adicione o primeiro!",
+    "startNow": "Começar agora?",
+    "startNowSubtitle": "Uma sessão rápida de foco ajuda a criar impulso."
+  },
+  "shop": {
+    "title": "Loja",
+    "buy": "Comprar",
+    "owned": "Adquirido",
+    "equip": "Equipar",
+    "notEnoughCoins": "Moedas insuficientes"
+  },
+  "stats": {
+    "title": "Estatísticas",
+    "weeklyOverview": "Resumo semanal",
+    "totalFocusMinutes": "Minutos de foco totais",
+    "bestStreak": "Melhor sequência",
+    "completionRate": "Taxa de conclusão"
+  },
+  "profile": {
+    "title": "Perfil",
+    "language": "Idioma",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeSystem": "Sistema",
+    "accessibility": "Acessibilidade",
+    "fontSize": "Tamanho da fonte",
+    "reduceMotion": "Reduzir movimento",
+    "highContrast": "Alto contraste",
+    "goPro": "Torne-se Pro"
+  },
+  "paywall": {
+    "title": "PomiPet Pro",
+    "subtitle": "Desbloqueie a experiência completa",
+    "featureCoach": "Conversas ilimitadas com o coach de IA",
+    "featureThemes": "Temas e acessórios exclusivos para o bichinho",
+    "featureStats": "Estatísticas e insights avançados",
+    "subscribe": "Assinar",
+    "restore": "Restaurar compra",
+    "maybeLater": "Talvez mais tarde"
+  },
+  "focusTimer": {
+    "title": "Temporizador de foco",
+    "minutes": "{{count}} min",
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "reset": "Reiniciar",
+    "sessionComplete": "Ótimo foco! Seu bichinho está orgulhoso de você."
+  },
+  "aiCoach": {
+    "title": "Coach de IA",
+    "placeholder": "Peça um conselho...",
+    "thinking": "Pensando...",
+    "errorMessage": "Algo deu errado. Tente novamente."
+  },
+  "brainDump": {
+    "title": "Esvaziar a mente",
+    "placeholder": "O que você tem em mente?",
+    "convertToHabit": "Transformar em hábito",
+    "markResolved": "Marcar como resolvido",
+    "empty": "Sua mente está limpa!"
+  }
+}

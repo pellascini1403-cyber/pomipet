@@ -1,0 +1,104 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "done": "Done",
+    "continue": "Continue",
+    "close": "Close",
+    "start": "Start",
+    "skip": "Skip",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "delete": "Delete",
+    "add": "Add",
+    "coins": "Coins"
+  },
+  "onboarding": {
+    "welcomeTitle": "Meet your new companion",
+    "welcomeSubtitle": "Build habits together and watch your pet grow.",
+    "namePetTitle": "Name your pet",
+    "namePetPlaceholder": "Pick a name",
+    "notificationsTitle": "Stay on track",
+    "notificationsSubtitle": "Allow reminders so your pet never goes hungry.",
+    "allowNotifications": "Allow notifications",
+    "getStarted": "Get started"
+  },
+  "home": {
+    "greeting": "Hi, {{name}}",
+    "startFocus": "Start focus",
+    "askCoach": "Ask coach",
+    "brainDump": "Brain dump",
+    "level": "Level {{level}}",
+    "hunger": "Hunger",
+    "energy": "Energy",
+    "happiness": "Happiness"
+  },
+  "habits": {
+    "title": "Habits",
+    "addHabit": "Add habit",
+    "newHabitPlaceholder": "What do you want to build?",
+    "streak": "{{count}} day streak",
+    "empty": "No habits yet. Add your first one!",
+    "startNow": "Start now?",
+    "startNowSubtitle": "A quick focus session helps you build momentum."
+  },
+  "shop": {
+    "title": "Shop",
+    "buy": "Buy",
+    "owned": "Owned",
+    "equip": "Equip",
+    "notEnoughCoins": "Not enough coins"
+  },
+  "stats": {
+    "title": "Stats",
+    "weeklyOverview": "Weekly overview",
+    "totalFocusMinutes": "Total focus minutes",
+    "bestStreak": "Best streak",
+    "completionRate": "Completion rate"
+  },
+  "profile": {
+    "title": "Profile",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "accessibility": "Accessibility",
+    "fontSize": "Font size",
+    "reduceMotion": "Reduce motion",
+    "highContrast": "High contrast",
+    "goPro": "Go Pro"
+  },
+  "paywall": {
+    "title": "PomiPet Pro",
+    "subtitle": "Unlock the full experience",
+    "featureCoach": "Unlimited AI coach conversations",
+    "featureThemes": "Exclusive pet themes and accessories",
+    "featureStats": "Advanced stats and insights",
+    "subscribe": "Subscribe",
+    "restore": "Restore purchase",
+    "maybeLater": "Maybe later"
+  },
+  "focusTimer": {
+    "title": "Focus timer",
+    "minutes": "{{count}} min",
+    "pause": "Pause",
+    "resume": "Resume",
+    "reset": "Reset",
+    "sessionComplete": "Great focus! Your pet is proud of you."
+  },
+  "aiCoach": {
+    "title": "AI Coach",
+    "placeholder": "Ask for advice...",
+    "thinking": "Thinking...",
+    "errorMessage": "Something went wrong. Please try again."
+  },
+  "brainDump": {
+    "title": "Brain dump",
+    "placeholder": "What's on your mind?",
+    "convertToHabit": "Turn into habit",
+    "markResolved": "Mark resolved",
+    "empty": "Your mind is clear!"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "common": {
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "done": "تم",
+    "continue": "متابعة",
+    "close": "إغلاق",
+    "start": "بدء",
+    "skip": "تخطي",
+    "confirm": "تأكيد",
+    "yes": "نعم",
+    "no": "لا",
+    "delete": "حذف",
+    "add": "إضافة",
+    "coins": "عملات"
+  },
+  "onboarding": {
+    "welcomeTitle": "تعرّف على رفيقك الجديد",
+    "welcomeSubtitle": "ابنِ عادات معًا وشاهد حيوانك الأليف ينمو.",
+    "namePetTitle": "اختر اسمًا لحيوانك الأليف",
+    "namePetPlaceholder": "اختر اسمًا",
+    "notificationsTitle": "ابقَ على المسار الصحيح",
+    "notificationsSubtitle": "اسمح بالتذكيرات حتى لا يجوع حيوانك الأليف أبدًا.",
+    "allowNotifications": "السماح بالإشعارات",
+    "getStarted": "ابدأ الآن"
+  },
+  "home": {
+    "greeting": "مرحبًا، {{name}}",
+    "startFocus": "بدء التركيز",
+    "askCoach": "اسأل المدرّب",
+    "brainDump": "تفريغ الأفكار",
+    "level": "المستوى {{level}}",
+    "hunger": "الجوع",
+    "energy": "الطاقة",
+    "happiness": "السعادة"
+  },
+  "habits": {
+    "title": "العادات",
+    "addHabit": "إضافة عادة",
+    "newHabitPlaceholder": "ما الذي تريد بناءه؟",
+    "streak": "سلسلة {{count}} يوم",
+    "empty": "لا توجد عادات بعد. أضف أول عادة!",
+    "startNow": "هل تريد البدء الآن؟",
+    "startNowSubtitle": "جلسة تركيز قصيرة تساعدك على اكتساب الزخم."
+  },
+  "shop": {
+    "title": "المتجر",
+    "buy": "شراء",
+    "owned": "مملوك",
+    "equip": "ارتداء",
+    "notEnoughCoins": "عملات غير كافية"
+  },
+  "stats": {
+    "title": "الإحصائيات",
+    "weeklyOverview": "نظرة أسبوعية عامة",
+    "totalFocusMinutes": "إجمالي دقائق التركيز",
+    "bestStreak": "أفضل سلسلة",
+    "completionRate": "معدل الإنجاز"
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "language": "اللغة",
+    "theme": "المظهر",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "themeSystem": "حسب النظام",
+    "accessibility": "إمكانية الوصول",
+    "fontSize": "حجم الخط",
+    "reduceMotion": "تقليل الحركة",
+    "highContrast": "تباين عالٍ",
+    "goPro": "الترقية إلى Pro"
+  },
+  "paywall": {
+    "title": "PomiPet Pro",
+    "subtitle": "افتح التجربة الكاملة",
+    "featureCoach": "محادثات غير محدودة مع المدرّب الذكي",
+    "featureThemes": "مظاهر وإكسسوارات حصرية للحيوان الأليف",
+    "featureStats": "إحصائيات ورؤى متقدمة",
+    "subscribe": "اشترك",
+    "restore": "استعادة الشراء",
+    "maybeLater": "ربما لاحقًا"
+  },
+  "focusTimer": {
+    "title": "مؤقت التركيز",
+    "minutes": "{{count}} دقيقة",
+    "pause": "إيقاف مؤقت",
+    "resume": "استئناف",
+    "reset": "إعادة تعيين",
+    "sessionComplete": "تركيز رائع! حيوانك الأليف فخور بك."
+  },
+  "aiCoach": {
+    "title": "المدرّب الذكي",
+    "placeholder": "اطلب نصيحة...",
+    "thinking": "يفكّر...",
+    "errorMessage": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+  },
+  "brainDump": {
+    "title": "تفريغ الأفكار",
+    "placeholder": "ما الذي يشغل بالك؟",
+    "convertToHabit": "تحويل إلى عادة",
+    "markResolved": "وضع علامة كمحلول",
+    "empty": "ذهنك صافٍ الآن!"
+  }
+}

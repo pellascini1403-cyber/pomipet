@@ -1,0 +1,104 @@
+{
+  "common": {
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "done": "Terminé",
+    "continue": "Continuer",
+    "close": "Fermer",
+    "start": "Démarrer",
+    "skip": "Passer",
+    "confirm": "Confirmer",
+    "yes": "Oui",
+    "no": "Non",
+    "delete": "Supprimer",
+    "add": "Ajouter",
+    "coins": "Pièces"
+  },
+  "onboarding": {
+    "welcomeTitle": "Rencontrez votre nouveau compagnon",
+    "welcomeSubtitle": "Construisez des habitudes ensemble et regardez votre animal grandir.",
+    "namePetTitle": "Nommez votre animal",
+    "namePetPlaceholder": "Choisissez un nom",
+    "notificationsTitle": "Restez sur la bonne voie",
+    "notificationsSubtitle": "Autorisez les rappels pour que votre animal n'ait jamais faim.",
+    "allowNotifications": "Autoriser les notifications",
+    "getStarted": "Commencer"
+  },
+  "home": {
+    "greeting": "Salut, {{name}}",
+    "startFocus": "Démarrer la concentration",
+    "askCoach": "Demander au coach",
+    "brainDump": "Vider son esprit",
+    "level": "Niveau {{level}}",
+    "hunger": "Faim",
+    "energy": "Énergie",
+    "happiness": "Bonheur"
+  },
+  "habits": {
+    "title": "Habitudes",
+    "addHabit": "Ajouter une habitude",
+    "newHabitPlaceholder": "Que voulez-vous construire ?",
+    "streak": "Série de {{count}} jours",
+    "empty": "Pas encore d'habitudes. Ajoutez la première !",
+    "startNow": "Commencer maintenant ?",
+    "startNowSubtitle": "Une courte session de concentration vous aide à prendre de l'élan."
+  },
+  "shop": {
+    "title": "Boutique",
+    "buy": "Acheter",
+    "owned": "Possédé",
+    "equip": "Équiper",
+    "notEnoughCoins": "Pas assez de pièces"
+  },
+  "stats": {
+    "title": "Statistiques",
+    "weeklyOverview": "Aperçu hebdomadaire",
+    "totalFocusMinutes": "Minutes de concentration totales",
+    "bestStreak": "Meilleure série",
+    "completionRate": "Taux de réussite"
+  },
+  "profile": {
+    "title": "Profil",
+    "language": "Langue",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système",
+    "accessibility": "Accessibilité",
+    "fontSize": "Taille de police",
+    "reduceMotion": "Réduire les animations",
+    "highContrast": "Contraste élevé",
+    "goPro": "Passer Pro"
+  },
+  "paywall": {
+    "title": "PomiPet Pro",
+    "subtitle": "Débloquez l'expérience complète",
+    "featureCoach": "Conversations illimitées avec le coach IA",
+    "featureThemes": "Thèmes et accessoires exclusifs pour l'animal",
+    "featureStats": "Statistiques et analyses avancées",
+    "subscribe": "S'abonner",
+    "restore": "Restaurer l'achat",
+    "maybeLater": "Peut-être plus tard"
+  },
+  "focusTimer": {
+    "title": "Minuteur de concentration",
+    "minutes": "{{count}} min",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "reset": "Réinitialiser",
+    "sessionComplete": "Belle concentration ! Votre animal est fier de vous."
+  },
+  "aiCoach": {
+    "title": "Coach IA",
+    "placeholder": "Demandez un conseil...",
+    "thinking": "Réflexion...",
+    "errorMessage": "Une erreur est survenue. Veuillez réessayer."
+  },
+  "brainDump": {
+    "title": "Vider son esprit",
+    "placeholder": "Qu'avez-vous en tête ?",
+    "convertToHabit": "Transformer en habitude",
+    "markResolved": "Marquer comme résolu",
+    "empty": "Votre esprit est clair !"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "common": {
+    "cancel": "取消",
+    "save": "保存",
+    "done": "完成",
+    "continue": "继续",
+    "close": "关闭",
+    "start": "开始",
+    "skip": "跳过",
+    "confirm": "确认",
+    "yes": "是",
+    "no": "否",
+    "delete": "删除",
+    "add": "添加",
+    "coins": "金币"
+  },
+  "onboarding": {
+    "welcomeTitle": "认识你的新伙伴",
+    "welcomeSubtitle": "一起养成习惯，见证你的宠物成长。",
+    "namePetTitle": "给你的宠物起名字",
+    "namePetPlaceholder": "选择一个名字",
+    "notificationsTitle": "保持进度",
+    "notificationsSubtitle": "允许提醒，让你的宠物不再挨饿。",
+    "allowNotifications": "允许通知",
+    "getStarted": "开始使用"
+  },
+  "home": {
+    "greeting": "你好，{{name}}",
+    "startFocus": "开始专注",
+    "askCoach": "咨询教练",
+    "brainDump": "清空思绪",
+    "level": "等级 {{level}}",
+    "hunger": "饥饿度",
+    "energy": "精力",
+    "happiness": "幸福感"
+  },
+  "habits": {
+    "title": "习惯",
+    "addHabit": "添加习惯",
+    "newHabitPlaceholder": "你想养成什么习惯？",
+    "streak": "连续 {{count}} 天",
+    "empty": "还没有习惯，添加第一个吧！",
+    "startNow": "现在开始吗？",
+    "startNowSubtitle": "一次简短的专注练习能帮你积累动力。"
+  },
+  "shop": {
+    "title": "商店",
+    "buy": "购买",
+    "owned": "已拥有",
+    "equip": "装备",
+    "notEnoughCoins": "金币不足"
+  },
+  "stats": {
+    "title": "统计",
+    "weeklyOverview": "每周概览",
+    "totalFocusMinutes": "专注总分钟数",
+    "bestStreak": "最佳连续天数",
+    "completionRate": "完成率"
+  },
+  "profile": {
+    "title": "个人资料",
+    "language": "语言",
+    "theme": "主题",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeSystem": "跟随系统",
+    "accessibility": "无障碍",
+    "fontSize": "字体大小",
+    "reduceMotion": "减少动效",
+    "highContrast": "高对比度",
+    "goPro": "升级到 Pro"
+  },
+  "paywall": {
+    "title": "PomiPet Pro",
+    "subtitle": "解锁完整体验",
+    "featureCoach": "与 AI 教练无限对话",
+    "featureThemes": "专属宠物主题和配件",
+    "featureStats": "高级统计和洞察",
+    "subscribe": "订阅",
+    "restore": "恢复购买",
+    "maybeLater": "以后再说"
+  },
+  "focusTimer": {
+    "title": "专注计时器",
+    "minutes": "{{count}} 分钟",
+    "pause": "暂停",
+    "resume": "继续",
+    "reset": "重置",
+    "sessionComplete": "专注得很棒！你的宠物为你感到骄傲。"
+  },
+  "aiCoach": {
+    "title": "AI 教练",
+    "placeholder": "寻求建议...",
+    "thinking": "思考中...",
+    "errorMessage": "出了点问题，请重试。"
+  },
+  "brainDump": {
+    "title": "清空思绪",
+    "placeholder": "你在想什么？",
+    "convertToHabit": "转换为习惯",
+    "markResolved": "标记为已解决",
+    "empty": "你的思绪很清晰！"
+  }
+}

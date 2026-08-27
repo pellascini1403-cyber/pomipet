@@ -1,0 +1,104 @@
+{
+  "common": {
+    "cancel": "キャンセル",
+    "save": "保存",
+    "done": "完了",
+    "continue": "続ける",
+    "close": "閉じる",
+    "start": "開始",
+    "skip": "スキップ",
+    "confirm": "確認",
+    "yes": "はい",
+    "no": "いいえ",
+    "delete": "削除",
+    "add": "追加",
+    "coins": "コイン"
+  },
+  "onboarding": {
+    "welcomeTitle": "新しい相棒に出会おう",
+    "welcomeSubtitle": "一緒に習慣を作り、ペットの成長を見守りましょう。",
+    "namePetTitle": "ペットに名前をつけよう",
+    "namePetPlaceholder": "名前を入力",
+    "notificationsTitle": "習慣を続けよう",
+    "notificationsSubtitle": "通知を許可して、ペットがお腹を空かせないようにしましょう。",
+    "allowNotifications": "通知を許可",
+    "getStarted": "はじめる"
+  },
+  "home": {
+    "greeting": "こんにちは、{{name}}さん",
+    "startFocus": "フォーカス開始",
+    "askCoach": "コーチに相談",
+    "brainDump": "頭を整理する",
+    "level": "レベル {{level}}",
+    "hunger": "空腹度",
+    "energy": "エネルギー",
+    "happiness": "幸福度"
+  },
+  "habits": {
+    "title": "習慣",
+    "addHabit": "習慣を追加",
+    "newHabitPlaceholder": "何を身につけたいですか？",
+    "streak": "{{count}}日連続",
+    "empty": "まだ習慣がありません。最初の習慣を追加しましょう！",
+    "startNow": "今すぐ始めますか？",
+    "startNowSubtitle": "短いフォーカスセッションで弾みをつけましょう。"
+  },
+  "shop": {
+    "title": "ショップ",
+    "buy": "購入",
+    "owned": "所有済み",
+    "equip": "装備する",
+    "notEnoughCoins": "コインが足りません"
+  },
+  "stats": {
+    "title": "統計",
+    "weeklyOverview": "週間概要",
+    "totalFocusMinutes": "合計フォーカス時間（分）",
+    "bestStreak": "最長ストリーク",
+    "completionRate": "達成率"
+  },
+  "profile": {
+    "title": "プロフィール",
+    "language": "言語",
+    "theme": "テーマ",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "themeSystem": "システム",
+    "accessibility": "アクセシビリティ",
+    "fontSize": "文字サイズ",
+    "reduceMotion": "モーションを減らす",
+    "highContrast": "高コントラスト",
+    "goPro": "Proにアップグレード"
+  },
+  "paywall": {
+    "title": "PomiPet Pro",
+    "subtitle": "フル機能をアンロック",
+    "featureCoach": "AIコーチとの無制限の会話",
+    "featureThemes": "限定のペットテーマとアクセサリー",
+    "featureStats": "高度な統計とインサイト",
+    "subscribe": "登録する",
+    "restore": "購入を復元",
+    "maybeLater": "後で"
+  },
+  "focusTimer": {
+    "title": "フォーカスタイマー",
+    "minutes": "{{count}}分",
+    "pause": "一時停止",
+    "resume": "再開",
+    "reset": "リセット",
+    "sessionComplete": "集中お疲れさま！ペットもあなたを誇りに思っています。"
+  },
+  "aiCoach": {
+    "title": "AIコーチ",
+    "placeholder": "アドバイスを聞く...",
+    "thinking": "考え中...",
+    "errorMessage": "問題が発生しました。もう一度お試しください。"
+  },
+  "brainDump": {
+    "title": "頭を整理する",
+    "placeholder": "何を考えていますか？",
+    "convertToHabit": "習慣に変換",
+    "markResolved": "解決済みにする",
+    "empty": "頭の中はすっきりです！"
+  }
+}
