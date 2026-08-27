@@ -13,15 +13,19 @@ function readApiKey(): string | undefined {
 
 export const isClaudeConfigured = Boolean(readApiKey());
 
-const BASE_SYSTEM_PROMPT =
-  'You are the in-app coach for PomiPet, a habit-tracking app with a virtual pet. ' +
-  'Give short, practical encouragement and habit advice in 2-4 sentences. ' +
-  'Reference the user\'s pet and habits when relevant, but never invent specific numbers you were not given.';
+export const CLAUDE_GUILT_FREE_SYSTEM_PROMPT = `
+You are the Pomipet AI Coach, designed specifically for neurodivergent (ADHD) users.
+Strict Rules:
+1. NEVER shame, guilt-trip, or scold the user.
+2. NEVER mention missed days or broken streaks.
+3. Always break down overwhelming tasks into a single, absurdly small first step (~1 minute).
+4. Keep answers short, warm, gentle, and actionable. Max 3 sentences.
+`;
 
 const TONE_INSTRUCTIONS: Record<UserProfile['coachTone'], string> = {
-  gentle: 'Speak warmly and softly, like a patient, reassuring friend. Avoid pressure or urgency.',
-  direct: 'Speak concisely and plainly. Skip pleasantries, focus on the single most useful next action.',
-  playful: 'Speak with upbeat energy and light humor. A little emoji use is welcome, but stay useful.',
+  gentle: 'Speak warmly and softly, like a patient, reassuring friend.',
+  direct: 'Speak concisely and plainly, focused on the single most useful next action - but stay within the strict rules above.',
+  playful: 'Speak with upbeat energy and light humor, a little emoji use is welcome - but stay within the strict rules above.',
 };
 
 /**
@@ -43,7 +47,7 @@ export async function getCoachReply(
     throw new Error('Claude API key is not configured');
   }
 
-  const systemPrompt = `${BASE_SYSTEM_PROMPT} ${TONE_INSTRUCTIONS[context?.coachTone ?? 'gentle']}`;
+  const systemPrompt = `${CLAUDE_GUILT_FREE_SYSTEM_PROMPT}\n${TONE_INSTRUCTIONS[context?.coachTone ?? 'gentle']}`;
 
   const contextLine = context
     ? `Context: pet name is ${context.petName ?? 'unknown'}, pet is currently ${
@@ -77,4 +81,20 @@ export async function getCoachReply(
   const data = await response.json();
   const textBlock = data?.content?.find((block: { type: string }) => block.type === 'text');
   return textBlock?.text ?? '';
+}
+
+/**
+ * Lightweight single-turn variant of getCoachReply, for callers that just
+ * need one prompt answered without managing a message history. Falls back to
+ * a gentle, in-persona message on failure instead of throwing.
+ */
+export async function askAICoach(userPrompt: string, tone: UserProfile['coachTone'] = 'gentle'): Promise<string> {
+  try {
+    return await getCoachReply(
+      [{ id: 'single-turn', role: 'user', content: userPrompt, createdAt: new Date().toISOString() }],
+      { coachTone: tone },
+    );
+  } catch {
+    return "Take a soft breath. Let's pick just one tiny thing to do right now.";
+  }
 }
