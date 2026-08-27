@@ -17,7 +17,6 @@ import { GlassButton } from '../common/GlassButton';
 import { useTheme } from '../../context/ThemeContext';
 import { useLocalStorage } from '../../context/LocalStorageContext';
 import { BrainDumpEntry, Habit } from '../../models/types';
-import { habitColors } from '../../theme/colors';
 import { spacing, fontSizes, radii } from '../../theme/styles';
 
 interface BrainDumpModalProps {
@@ -29,7 +28,7 @@ export const BrainDumpModal: React.FC<BrainDumpModalProps> = ({ visible, onClose
   const { colors } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { brainDump, setBrainDump, setHabits } = useLocalStorage();
+  const { brainDump, setBrainDump, setHabits, profile } = useLocalStorage();
   const [text, setText] = useState('');
 
   const openEntries = brainDump.filter((entry) => !entry.resolved);
@@ -53,21 +52,18 @@ export const BrainDumpModal: React.FC<BrainDumpModalProps> = ({ visible, onClose
 
   const convertToHabit = (entry: BrainDumpEntry) => {
     const habit: Habit = {
-      id: `${Date.now()}`,
+      habitId: `${Date.now()}`,
+      userId: profile?.userId ?? 'local-user',
       title: entry.text,
-      emoji: '✅',
-      frequency: 'daily',
-      targetDaysPerWeek: 7,
-      streak: 0,
-      bestStreak: 0,
-      completedDates: [],
-      createdAt: new Date().toISOString(),
-      color: habitColors[Math.floor(Math.random() * habitColors.length)],
-      archived: false,
+      type: 'daily',
+      active: true,
+      createdAt: Date.now(),
+      survivalModeEnabled: false,
+      reminderType: 'time',
     };
     setHabits((prev) => [...prev, habit]);
     setBrainDump((prev) =>
-      prev.map((item) => (item.id === entry.id ? { ...item, resolved: true, convertedToHabitId: habit.id } : item)),
+      prev.map((item) => (item.id === entry.id ? { ...item, resolved: true, convertedToHabitId: habit.habitId } : item)),
     );
   };
 

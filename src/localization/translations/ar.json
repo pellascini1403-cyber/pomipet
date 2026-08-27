@@ -12,16 +12,20 @@
     "no": "لا",
     "delete": "حذف",
     "add": "إضافة",
-    "coins": "عملات"
+    "coins": "رموز"
   },
   "onboarding": {
     "welcomeTitle": "تعرّف على رفيقك الجديد",
     "welcomeSubtitle": "ابنِ عادات معًا وشاهد حيوانك الأليف ينمو.",
-    "namePetTitle": "اختر اسمًا لحيوانك الأليف",
+    "yourNameTitle": "بماذا نناديك؟",
+    "yourNamePlaceholder": "اسمك",
     "namePetPlaceholder": "اختر اسمًا",
+    "choosePetTitle": "اختر حيوانك الأليف وسمّه",
+    "locationTitle": "عادات تتكيف معك",
+    "locationSubtitle": "اسمح بالموقع حتى نقترح تذكيرات حسب السياق، مثل وصولك إلى المنزل.",
+    "allowLocation": "السماح بالموقع",
     "notificationsTitle": "ابقَ على المسار الصحيح",
     "notificationsSubtitle": "اسمح بالتذكيرات حتى لا يجوع حيوانك الأليف أبدًا.",
-    "allowNotifications": "السماح بالإشعارات",
     "getStarted": "ابدأ الآن"
   },
   "home": {
@@ -29,15 +33,19 @@
     "startFocus": "بدء التركيز",
     "askCoach": "اسأل المدرّب",
     "brainDump": "تفريغ الأفكار",
-    "level": "المستوى {{level}}",
-    "hunger": "الجوع",
-    "energy": "الطاقة",
-    "happiness": "السعادة"
+    "energy": "الطاقة"
+  },
+  "pet": {
+    "awake": "مستيقظ",
+    "asleep": "نائم",
+    "missingYou": "يشتاق إليك"
   },
   "habits": {
     "title": "العادات",
     "addHabit": "إضافة عادة",
     "newHabitPlaceholder": "ما الذي تريد بناءه؟",
+    "smallestNextStepPlaceholder": "أصغر خطوة تالية (اختياري)",
+    "survivalMode": "وضع البقاء",
     "streak": "سلسلة {{count}} يوم",
     "empty": "لا توجد عادات بعد. أضف أول عادة!",
     "startNow": "هل تريد البدء الآن؟",
@@ -48,7 +56,7 @@
     "buy": "شراء",
     "owned": "مملوك",
     "equip": "ارتداء",
-    "notEnoughCoins": "عملات غير كافية"
+    "notEnoughCoins": "رموز غير كافية"
   },
   "stats": {
     "title": "الإحصائيات",
@@ -61,13 +69,18 @@
     "title": "الملف الشخصي",
     "language": "اللغة",
     "theme": "المظهر",
-    "themeLight": "فاتح",
-    "themeDark": "داكن",
-    "themeSystem": "حسب النظام",
+    "presetLavender": "لافندر",
+    "presetRose": "وردي",
+    "presetMint": "نعناعي",
+    "presetPeach": "خوخي",
+    "coachTone": "أسلوب المدرّب",
+    "coachToneGentle": "لطيف",
+    "coachToneDirect": "مباشر",
+    "coachTonePlayful": "مرح",
     "accessibility": "إمكانية الوصول",
-    "fontSize": "حجم الخط",
     "reduceMotion": "تقليل الحركة",
-    "highContrast": "تباين عالٍ",
+    "reduceEffects": "تقليل التأثيرات البصرية",
+    "location": "تذكيرات حسب الموقع",
     "goPro": "الترقية إلى Pro"
   },
   "paywall": {

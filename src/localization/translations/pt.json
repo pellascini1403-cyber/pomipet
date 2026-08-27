@@ -12,16 +12,20 @@
     "no": "Não",
     "delete": "Excluir",
     "add": "Adicionar",
-    "coins": "Moedas"
+    "coins": "Fichas"
   },
   "onboarding": {
     "welcomeTitle": "Conheça seu novo companheiro",
     "welcomeSubtitle": "Crie hábitos juntos e veja seu bichinho crescer.",
-    "namePetTitle": "Dê um nome ao seu bichinho",
+    "yourNameTitle": "Como podemos te chamar?",
+    "yourNamePlaceholder": "Seu nome",
     "namePetPlaceholder": "Escolha um nome",
+    "choosePetTitle": "Escolha e dê um nome ao seu bichinho",
+    "locationTitle": "Hábitos que se adaptam a você",
+    "locationSubtitle": "Permita a localização para sugerirmos lembretes por contexto, como ao chegar em casa.",
+    "allowLocation": "Permitir localização",
     "notificationsTitle": "Mantenha-se no caminho",
     "notificationsSubtitle": "Permita lembretes para que seu bichinho nunca passe fome.",
-    "allowNotifications": "Permitir notificações",
     "getStarted": "Começar"
   },
   "home": {
@@ -29,15 +33,19 @@
     "startFocus": "Iniciar foco",
     "askCoach": "Perguntar ao coach",
     "brainDump": "Esvaziar a mente",
-    "level": "Nível {{level}}",
-    "hunger": "Fome",
-    "energy": "Energia",
-    "happiness": "Felicidade"
+    "energy": "Energia"
+  },
+  "pet": {
+    "awake": "Acordado",
+    "asleep": "Dormindo",
+    "missingYou": "Com saudades"
   },
   "habits": {
     "title": "Hábitos",
     "addHabit": "Adicionar hábito",
     "newHabitPlaceholder": "O que você quer construir?",
+    "smallestNextStepPlaceholder": "Menor próximo passo (opcional)",
+    "survivalMode": "Modo sobrevivência",
     "streak": "Sequência de {{count}} dias",
     "empty": "Ainda não há hábitos. Adicione o primeiro!",
     "startNow": "Começar agora?",
@@ -48,7 +56,7 @@
     "buy": "Comprar",
     "owned": "Adquirido",
     "equip": "Equipar",
-    "notEnoughCoins": "Moedas insuficientes"
+    "notEnoughCoins": "Fichas insuficientes"
   },
   "stats": {
     "title": "Estatísticas",
@@ -61,13 +69,18 @@
     "title": "Perfil",
     "language": "Idioma",
     "theme": "Tema",
-    "themeLight": "Claro",
-    "themeDark": "Escuro",
-    "themeSystem": "Sistema",
+    "presetLavender": "Lavanda",
+    "presetRose": "Rosa",
+    "presetMint": "Menta",
+    "presetPeach": "Pêssego",
+    "coachTone": "Tom do coach",
+    "coachToneGentle": "Suave",
+    "coachToneDirect": "Direto",
+    "coachTonePlayful": "Divertido",
     "accessibility": "Acessibilidade",
-    "fontSize": "Tamanho da fonte",
     "reduceMotion": "Reduzir movimento",
-    "highContrast": "Alto contraste",
+    "reduceEffects": "Reduzir efeitos visuais",
+    "location": "Lembretes por localização",
     "goPro": "Torne-se Pro"
   },
   "paywall": {

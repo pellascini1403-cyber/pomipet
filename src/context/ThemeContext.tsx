@@ -1,41 +1,33 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useMemo } from 'react';
 import { useColorScheme } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { darkPalette, lightPalette, ThemePalette } from '../theme/colors';
-import { ThemeMode } from '../models/types';
+import { PRESET_PALETTES, ThemePalette } from '../theme/colors';
+import { GlassThemePreset } from '../models/types';
+import { useLocalStorage } from './LocalStorageContext';
 
-const STORAGE_KEY = '@pomipet/theme_mode';
+const DEFAULT_PRESET: GlassThemePreset = 'lavender';
 
 interface ThemeContextValue {
-  mode: ThemeMode;
+  preset: GlassThemePreset;
   isDark: boolean;
   colors: ThemePalette;
-  setMode: (mode: ThemeMode) => void;
+  setPreset: (preset: GlassThemePreset) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const systemScheme = useColorScheme();
-  const [mode, setModeState] = useState<ThemeMode>('system');
+  const { profile, setProfile } = useLocalStorage();
 
-  useEffect(() => {
-    AsyncStorage.getItem(STORAGE_KEY).then((stored) => {
-      if (stored === 'light' || stored === 'dark' || stored === 'system') {
-        setModeState(stored);
-      }
-    });
-  }, []);
+  const preset = profile?.uiTheme ?? DEFAULT_PRESET;
+  const isDark = systemScheme === 'dark';
+  const colors = PRESET_PALETTES[preset][isDark ? 'dark' : 'light'];
 
-  const setMode = (next: ThemeMode) => {
-    setModeState(next);
-    AsyncStorage.setItem(STORAGE_KEY, next).catch(() => undefined);
+  const setPreset = (next: GlassThemePreset) => {
+    setProfile((prev) => (prev ? { ...prev, uiTheme: next } : prev));
   };
 
-  const isDark = mode === 'system' ? systemScheme === 'dark' : mode === 'dark';
-  const colors = isDark ? darkPalette : lightPalette;
-
-  const value = useMemo(() => ({ mode, isDark, colors, setMode }), [mode, isDark, colors]);
+  const value = useMemo(() => ({ preset, isDark, colors, setPreset }), [preset, isDark, colors]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };

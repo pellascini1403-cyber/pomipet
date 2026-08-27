@@ -70,7 +70,7 @@ export const AppNavigator: React.FC = () => {
   return (
     <NavigationContainer>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
-        {!profile.onboardingCompleted ? (
+        {!profile ? (
           <RootStack.Screen name="Onboarding" component={OnboardingScreen} />
         ) : (
           <>

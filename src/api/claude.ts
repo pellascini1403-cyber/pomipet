@@ -1,5 +1,5 @@
 import Constants from 'expo-constants';
-import { AICoachMessage } from '../models/types';
+import { AICoachMessage, UserProfile } from '../models/types';
 
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
@@ -13,10 +13,16 @@ function readApiKey(): string | undefined {
 
 export const isClaudeConfigured = Boolean(readApiKey());
 
-const SYSTEM_PROMPT =
-  'You are the friendly in-app coach for PomiPet, a habit-tracking app with a virtual pet. ' +
-  'Give short, warm, practical encouragement and habit advice in 2-4 sentences. ' +
+const BASE_SYSTEM_PROMPT =
+  'You are the in-app coach for PomiPet, a habit-tracking app with a virtual pet. ' +
+  'Give short, practical encouragement and habit advice in 2-4 sentences. ' +
   'Reference the user\'s pet and habits when relevant, but never invent specific numbers you were not given.';
+
+const TONE_INSTRUCTIONS: Record<UserProfile['coachTone'], string> = {
+  gentle: 'Speak warmly and softly, like a patient, reassuring friend. Avoid pressure or urgency.',
+  direct: 'Speak concisely and plainly. Skip pleasantries, focus on the single most useful next action.',
+  playful: 'Speak with upbeat energy and light humor. A little emoji use is welcome, but stay useful.',
+};
 
 /**
  * NOTE: calling the Anthropic API directly from the client exposes the API key
@@ -25,16 +31,23 @@ const SYSTEM_PROMPT =
  */
 export async function getCoachReply(
   history: AICoachMessage[],
-  context?: { petName?: string; petMood?: string; activeHabits?: string[] },
+  context?: {
+    petName?: string;
+    petState?: string;
+    activeHabits?: string[];
+    coachTone?: UserProfile['coachTone'];
+  },
 ): Promise<string> {
   const apiKey = readApiKey();
   if (!apiKey) {
     throw new Error('Claude API key is not configured');
   }
 
+  const systemPrompt = `${BASE_SYSTEM_PROMPT} ${TONE_INSTRUCTIONS[context?.coachTone ?? 'gentle']}`;
+
   const contextLine = context
-    ? `Context: pet name is ${context.petName ?? 'unknown'}, pet mood is ${
-        context.petMood ?? 'unknown'
+    ? `Context: pet name is ${context.petName ?? 'unknown'}, pet is currently ${
+        context.petState ?? 'unknown'
       }, active habits: ${context.activeHabits?.join(', ') || 'none'}.`
     : undefined;
 
@@ -48,7 +61,7 @@ export async function getCoachReply(
     body: JSON.stringify({
       model: DEFAULT_MODEL,
       max_tokens: 300,
-      system: contextLine ? `${SYSTEM_PROMPT}\n\n${contextLine}` : SYSTEM_PROMPT,
+      system: contextLine ? `${systemPrompt}\n\n${contextLine}` : systemPrompt,
       messages: history.map((message) => ({
         role: message.role,
         content: message.content,

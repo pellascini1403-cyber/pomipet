@@ -12,16 +12,20 @@
     "no": "いいえ",
     "delete": "削除",
     "add": "追加",
-    "coins": "コイン"
+    "coins": "トークン"
   },
   "onboarding": {
     "welcomeTitle": "新しい相棒に出会おう",
     "welcomeSubtitle": "一緒に習慣を作り、ペットの成長を見守りましょう。",
-    "namePetTitle": "ペットに名前をつけよう",
+    "yourNameTitle": "お名前を教えてください",
+    "yourNamePlaceholder": "あなたの名前",
     "namePetPlaceholder": "名前を入力",
+    "choosePetTitle": "ペットを選んで名前をつけよう",
+    "locationTitle": "あなたに合わせた習慣",
+    "locationSubtitle": "位置情報を許可すると、帰宅時などの状況に応じたリマインダーを提案できます。",
+    "allowLocation": "位置情報を許可",
     "notificationsTitle": "習慣を続けよう",
     "notificationsSubtitle": "通知を許可して、ペットがお腹を空かせないようにしましょう。",
-    "allowNotifications": "通知を許可",
     "getStarted": "はじめる"
   },
   "home": {
@@ -29,15 +33,19 @@
     "startFocus": "フォーカス開始",
     "askCoach": "コーチに相談",
     "brainDump": "頭を整理する",
-    "level": "レベル {{level}}",
-    "hunger": "空腹度",
-    "energy": "エネルギー",
-    "happiness": "幸福度"
+    "energy": "エネルギー"
+  },
+  "pet": {
+    "awake": "起きている",
+    "asleep": "眠っている",
+    "missingYou": "寂しがっている"
   },
   "habits": {
     "title": "習慣",
     "addHabit": "習慣を追加",
     "newHabitPlaceholder": "何を身につけたいですか？",
+    "smallestNextStepPlaceholder": "最小の次の一歩（任意）",
+    "survivalMode": "サバイバルモード",
     "streak": "{{count}}日連続",
     "empty": "まだ習慣がありません。最初の習慣を追加しましょう！",
     "startNow": "今すぐ始めますか？",
@@ -48,7 +56,7 @@
     "buy": "購入",
     "owned": "所有済み",
     "equip": "装備する",
-    "notEnoughCoins": "コインが足りません"
+    "notEnoughCoins": "トークンが足りません"
   },
   "stats": {
     "title": "統計",
@@ -61,13 +69,18 @@
     "title": "プロフィール",
     "language": "言語",
     "theme": "テーマ",
-    "themeLight": "ライト",
-    "themeDark": "ダーク",
-    "themeSystem": "システム",
+    "presetLavender": "ラベンダー",
+    "presetRose": "ローズ",
+    "presetMint": "ミント",
+    "presetPeach": "ピーチ",
+    "coachTone": "コーチの口調",
+    "coachToneGentle": "優しい",
+    "coachToneDirect": "率直",
+    "coachTonePlayful": "陽気",
     "accessibility": "アクセシビリティ",
-    "fontSize": "文字サイズ",
     "reduceMotion": "モーションを減らす",
-    "highContrast": "高コントラスト",
+    "reduceEffects": "視覚効果を減らす",
+    "location": "位置情報に基づくリマインダー",
     "goPro": "Proにアップグレード"
   },
   "paywall": {

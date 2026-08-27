@@ -12,16 +12,20 @@
     "no": "Нет",
     "delete": "Удалить",
     "add": "Добавить",
-    "coins": "Монеты"
+    "coins": "Жетоны"
   },
   "onboarding": {
     "welcomeTitle": "Познакомьтесь со своим питомцем",
     "welcomeSubtitle": "Формируйте привычки вместе и наблюдайте, как растёт ваш питомец.",
-    "namePetTitle": "Дайте имя питомцу",
+    "yourNameTitle": "Как к вам обращаться?",
+    "yourNamePlaceholder": "Ваше имя",
     "namePetPlaceholder": "Придумайте имя",
+    "choosePetTitle": "Выберите и назовите питомца",
+    "locationTitle": "Привычки, которые подстраиваются под вас",
+    "locationSubtitle": "Разрешите доступ к геолокации, чтобы получать контекстные напоминания, например по прибытии домой.",
+    "allowLocation": "Разрешить геолокацию",
     "notificationsTitle": "Не сбивайтесь с пути",
     "notificationsSubtitle": "Разрешите напоминания, чтобы питомец никогда не голодал.",
-    "allowNotifications": "Разрешить уведомления",
     "getStarted": "Начать"
   },
   "home": {
@@ -29,15 +33,19 @@
     "startFocus": "Начать фокус-сессию",
     "askCoach": "Спросить коуча",
     "brainDump": "Разгрузить мысли",
-    "level": "Уровень {{level}}",
-    "hunger": "Голод",
-    "energy": "Энергия",
-    "happiness": "Счастье"
+    "energy": "Энергия"
+  },
+  "pet": {
+    "awake": "Бодрствует",
+    "asleep": "Спит",
+    "missingYou": "Скучает по вам"
   },
   "habits": {
     "title": "Привычки",
     "addHabit": "Добавить привычку",
     "newHabitPlaceholder": "Что вы хотите развить?",
+    "smallestNextStepPlaceholder": "Минимальный следующий шаг (необязательно)",
+    "survivalMode": "Режим выживания",
     "streak": "Серия из {{count}} дней",
     "empty": "Привычек пока нет. Добавьте первую!",
     "startNow": "Начать сейчас?",
@@ -48,7 +56,7 @@
     "buy": "Купить",
     "owned": "Куплено",
     "equip": "Надеть",
-    "notEnoughCoins": "Недостаточно монет"
+    "notEnoughCoins": "Недостаточно жетонов"
   },
   "stats": {
     "title": "Статистика",
@@ -61,13 +69,18 @@
     "title": "Профиль",
     "language": "Язык",
     "theme": "Тема",
-    "themeLight": "Светлая",
-    "themeDark": "Тёмная",
-    "themeSystem": "Системная",
+    "presetLavender": "Лаванда",
+    "presetRose": "Роза",
+    "presetMint": "Мята",
+    "presetPeach": "Персик",
+    "coachTone": "Тон коуча",
+    "coachToneGentle": "Мягкий",
+    "coachToneDirect": "Прямой",
+    "coachTonePlayful": "Игривый",
     "accessibility": "Доступность",
-    "fontSize": "Размер шрифта",
     "reduceMotion": "Уменьшить анимацию",
-    "highContrast": "Высокий контраст",
+    "reduceEffects": "Уменьшить визуальные эффекты",
+    "location": "Напоминания по геолокации",
     "goPro": "Перейти на Pro"
   },
   "paywall": {

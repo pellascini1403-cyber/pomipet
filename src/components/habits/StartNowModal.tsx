@@ -22,10 +22,10 @@ export const StartNowModal: React.FC<StartNowModalProps> = ({ visible, habit, on
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onDismiss}>
       <View style={styles.backdrop}>
         <GlassCard style={styles.card}>
-          <Text style={styles.emoji}>{habit?.emoji ?? '🎯'}</Text>
+          <Text style={styles.emoji}>🎯</Text>
           <Text style={[styles.title, { color: colors.textPrimary }]}>{t('habits.startNow')}</Text>
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-            {t('habits.startNowSubtitle')}
+            {habit?.smallestNextStep || t('habits.startNowSubtitle')}
           </Text>
           <View style={styles.actions}>
             <GlassButton label={t('common.skip')} variant="ghost" onPress={onDismiss} style={styles.actionButton} />

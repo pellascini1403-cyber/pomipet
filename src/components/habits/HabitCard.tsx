@@ -5,23 +5,23 @@ import { useTranslation } from 'react-i18next';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { GlassCard } from '../common/GlassCard';
 import { useTheme } from '../../context/ThemeContext';
-import { Habit } from '../../models/types';
+import { Habit, HabitLog } from '../../models/types';
+import { computeStreak, isDoneOn, todayKey } from '../../utils/habitStats';
 import { spacing, fontSizes, radii, fontFamily } from '../../theme/styles';
-
-function todayKey(): string {
-  return new Date().toISOString().slice(0, 10);
-}
 
 interface HabitCardProps {
   habit: Habit;
-  onToggleComplete: (habit: Habit) => void;
+  logs: HabitLog[];
+  onComplete: (habit: Habit) => void;
+  onSkip: (habit: Habit) => void;
   onPress?: (habit: Habit) => void;
 }
 
-export const HabitCard: React.FC<HabitCardProps> = ({ habit, onToggleComplete, onPress }) => {
+export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, onSkip, onPress }) => {
   const { colors } = useTheme();
   const { t } = useTranslation();
-  const completedToday = habit.completedDates.includes(todayKey());
+  const completedToday = isDoneOn(logs, todayKey());
+  const streak = computeStreak(logs);
   const swipeableRef = useRef<Swipeable>(null);
   const checkScale = useSharedValue(1);
 
@@ -36,9 +36,10 @@ export const HabitCard: React.FC<HabitCardProps> = ({ habit, onToggleComplete, o
     transform: [{ scale: checkScale.value }],
   }));
 
-  const handleSwipeOpen = () => {
+  const handleSwipeOpen = (direction: 'left' | 'right') => {
     swipeableRef.current?.close();
-    if (!completedToday) onToggleComplete(habit);
+    if (direction === 'left' && !completedToday) onComplete(habit);
+    if (direction === 'right') onSkip(habit);
   };
 
   return (
@@ -49,24 +50,37 @@ export const HabitCard: React.FC<HabitCardProps> = ({ habit, onToggleComplete, o
           <Text style={styles.swipeActionText}>✓</Text>
         </View>
       )}
+      renderRightActions={() => (
+        <View style={[styles.swipeAction, styles.swipeActionRight, { backgroundColor: colors.danger }]}>
+          <Text style={styles.swipeActionText}>✕</Text>
+        </View>
+      )}
       leftThreshold={64}
+      rightThreshold={64}
       overshootLeft={false}
+      overshootRight={false}
       onSwipeableOpen={handleSwipeOpen}
     >
       <Pressable onPress={() => onPress?.(habit)}>
         <GlassCard style={styles.card}>
-          <View style={[styles.colorDot, { backgroundColor: habit.color }]} />
           <View style={styles.content}>
-            <Text style={styles.emoji}>{habit.emoji}</Text>
             <View style={styles.textBlock}>
-              <Text style={[styles.title, { color: colors.textPrimary }]} numberOfLines={1}>
-                {habit.title}
-              </Text>
-              <Text style={[styles.streak, { color: colors.textSecondary }]}>
-                {t('habits.streak', { count: habit.streak })}
+              <View style={styles.titleRow}>
+                <Text style={[styles.title, { color: colors.textPrimary }]} numberOfLines={1}>
+                  {habit.title}
+                </Text>
+                {habit.survivalModeEnabled && <Text style={styles.survivalBadge}>🛟</Text>}
+              </View>
+              <Text style={[styles.subtitle, { color: colors.textSecondary }]} numberOfLines={1}>
+                {habit.smallestNextStep ? habit.smallestNextStep : t('habits.streak', { count: streak })}
               </Text>
             </View>
-            <Pressable onPress={() => onToggleComplete(habit)}>
+            {streak > 0 && (
+              <View style={styles.streakPill}>
+                <Text style={styles.streakPillText}>🔥{streak}</Text>
+              </View>
+            )}
+            <Pressable onPress={() => onComplete(habit)}>
               <Animated.View
                 style={[
                   styles.checkButton,
@@ -91,34 +105,37 @@ const styles = StyleSheet.create({
   card: {
     marginBottom: spacing.md,
   },
-  colorDot: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    width: 4,
-    borderTopLeftRadius: radii.lg,
-    borderBottomLeftRadius: radii.lg,
-  },
   content: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-  emoji: {
-    fontSize: fontSizes.xl,
-    marginRight: spacing.md,
-  },
   textBlock: {
     flex: 1,
+    marginRight: spacing.sm,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   title: {
     fontSize: fontSizes.md,
     fontWeight: '600',
     fontFamily,
   },
-  streak: {
+  survivalBadge: {
+    marginLeft: spacing.xs,
+    fontSize: fontSizes.sm,
+  },
+  subtitle: {
     fontSize: fontSizes.sm,
     marginTop: 2,
+  },
+  streakPill: {
+    marginRight: spacing.sm,
+  },
+  streakPillText: {
+    fontSize: fontSizes.sm,
+    fontWeight: '600',
   },
   checkButton: {
     width: 32,
@@ -140,6 +157,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
+  },
+  swipeActionRight: {
+    marginRight: 0,
+    marginLeft: spacing.sm,
   },
   swipeActionText: {
     color: '#FFFFFF',

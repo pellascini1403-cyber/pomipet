@@ -12,16 +12,20 @@
     "no": "No",
     "delete": "Delete",
     "add": "Add",
-    "coins": "Coins"
+    "coins": "Tokens"
   },
   "onboarding": {
     "welcomeTitle": "Meet your new companion",
     "welcomeSubtitle": "Build habits together and watch your pet grow.",
-    "namePetTitle": "Name your pet",
+    "yourNameTitle": "What should we call you?",
+    "yourNamePlaceholder": "Your name",
     "namePetPlaceholder": "Pick a name",
+    "choosePetTitle": "Choose and name your pet",
+    "locationTitle": "Habits that meet you where you are",
+    "locationSubtitle": "Allow location so we can suggest context-based reminders, like when you get home.",
+    "allowLocation": "Allow location",
     "notificationsTitle": "Stay on track",
     "notificationsSubtitle": "Allow reminders so your pet never goes hungry.",
-    "allowNotifications": "Allow notifications",
     "getStarted": "Get started"
   },
   "home": {
@@ -29,15 +33,19 @@
     "startFocus": "Start focus",
     "askCoach": "Ask coach",
     "brainDump": "Brain dump",
-    "level": "Level {{level}}",
-    "hunger": "Hunger",
-    "energy": "Energy",
-    "happiness": "Happiness"
+    "energy": "Energy"
+  },
+  "pet": {
+    "awake": "Awake",
+    "asleep": "Asleep",
+    "missingYou": "Missing you"
   },
   "habits": {
     "title": "Habits",
     "addHabit": "Add habit",
     "newHabitPlaceholder": "What do you want to build?",
+    "smallestNextStepPlaceholder": "Smallest next step (optional)",
+    "survivalMode": "Survival mode",
     "streak": "{{count}} day streak",
     "empty": "No habits yet. Add your first one!",
     "startNow": "Start now?",
@@ -48,7 +56,7 @@
     "buy": "Buy",
     "owned": "Owned",
     "equip": "Equip",
-    "notEnoughCoins": "Not enough coins"
+    "notEnoughCoins": "Not enough tokens"
   },
   "stats": {
     "title": "Stats",
@@ -61,13 +69,18 @@
     "title": "Profile",
     "language": "Language",
     "theme": "Theme",
-    "themeLight": "Light",
-    "themeDark": "Dark",
-    "themeSystem": "System",
+    "presetLavender": "Lavender",
+    "presetRose": "Rose",
+    "presetMint": "Mint",
+    "presetPeach": "Peach",
+    "coachTone": "Coach tone",
+    "coachToneGentle": "Gentle",
+    "coachToneDirect": "Direct",
+    "coachTonePlayful": "Playful",
     "accessibility": "Accessibility",
-    "fontSize": "Font size",
     "reduceMotion": "Reduce motion",
-    "highContrast": "High contrast",
+    "reduceEffects": "Reduce visual effects",
+    "location": "Location-based reminders",
     "goPro": "Go Pro"
   },
   "paywall": {

@@ -6,6 +6,7 @@ import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
+import { computeBestStreak, countDoneInRange, dateKeyDaysAgo, todayKey } from '../utils/habitStats';
 import { spacing, fontSizes, radii, fontFamily } from '../theme/styles';
 
 const DAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -21,23 +22,26 @@ function lastSevenDays(): string[] {
 export const StatsScreen: React.FC = () => {
   const { colors } = useTheme();
   const { t } = useTranslation();
-  const { habits, dailyStats } = useLocalStorage();
+  const { habits, habitLogs, dailyStats } = useLocalStorage();
 
   const week = useMemo(() => lastSevenDays(), []);
 
   const focusByDay = week.map((date) => dailyStats.find((entry) => entry.date === date)?.focusMinutes ?? 0);
   const maxFocus = Math.max(1, ...focusByDay);
 
-  const activeHabits = habits.filter((habit) => !habit.archived);
+  const activeHabits = habits.filter((habit) => habit.active);
   const totalFocusMinutes = dailyStats.reduce((sum, entry) => sum + entry.focusMinutes, 0);
-  const bestStreak = activeHabits.reduce((max, habit) => Math.max(max, habit.bestStreak), 0);
 
-  const totalCompletions = activeHabits.reduce((sum, habit) => sum + habit.completedDates.length, 0);
+  const logsByHabit = (habitId: string) => habitLogs.filter((log) => log.habitId === habitId);
+  const bestStreak = activeHabits.reduce((max, habit) => Math.max(max, computeBestStreak(logsByHabit(habit.habitId))), 0);
+
+  const today = todayKey();
+  const totalCompletions = activeHabits.reduce(
+    (sum, habit) => sum + countDoneInRange(logsByHabit(habit.habitId), dateKeyDaysAgo(3650), today),
+    0,
+  );
   const totalPossible = activeHabits.reduce((sum, habit) => {
-    const daysSinceCreated = Math.max(
-      1,
-      Math.ceil((Date.now() - new Date(habit.createdAt).getTime()) / (1000 * 60 * 60 * 24)),
-    );
+    const daysSinceCreated = Math.max(1, Math.ceil((Date.now() - habit.createdAt) / (1000 * 60 * 60 * 24)));
     return sum + daysSinceCreated;
   }, 0);
   const completionRate = totalPossible > 0 ? Math.round((totalCompletions / totalPossible) * 100) : 0;

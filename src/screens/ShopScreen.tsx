@@ -2,35 +2,76 @@ import React from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
-import { ShopItem } from '../models/types';
+import { RootStackParamList } from '../navigation/AppNavigator';
+import { GlassThemePreset, ShopItem } from '../models/types';
 import { spacing, fontSizes, radii } from '../theme/styles';
 
+const ICON_BY_TYPE: Record<ShopItem['type'], string> = {
+  pet: '🐾',
+  background: '🖼️',
+  accessory: '✨',
+  theme: '🎨',
+};
+
 export const ShopScreen: React.FC = () => {
-  const { colors } = useTheme();
+  const { colors, preset, setPreset } = useTheme();
   const { t } = useTranslation();
-  const { pet, setPet, shopItems, setShopItems } = useLocalStorage();
-  const { spendCoins } = usePet();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { pet, setPet, profile, shopItems, ownedItemIds, setOwnedItemIds } = useLocalStorage();
+  const { spendTokens } = usePet();
+
+  if (!profile) return null;
+
+  const isOwned = (item: ShopItem) => ownedItemIds.includes(item.itemId);
+  const isLocked = (item: ShopItem) => item.tier === 'pro' && profile.proStatus !== 'pro';
+
+  const isEquipped = (item: ShopItem): boolean => {
+    switch (item.type) {
+      case 'background':
+        return pet.equippedBackground === item.itemId;
+      case 'accessory':
+        return pet.equippedAccessories.includes(item.itemId);
+      case 'pet':
+        return pet.species === item.category;
+      case 'theme':
+        return preset === item.category;
+      default:
+        return false;
+    }
+  };
 
   const buyItem = (item: ShopItem) => {
-    if (item.owned) return;
-    const success = spendCoins(item.price);
-    if (!success) return;
-    setShopItems((prev) => prev.map((entry) => (entry.id === item.id ? { ...entry, owned: true } : entry)));
+    if (isLocked(item)) {
+      navigation.navigate('ProPaywall');
+      return;
+    }
+    if (!spendTokens(item.tokenPrice)) return;
+    setOwnedItemIds((prev) => [...prev, item.itemId]);
   };
 
   const equipItem = (item: ShopItem) => {
-    setPet((prev) => ({
-      ...prev,
-      equippedItemIds: prev.equippedItemIds.includes(item.id)
-        ? prev.equippedItemIds.filter((id) => id !== item.id)
-        : [...prev.equippedItemIds, item.id],
-    }));
+    if (item.type === 'background') {
+      setPet((prev) => ({ ...prev, equippedBackground: item.itemId }));
+    } else if (item.type === 'accessory') {
+      setPet((prev) => ({
+        ...prev,
+        equippedAccessories: prev.equippedAccessories.includes(item.itemId)
+          ? prev.equippedAccessories.filter((id) => id !== item.itemId)
+          : [...prev.equippedAccessories, item.itemId],
+      }));
+    } else if (item.type === 'pet') {
+      setPet((prev) => ({ ...prev, species: item.category, tier: item.tier }));
+    } else if (item.type === 'theme') {
+      setPreset(item.category as GlassThemePreset);
+    }
   };
 
   return (
@@ -39,25 +80,27 @@ export const ShopScreen: React.FC = () => {
         title={t('shop.title')}
         rightSlot={
           <View style={[styles.coinPill, { backgroundColor: colors.glass, borderColor: colors.glassBorder }]}>
-            <Text style={{ color: colors.textPrimary }}>🪙 {pet.coins}</Text>
+            <Text style={{ color: colors.textPrimary }}>🪙 {profile.tokens}</Text>
           </View>
         }
       />
       <FlatList
         data={shopItems}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.itemId}
         numColumns={2}
         contentContainerStyle={styles.list}
         columnWrapperStyle={styles.row}
         renderItem={({ item }) => {
-          const equipped = pet.equippedItemIds.includes(item.id);
+          const owned = isOwned(item);
+          const locked = isLocked(item);
+          const equipped = isEquipped(item);
           return (
             <GlassCard style={styles.itemCard}>
-              <Text style={styles.itemEmoji}>{item.emoji}</Text>
+              <Text style={styles.itemEmoji}>{ICON_BY_TYPE[item.type]}</Text>
               <Text style={[styles.itemName, { color: colors.textPrimary }]} numberOfLines={1}>
                 {item.name}
               </Text>
-              {item.owned ? (
+              {owned ? (
                 <GlassButton
                   label={equipped ? t('common.done') : t('shop.equip')}
                   variant={equipped ? 'secondary' : 'ghost'}
@@ -66,9 +109,9 @@ export const ShopScreen: React.FC = () => {
                 />
               ) : (
                 <GlassButton
-                  label={`${t('shop.buy')} 🪙${item.price}`}
+                  label={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} 🪙${item.tokenPrice}`}
                   onPress={() => buyItem(item)}
-                  disabled={pet.coins < item.price}
+                  disabled={!locked && profile.tokens < item.tokenPrice}
                   style={styles.itemButton}
                 />
               )}

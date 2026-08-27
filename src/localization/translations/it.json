@@ -12,16 +12,20 @@
     "no": "No",
     "delete": "Elimina",
     "add": "Aggiungi",
-    "coins": "Monete"
+    "coins": "Gettoni"
   },
   "onboarding": {
     "welcomeTitle": "Incontra il tuo nuovo compagno",
     "welcomeSubtitle": "Costruite insieme delle abitudini e guardate il vostro pet crescere.",
-    "namePetTitle": "Dai un nome al tuo pet",
+    "yourNameTitle": "Come dobbiamo chiamarti?",
+    "yourNamePlaceholder": "Il tuo nome",
     "namePetPlaceholder": "Scegli un nome",
+    "choosePetTitle": "Scegli e dai un nome al tuo pet",
+    "locationTitle": "Abitudini che si adattano a te",
+    "locationSubtitle": "Consenti la posizione per suggerire promemoria contestuali, ad esempio quando arrivi a casa.",
+    "allowLocation": "Consenti posizione",
     "notificationsTitle": "Resta in carreggiata",
     "notificationsSubtitle": "Consenti i promemoria così il tuo pet non avrà mai fame.",
-    "allowNotifications": "Consenti notifiche",
     "getStarted": "Inizia"
   },
   "home": {
@@ -29,15 +33,19 @@
     "startFocus": "Avvia concentrazione",
     "askCoach": "Chiedi al coach",
     "brainDump": "Svuota la mente",
-    "level": "Livello {{level}}",
-    "hunger": "Fame",
-    "energy": "Energia",
-    "happiness": "Felicità"
+    "energy": "Energia"
+  },
+  "pet": {
+    "awake": "Sveglio",
+    "asleep": "Addormentato",
+    "missingYou": "Sente la tua mancanza"
   },
   "habits": {
     "title": "Abitudini",
     "addHabit": "Aggiungi abitudine",
     "newHabitPlaceholder": "Cosa vuoi costruire?",
+    "smallestNextStepPlaceholder": "Passo minimo successivo (opzionale)",
+    "survivalMode": "Modalità sopravvivenza",
     "streak": "Serie di {{count}} giorni",
     "empty": "Ancora nessuna abitudine. Aggiungi la prima!",
     "startNow": "Iniziare ora?",
@@ -48,7 +56,7 @@
     "buy": "Compra",
     "owned": "Posseduto",
     "equip": "Equipaggia",
-    "notEnoughCoins": "Monete insufficienti"
+    "notEnoughCoins": "Gettoni insufficienti"
   },
   "stats": {
     "title": "Statistiche",
@@ -61,13 +69,18 @@
     "title": "Profilo",
     "language": "Lingua",
     "theme": "Tema",
-    "themeLight": "Chiaro",
-    "themeDark": "Scuro",
-    "themeSystem": "Sistema",
+    "presetLavender": "Lavanda",
+    "presetRose": "Rosa",
+    "presetMint": "Menta",
+    "presetPeach": "Pesca",
+    "coachTone": "Tono del coach",
+    "coachToneGentle": "Delicato",
+    "coachToneDirect": "Diretto",
+    "coachTonePlayful": "Giocoso",
     "accessibility": "Accessibilità",
-    "fontSize": "Dimensione testo",
     "reduceMotion": "Riduci movimento",
-    "highContrast": "Contrasto elevato",
+    "reduceEffects": "Riduci effetti visivi",
+    "location": "Promemoria basati sulla posizione",
     "goPro": "Passa a Pro"
   },
   "paywall": {

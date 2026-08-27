@@ -4,6 +4,8 @@ import {
   BrainDumpEntry,
   DailyStats,
   Habit,
+  HabitLog,
+  MemoryAlbumItem,
   PetState,
   ShopItem,
   UserProfile,
@@ -11,64 +13,62 @@ import {
 
 const KEYS = {
   habits: '@pomipet/habits',
+  habitLogs: '@pomipet/habit_logs',
   pet: '@pomipet/pet',
   profile: '@pomipet/profile',
   brainDump: '@pomipet/brain_dump',
   dailyStats: '@pomipet/daily_stats',
   shopItems: '@pomipet/shop_items',
+  ownedItemIds: '@pomipet/owned_item_ids',
+  memoryAlbum: '@pomipet/memory_album',
 } as const;
 
 export const defaultPet: PetState = {
+  petId: 'local-pet',
   name: 'Pomi',
   species: 'sprout',
-  stage: 'egg',
-  level: 1,
-  xp: 0,
-  xpToNextLevel: 100,
-  happiness: 80,
+  tier: 'free',
   energy: 100,
-  hunger: 70,
-  coins: 20,
-  equippedItemIds: [],
-  lastInteractionAt: new Date().toISOString(),
-};
-
-export const defaultProfile: UserProfile = {
-  id: 'local-user',
-  displayName: 'Friend',
-  isPro: false,
-  createdAt: new Date().toISOString(),
-  onboardingCompleted: false,
-  language: 'en',
+  lastInteractionAt: Date.now(),
+  state: 'awake',
+  equippedBackground: '',
+  equippedAccessories: [],
 };
 
 export const defaultShopItems: ShopItem[] = [
-  { id: 'hat-party', name: 'Party Hat', emoji: '🎉', price: 30, category: 'accessory', owned: false },
-  { id: 'glasses-cool', name: 'Cool Glasses', emoji: '🕶️', price: 40, category: 'accessory', owned: false },
-  { id: 'bg-beach', name: 'Beach Background', emoji: '🏖️', price: 60, category: 'background', owned: false },
-  { id: 'bg-space', name: 'Space Background', emoji: '🌌', price: 60, category: 'background', owned: false },
-  { id: 'food-apple', name: 'Shiny Apple', emoji: '🍎', price: 10, category: 'food', owned: false },
-  { id: 'food-cake', name: 'Birthday Cake', emoji: '🎂', price: 25, category: 'food', owned: false },
-  { id: 'toy-ball', name: 'Bouncy Ball', emoji: '🎾', price: 15, category: 'toy', owned: false },
-  { id: 'toy-kite', name: 'Kite', emoji: '🪁', price: 35, category: 'toy', owned: false },
+  { itemId: 'pet-cat', name: 'Kitten', type: 'pet', tokenPrice: 80, tier: 'free', category: 'cat' },
+  { itemId: 'pet-dragon', name: 'Baby Dragon', type: 'pet', tokenPrice: 200, tier: 'pro', category: 'dragon' },
+  { itemId: 'bg-beach', name: 'Beach', type: 'background', tokenPrice: 60, tier: 'free', category: 'beach' },
+  { itemId: 'bg-space', name: 'Space', type: 'background', tokenPrice: 90, tier: 'pro', category: 'space' },
+  { itemId: 'acc-hat', name: 'Party Hat', type: 'accessory', tokenPrice: 30, tier: 'free', category: 'hat' },
+  { itemId: 'acc-glasses', name: 'Cool Glasses', type: 'accessory', tokenPrice: 40, tier: 'free', category: 'glasses' },
+  { itemId: 'theme-rose', name: 'Rose Theme', type: 'theme', tokenPrice: 50, tier: 'free', category: 'rose' },
+  { itemId: 'theme-mint', name: 'Mint Theme', type: 'theme', tokenPrice: 50, tier: 'free', category: 'mint' },
+  { itemId: 'theme-peach', name: 'Peach Theme', type: 'theme', tokenPrice: 70, tier: 'pro', category: 'peach' },
 ];
 
 type Updater<T> = T | ((prev: T) => T);
 
 interface LocalStorageContextValue {
   isReady: boolean;
+  profile: UserProfile | null;
+  setProfile: (updater: Updater<UserProfile | null>) => void;
   habits: Habit[];
   setHabits: (updater: Updater<Habit[]>) => void;
+  habitLogs: HabitLog[];
+  setHabitLogs: (updater: Updater<HabitLog[]>) => void;
   pet: PetState;
   setPet: (updater: Updater<PetState>) => void;
-  profile: UserProfile;
-  setProfile: (updater: Updater<UserProfile>) => void;
   brainDump: BrainDumpEntry[];
   setBrainDump: (updater: Updater<BrainDumpEntry[]>) => void;
   dailyStats: DailyStats[];
   setDailyStats: (updater: Updater<DailyStats[]>) => void;
   shopItems: ShopItem[];
   setShopItems: (updater: Updater<ShopItem[]>) => void;
+  ownedItemIds: string[];
+  setOwnedItemIds: (updater: Updater<string[]>) => void;
+  memoryAlbum: MemoryAlbumItem[];
+  setMemoryAlbum: (updater: Updater<MemoryAlbumItem[]>) => void;
 }
 
 const LocalStorageContext = createContext<LocalStorageContextValue | undefined>(undefined);
@@ -79,12 +79,15 @@ function resolveUpdater<T>(updater: Updater<T>, prev: T): T {
 
 export const LocalStorageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isReady, setIsReady] = useState(false);
+  const [profile, setProfileState] = useState<UserProfile | null>(null);
   const [habits, setHabitsState] = useState<Habit[]>([]);
+  const [habitLogs, setHabitLogsState] = useState<HabitLog[]>([]);
   const [pet, setPetState] = useState<PetState>(defaultPet);
-  const [profile, setProfileState] = useState<UserProfile>(defaultProfile);
   const [brainDump, setBrainDumpState] = useState<BrainDumpEntry[]>([]);
   const [dailyStats, setDailyStatsState] = useState<DailyStats[]>([]);
   const [shopItems, setShopItemsState] = useState<ShopItem[]>(defaultShopItems);
+  const [ownedItemIds, setOwnedItemIdsState] = useState<string[]>([]);
+  const [memoryAlbum, setMemoryAlbumState] = useState<MemoryAlbumItem[]>([]);
   const loadedOnce = useRef(false);
 
   useEffect(() => {
@@ -96,12 +99,15 @@ export const LocalStorageProvider: React.FC<{ children: React.ReactNode }> = ({ 
         const entries = await AsyncStorage.multiGet(Object.values(KEYS));
         const map = Object.fromEntries(entries);
 
+        if (map[KEYS.profile]) setProfileState(JSON.parse(map[KEYS.profile] as string));
         if (map[KEYS.habits]) setHabitsState(JSON.parse(map[KEYS.habits] as string));
+        if (map[KEYS.habitLogs]) setHabitLogsState(JSON.parse(map[KEYS.habitLogs] as string));
         if (map[KEYS.pet]) setPetState({ ...defaultPet, ...JSON.parse(map[KEYS.pet] as string) });
-        if (map[KEYS.profile]) setProfileState({ ...defaultProfile, ...JSON.parse(map[KEYS.profile] as string) });
         if (map[KEYS.brainDump]) setBrainDumpState(JSON.parse(map[KEYS.brainDump] as string));
         if (map[KEYS.dailyStats]) setDailyStatsState(JSON.parse(map[KEYS.dailyStats] as string));
         if (map[KEYS.shopItems]) setShopItemsState(JSON.parse(map[KEYS.shopItems] as string));
+        if (map[KEYS.ownedItemIds]) setOwnedItemIdsState(JSON.parse(map[KEYS.ownedItemIds] as string));
+        if (map[KEYS.memoryAlbum]) setMemoryAlbumState(JSON.parse(map[KEYS.memoryAlbum] as string));
       } catch {
         // corrupted or unavailable storage: continue with in-memory defaults
       } finally {
@@ -110,68 +116,36 @@ export const LocalStorageProvider: React.FC<{ children: React.ReactNode }> = ({ 
     })();
   }, []);
 
-  const setHabits = (updater: Updater<Habit[]>) => {
-    setHabitsState((prev) => {
-      const next = resolveUpdater(updater, prev);
-      AsyncStorage.setItem(KEYS.habits, JSON.stringify(next)).catch(() => undefined);
-      return next;
-    });
-  };
-
-  const setPet = (updater: Updater<PetState>) => {
-    setPetState((prev) => {
-      const next = resolveUpdater(updater, prev);
-      AsyncStorage.setItem(KEYS.pet, JSON.stringify(next)).catch(() => undefined);
-      return next;
-    });
-  };
-
-  const setProfile = (updater: Updater<UserProfile>) => {
-    setProfileState((prev) => {
-      const next = resolveUpdater(updater, prev);
-      AsyncStorage.setItem(KEYS.profile, JSON.stringify(next)).catch(() => undefined);
-      return next;
-    });
-  };
-
-  const setBrainDump = (updater: Updater<BrainDumpEntry[]>) => {
-    setBrainDumpState((prev) => {
-      const next = resolveUpdater(updater, prev);
-      AsyncStorage.setItem(KEYS.brainDump, JSON.stringify(next)).catch(() => undefined);
-      return next;
-    });
-  };
-
-  const setDailyStats = (updater: Updater<DailyStats[]>) => {
-    setDailyStatsState((prev) => {
-      const next = resolveUpdater(updater, prev);
-      AsyncStorage.setItem(KEYS.dailyStats, JSON.stringify(next)).catch(() => undefined);
-      return next;
-    });
-  };
-
-  const setShopItems = (updater: Updater<ShopItem[]>) => {
-    setShopItemsState((prev) => {
-      const next = resolveUpdater(updater, prev);
-      AsyncStorage.setItem(KEYS.shopItems, JSON.stringify(next)).catch(() => undefined);
-      return next;
-    });
-  };
+  function bind<T>(key: string, setState: React.Dispatch<React.SetStateAction<T>>) {
+    return (updater: Updater<T>) => {
+      setState((prev) => {
+        const next = resolveUpdater(updater, prev);
+        AsyncStorage.setItem(key, JSON.stringify(next)).catch(() => undefined);
+        return next;
+      });
+    };
+  }
 
   const value: LocalStorageContextValue = {
     isReady,
-    habits,
-    setHabits,
-    pet,
-    setPet,
     profile,
-    setProfile,
+    setProfile: bind(KEYS.profile, setProfileState),
+    habits,
+    setHabits: bind(KEYS.habits, setHabitsState),
+    habitLogs,
+    setHabitLogs: bind(KEYS.habitLogs, setHabitLogsState),
+    pet,
+    setPet: bind(KEYS.pet, setPetState),
     brainDump,
-    setBrainDump,
+    setBrainDump: bind(KEYS.brainDump, setBrainDumpState),
     dailyStats,
-    setDailyStats,
+    setDailyStats: bind(KEYS.dailyStats, setDailyStatsState),
     shopItems,
-    setShopItems,
+    setShopItems: bind(KEYS.shopItems, setShopItemsState),
+    ownedItemIds,
+    setOwnedItemIds: bind(KEYS.ownedItemIds, setOwnedItemIdsState),
+    memoryAlbum,
+    setMemoryAlbum: bind(KEYS.memoryAlbum, setMemoryAlbumState),
   };
 
   return <LocalStorageContext.Provider value={value}>{children}</LocalStorageContext.Provider>;

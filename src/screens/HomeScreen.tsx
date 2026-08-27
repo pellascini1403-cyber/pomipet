@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { TopHeader } from '../components/common/TopHeader';
@@ -34,10 +34,15 @@ export const HomeScreen: React.FC = () => {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const { pet, profile } = useLocalStorage();
-  const { mood } = usePet();
+  const { playWithPet } = usePet();
   const [showFocus, setShowFocus] = useState(false);
   const [showCoach, setShowCoach] = useState(false);
   const [showBrainDump, setShowBrainDump] = useState(false);
+
+  if (!profile) return null;
+
+  const stateLabel =
+    pet.state === 'awake' ? t('pet.awake') : pet.state === 'asleep' ? t('pet.asleep') : t('pet.missingYou');
 
   return (
     <LinearGradient colors={colors.background} style={styles.container}>
@@ -45,37 +50,25 @@ export const HomeScreen: React.FC = () => {
         title={t('home.greeting', { name: profile.displayName })}
         rightSlot={
           <View style={[styles.coinPill, { backgroundColor: colors.glass, borderColor: colors.glassBorder }]}>
-            <Text style={{ color: colors.textPrimary }}>🪙 {pet.coins}</Text>
+            <Text style={{ color: colors.textPrimary }}>🪙 {profile.tokens}</Text>
           </View>
         }
       />
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.petSection}>
-          <Pet2DCanvas stage={pet.stage} mood={mood} />
+          <Pressable onPress={playWithPet}>
+            <Pet2DCanvas species={pet.species} state={pet.state} />
+          </Pressable>
           <View style={styles.clockOverlay}>
-            <FloatingClock label={t('home.level', { level: pet.level })} />
+            <FloatingClock label={stateLabel} />
           </View>
         </View>
 
         <GlassCard style={styles.statsCard}>
           <StatBar
-            label={t('home.hunger')}
-            value={pet.hunger}
-            color={colors.warning}
-            trackColor={colors.glassBorder}
-            textColor={colors.textPrimary}
-          />
-          <StatBar
             label={t('home.energy')}
             value={pet.energy}
             color={colors.accentSecondary}
-            trackColor={colors.glassBorder}
-            textColor={colors.textPrimary}
-          />
-          <StatBar
-            label={t('home.happiness')}
-            value={pet.happiness}
-            color={colors.accent}
             trackColor={colors.glassBorder}
             textColor={colors.textPrimary}
           />

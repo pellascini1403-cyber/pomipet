@@ -12,16 +12,20 @@
     "no": "Nein",
     "delete": "Löschen",
     "add": "Hinzufügen",
-    "coins": "Münzen"
+    "coins": "Token"
   },
   "onboarding": {
     "welcomeTitle": "Lerne deinen neuen Begleiter kennen",
     "welcomeSubtitle": "Baut gemeinsam Gewohnheiten auf und seht euer Haustier wachsen.",
-    "namePetTitle": "Gib deinem Haustier einen Namen",
+    "yourNameTitle": "Wie sollen wir dich nennen?",
+    "yourNamePlaceholder": "Dein Name",
     "namePetPlaceholder": "Wähle einen Namen",
+    "choosePetTitle": "Wähle und benenne dein Haustier",
+    "locationTitle": "Gewohnheiten, die sich dir anpassen",
+    "locationSubtitle": "Erlaube den Standort, damit wir kontextbezogene Erinnerungen vorschlagen können, z. B. wenn du nach Hause kommst.",
+    "allowLocation": "Standort erlauben",
     "notificationsTitle": "Bleib auf Kurs",
     "notificationsSubtitle": "Erlaube Erinnerungen, damit dein Haustier nie hungert.",
-    "allowNotifications": "Benachrichtigungen erlauben",
     "getStarted": "Loslegen"
   },
   "home": {
@@ -29,15 +33,19 @@
     "startFocus": "Fokus starten",
     "askCoach": "Coach fragen",
     "brainDump": "Gedanken loswerden",
-    "level": "Level {{level}}",
-    "hunger": "Hunger",
-    "energy": "Energie",
-    "happiness": "Glück"
+    "energy": "Energie"
+  },
+  "pet": {
+    "awake": "Wach",
+    "asleep": "Schläft",
+    "missingYou": "Vermisst dich"
   },
   "habits": {
     "title": "Gewohnheiten",
     "addHabit": "Gewohnheit hinzufügen",
     "newHabitPlaceholder": "Was möchtest du aufbauen?",
+    "smallestNextStepPlaceholder": "Kleinster nächster Schritt (optional)",
+    "survivalMode": "Überlebensmodus",
     "streak": "{{count}} Tage in Folge",
     "empty": "Noch keine Gewohnheiten. Füge die erste hinzu!",
     "startNow": "Jetzt starten?",
@@ -48,7 +56,7 @@
     "buy": "Kaufen",
     "owned": "Im Besitz",
     "equip": "Ausrüsten",
-    "notEnoughCoins": "Nicht genug Münzen"
+    "notEnoughCoins": "Nicht genug Token"
   },
   "stats": {
     "title": "Statistiken",
@@ -61,13 +69,18 @@
     "title": "Profil",
     "language": "Sprache",
     "theme": "Design",
-    "themeLight": "Hell",
-    "themeDark": "Dunkel",
-    "themeSystem": "System",
+    "presetLavender": "Lavendel",
+    "presetRose": "Rosé",
+    "presetMint": "Minze",
+    "presetPeach": "Pfirsich",
+    "coachTone": "Coach-Ton",
+    "coachToneGentle": "Sanft",
+    "coachToneDirect": "Direkt",
+    "coachTonePlayful": "Verspielt",
     "accessibility": "Barrierefreiheit",
-    "fontSize": "Schriftgröße",
     "reduceMotion": "Bewegung reduzieren",
-    "highContrast": "Hoher Kontrast",
+    "reduceEffects": "Visuelle Effekte reduzieren",
+    "location": "Standortbasierte Erinnerungen",
     "goPro": "Pro werden"
   },
   "paywall": {

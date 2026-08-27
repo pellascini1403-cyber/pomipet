@@ -21,7 +21,7 @@ export const ProPaywallScreen: React.FC = () => {
   const { setProfile } = useLocalStorage();
 
   const subscribe = () => {
-    setProfile((prev) => ({ ...prev, isPro: true }));
+    setProfile((prev) => (prev ? { ...prev, proStatus: 'pro' } : prev));
     navigation.goBack();
   };
 

@@ -4,32 +4,49 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import * as Location from 'expo-location';
 import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
 import { useTheme } from '../context/ThemeContext';
-import { useAccessibility } from '../context/AccessibilityContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { supportedLanguages } from '../localization/i18n';
+import { PRESET_SWATCH } from '../theme/colors';
 import { RootStackParamList } from '../navigation/AppNavigator';
-import { ThemeMode } from '../models/types';
+import { GlassThemePreset, UserProfile } from '../models/types';
 import { spacing, fontSizes, radii } from '../theme/styles';
 
-const THEME_MODES: ThemeMode[] = ['light', 'dark', 'system'];
+const PRESETS: GlassThemePreset[] = ['lavender', 'rose', 'mint', 'peach'];
+const COACH_TONES: UserProfile['coachTone'][] = ['gentle', 'direct', 'playful'];
 
 export const ProfileScreen: React.FC = () => {
-  const { colors, mode, setMode } = useTheme();
+  const { colors, preset, setPreset } = useTheme();
   const { t, i18n } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { profile, setProfile } = useLocalStorage();
-  const { fontScale, reduceMotion, highContrast, setFontScale, setReduceMotion, setHighContrast } = useAccessibility();
 
-  const themeLabel = (value: ThemeMode) =>
-    value === 'light' ? t('profile.themeLight') : value === 'dark' ? t('profile.themeDark') : t('profile.themeSystem');
+  if (!profile) return null;
+
+  const presetLabel = (value: GlassThemePreset) => t(`profile.preset${value.charAt(0).toUpperCase()}${value.slice(1)}`);
+  const coachToneLabel = (value: UserProfile['coachTone']) =>
+    t(`profile.coachTone${value.charAt(0).toUpperCase()}${value.slice(1)}`);
 
   const changeLanguage = (lang: string) => {
     i18n.changeLanguage(lang);
-    setProfile((prev) => ({ ...prev, language: lang }));
+    setProfile((prev) => (prev ? { ...prev, language: lang } : prev));
+  };
+
+  const toggleLocation = async (value: boolean) => {
+    if (!value) {
+      setProfile((prev) => (prev ? { ...prev, locationEnabled: false } : prev));
+      return;
+    }
+    try {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      setProfile((prev) => (prev ? { ...prev, locationEnabled: status === 'granted' } : prev));
+    } catch {
+      setProfile((prev) => (prev ? { ...prev, locationEnabled: false } : prev));
+    }
   };
 
   return (
@@ -40,7 +57,7 @@ export const ProfileScreen: React.FC = () => {
           <TextInput
             style={[styles.nameInput, { color: colors.textPrimary, borderColor: colors.glassBorder }]}
             value={profile.displayName}
-            onChangeText={(text) => setProfile((prev) => ({ ...prev, displayName: text }))}
+            onChangeText={(text) => setProfile((prev) => (prev ? { ...prev, displayName: text } : prev))}
           />
         </GlassCard>
 
@@ -70,20 +87,41 @@ export const ProfileScreen: React.FC = () => {
         <GlassCard style={styles.card}>
           <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('profile.theme')}</Text>
           <View style={styles.chipRow}>
-            {THEME_MODES.map((value) => (
+            {PRESETS.map((value) => (
               <Pressable
                 key={value}
-                onPress={() => setMode(value)}
+                onPress={() => setPreset(value)}
+                style={[
+                  styles.presetChip,
+                  {
+                    borderColor: preset === value ? colors.textPrimary : colors.glassBorder,
+                  },
+                ]}
+              >
+                <View style={[styles.swatch, { backgroundColor: PRESET_SWATCH[value] }]} />
+                <Text style={{ color: colors.textPrimary }}>{presetLabel(value)}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </GlassCard>
+
+        <GlassCard style={styles.card}>
+          <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('profile.coachTone')}</Text>
+          <View style={styles.chipRow}>
+            {COACH_TONES.map((value) => (
+              <Pressable
+                key={value}
+                onPress={() => setProfile((prev) => (prev ? { ...prev, coachTone: value } : prev))}
                 style={[
                   styles.chip,
                   {
                     borderColor: colors.glassBorder,
-                    backgroundColor: mode === value ? colors.accent : 'transparent',
+                    backgroundColor: profile.coachTone === value ? colors.accent : 'transparent',
                   },
                 ]}
               >
-                <Text style={{ color: mode === value ? colors.textInverse : colors.textPrimary }}>
-                  {themeLabel(value)}
+                <Text style={{ color: profile.coachTone === value ? colors.textInverse : colors.textPrimary }}>
+                  {coachToneLabel(value)}
                 </Text>
               </Pressable>
             ))}
@@ -94,30 +132,28 @@ export const ProfileScreen: React.FC = () => {
           <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('profile.accessibility')}</Text>
 
           <View style={styles.settingRow}>
-            <Text style={{ color: colors.textPrimary }}>{t('profile.fontSize')}</Text>
-            <View style={styles.fontStepper}>
-              <Pressable onPress={() => setFontScale(Math.max(0.85, fontScale - 0.1))} style={styles.stepperButton}>
-                <Text style={{ color: colors.textPrimary }}>−</Text>
-              </Pressable>
-              <Text style={{ color: colors.textPrimary }}>{Math.round(fontScale * 100)}%</Text>
-              <Pressable onPress={() => setFontScale(Math.min(1.4, fontScale + 0.1))} style={styles.stepperButton}>
-                <Text style={{ color: colors.textPrimary }}>+</Text>
-              </Pressable>
-            </View>
-          </View>
-
-          <View style={styles.settingRow}>
             <Text style={{ color: colors.textPrimary }}>{t('profile.reduceMotion')}</Text>
-            <Switch value={reduceMotion} onValueChange={setReduceMotion} />
+            <Switch
+              value={profile.reduceMotion}
+              onValueChange={(value) => setProfile((prev) => (prev ? { ...prev, reduceMotion: value } : prev))}
+            />
           </View>
 
           <View style={styles.settingRow}>
-            <Text style={{ color: colors.textPrimary }}>{t('profile.highContrast')}</Text>
-            <Switch value={highContrast} onValueChange={setHighContrast} />
+            <Text style={{ color: colors.textPrimary }}>{t('profile.reduceEffects')}</Text>
+            <Switch
+              value={profile.reduceEffects}
+              onValueChange={(value) => setProfile((prev) => (prev ? { ...prev, reduceEffects: value } : prev))}
+            />
+          </View>
+
+          <View style={styles.settingRow}>
+            <Text style={{ color: colors.textPrimary }}>{t('profile.location')}</Text>
+            <Switch value={profile.locationEnabled} onValueChange={toggleLocation} />
           </View>
         </GlassCard>
 
-        {!profile.isPro && (
+        {profile.proStatus !== 'pro' && (
           <GlassButton label={t('profile.goPro')} onPress={() => navigation.navigate('ProPaywall')} style={styles.proButton} />
         )}
       </ScrollView>
@@ -160,23 +196,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
   },
+  presetChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    borderWidth: 1,
+    borderRadius: radii.round,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+  },
+  swatch: {
+    width: 14,
+    height: 14,
+    borderRadius: radii.round,
+  },
   settingRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: spacing.xs,
-  },
-  fontStepper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  stepperButton: {
-    width: 28,
-    height: 28,
-    borderRadius: radii.round,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   proButton: {
     marginTop: spacing.sm,

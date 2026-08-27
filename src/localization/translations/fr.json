@@ -12,16 +12,20 @@
     "no": "Non",
     "delete": "Supprimer",
     "add": "Ajouter",
-    "coins": "Pièces"
+    "coins": "Jetons"
   },
   "onboarding": {
     "welcomeTitle": "Rencontrez votre nouveau compagnon",
     "welcomeSubtitle": "Construisez des habitudes ensemble et regardez votre animal grandir.",
-    "namePetTitle": "Nommez votre animal",
+    "yourNameTitle": "Comment devons-nous vous appeler ?",
+    "yourNamePlaceholder": "Votre prénom",
     "namePetPlaceholder": "Choisissez un nom",
+    "choosePetTitle": "Choisissez et nommez votre animal",
+    "locationTitle": "Des habitudes qui s'adaptent à vous",
+    "locationSubtitle": "Autorisez la localisation pour des rappels contextuels, comme à votre arrivée chez vous.",
+    "allowLocation": "Autoriser la localisation",
     "notificationsTitle": "Restez sur la bonne voie",
     "notificationsSubtitle": "Autorisez les rappels pour que votre animal n'ait jamais faim.",
-    "allowNotifications": "Autoriser les notifications",
     "getStarted": "Commencer"
   },
   "home": {
@@ -29,15 +33,19 @@
     "startFocus": "Démarrer la concentration",
     "askCoach": "Demander au coach",
     "brainDump": "Vider son esprit",
-    "level": "Niveau {{level}}",
-    "hunger": "Faim",
-    "energy": "Énergie",
-    "happiness": "Bonheur"
+    "energy": "Énergie"
+  },
+  "pet": {
+    "awake": "Éveillé",
+    "asleep": "Endormi",
+    "missingYou": "Vous manque"
   },
   "habits": {
     "title": "Habitudes",
     "addHabit": "Ajouter une habitude",
     "newHabitPlaceholder": "Que voulez-vous construire ?",
+    "smallestNextStepPlaceholder": "Plus petite étape suivante (facultatif)",
+    "survivalMode": "Mode survie",
     "streak": "Série de {{count}} jours",
     "empty": "Pas encore d'habitudes. Ajoutez la première !",
     "startNow": "Commencer maintenant ?",
@@ -48,7 +56,7 @@
     "buy": "Acheter",
     "owned": "Possédé",
     "equip": "Équiper",
-    "notEnoughCoins": "Pas assez de pièces"
+    "notEnoughCoins": "Pas assez de jetons"
   },
   "stats": {
     "title": "Statistiques",
@@ -61,13 +69,18 @@
     "title": "Profil",
     "language": "Langue",
     "theme": "Thème",
-    "themeLight": "Clair",
-    "themeDark": "Sombre",
-    "themeSystem": "Système",
+    "presetLavender": "Lavande",
+    "presetRose": "Rose",
+    "presetMint": "Menthe",
+    "presetPeach": "Pêche",
+    "coachTone": "Ton du coach",
+    "coachToneGentle": "Doux",
+    "coachToneDirect": "Direct",
+    "coachTonePlayful": "Ludique",
     "accessibility": "Accessibilité",
-    "fontSize": "Taille de police",
     "reduceMotion": "Réduire les animations",
-    "highContrast": "Contraste élevé",
+    "reduceEffects": "Réduire les effets visuels",
+    "location": "Rappels basés sur la position",
     "goPro": "Passer Pro"
   },
   "paywall": {

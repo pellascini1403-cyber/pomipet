@@ -6,7 +6,6 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useFonts } from 'expo-font';
 import './src/localization/i18n';
 import { ThemeProvider } from './src/context/ThemeContext';
-import { AccessibilityProvider } from './src/context/AccessibilityContext';
 import { LocalStorageProvider } from './src/context/LocalStorageContext';
 import { PetProvider } from './src/context/PetContext';
 import { AppNavigator } from './src/navigation/AppNavigator';
@@ -23,16 +22,14 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <ThemeProvider>
-          <AccessibilityProvider>
-            <LocalStorageProvider>
-              <PetProvider>
-                <StatusBar style="auto" />
-                <AppNavigator />
-              </PetProvider>
-            </LocalStorageProvider>
-          </AccessibilityProvider>
-        </ThemeProvider>
+        <LocalStorageProvider>
+          <ThemeProvider>
+            <PetProvider>
+              <StatusBar style="auto" />
+              <AppNavigator />
+            </PetProvider>
+          </ThemeProvider>
+        </LocalStorageProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

@@ -15,7 +15,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GlassButton } from '../common/GlassButton';
 import { useTheme } from '../../context/ThemeContext';
 import { useLocalStorage } from '../../context/LocalStorageContext';
-import { usePet } from '../../context/PetContext';
 import { getCoachReply } from '../../api/claude';
 import { AICoachMessage } from '../../models/types';
 import { spacing, fontSizes, radii } from '../../theme/styles';
@@ -29,8 +28,7 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
   const { colors } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { pet, habits } = useLocalStorage();
-  const { mood } = usePet();
+  const { pet, habits, profile } = useLocalStorage();
   const [messages, setMessages] = useState<AICoachMessage[]>([]);
   const [input, setInput] = useState('');
   const [isThinking, setIsThinking] = useState(false);
@@ -53,8 +51,9 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
     try {
       const reply = await getCoachReply(nextMessages, {
         petName: pet.name,
-        petMood: mood,
-        activeHabits: habits.filter((h) => !h.archived).map((h) => h.title),
+        petState: pet.state,
+        activeHabits: habits.filter((h) => h.active).map((h) => h.title),
+        coachTone: profile?.coachTone,
       });
       setMessages((prev) => [
         ...prev,

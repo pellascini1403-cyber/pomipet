@@ -1,37 +1,76 @@
-export type PetMood = 'happy' | 'content' | 'sad' | 'sleepy' | 'excited';
+export type GlassThemePreset = 'lavender' | 'rose' | 'mint' | 'peach';
 
-export type PetStage = 'egg' | 'baby' | 'teen' | 'adult';
-
-export interface PetState {
-  name: string;
-  species: string;
-  stage: PetStage;
-  level: number;
-  xp: number;
-  xpToNextLevel: number;
-  happiness: number;
-  energy: number;
-  hunger: number;
-  coins: number;
-  equippedItemIds: string[];
-  lastInteractionAt: string;
+export interface UserProfile {
+  userId: string;
+  email: string;
+  displayName: string;
+  language: string;
+  timezone: string;
+  locationEnabled: boolean;
+  createdAt: number;
+  tokens: number;
+  proStatus: 'free' | 'pro';
+  uiTheme: GlassThemePreset;
+  reduceMotion: boolean;
+  reduceEffects: boolean;
+  coachTone: 'gentle' | 'direct' | 'playful';
 }
 
-export type HabitFrequency = 'daily' | 'weekly' | 'custom';
+export type PetPresenceState = 'awake' | 'asleep' | 'missing-you';
+
+export interface PetState {
+  petId: string;
+  name: string;
+  species: string;
+  tier: 'free' | 'pro';
+  energy: number; // 0-100, drains ONLY by time
+  lastInteractionAt: number;
+  state: PetPresenceState;
+  equippedBackground: string;
+  equippedAccessories: string[];
+}
 
 export interface Habit {
-  id: string;
+  habitId: string;
+  userId: string;
   title: string;
-  emoji: string;
-  frequency: HabitFrequency;
-  targetDaysPerWeek: number;
-  reminderTime?: string;
-  streak: number;
-  bestStreak: number;
-  completedDates: string[];
-  createdAt: string;
-  color: string;
-  archived: boolean;
+  description?: string;
+  smallestNextStep?: string;
+  durationEstimateMinutes?: number;
+  type: 'daily' | 'weekly' | 'custom';
+  active: boolean;
+  createdAt: number;
+  survivalModeEnabled: boolean;
+  reminderType: 'time' | 'context';
+  reminderValue?: string;
+}
+
+export interface HabitLog {
+  logId: string;
+  habitId: string;
+  date: string; // YYYY-MM-DD
+  status: 'done' | 'skipped' | 'started';
+  completedAt?: number;
+  usedSurvivalMode: boolean;
+}
+
+export interface ShopItem {
+  itemId: string;
+  name: string;
+  type: 'pet' | 'background' | 'accessory' | 'theme';
+  tokenPrice: number;
+  usdPrice?: number;
+  tier: 'free' | 'pro';
+  category: string;
+  previewUrl?: string;
+}
+
+export interface MemoryAlbumItem {
+  albumId: string;
+  caption: string;
+  imageUrl: string;
+  createdAt: number;
+  type: 'milestone' | 'background' | 'pet';
 }
 
 export interface FocusSession {
@@ -51,33 +90,12 @@ export interface BrainDumpEntry {
   resolved: boolean;
 }
 
-export type ShopItemCategory = 'accessory' | 'background' | 'food' | 'toy';
-
-export interface ShopItem {
-  id: string;
-  name: string;
-  emoji: string;
-  price: number;
-  category: ShopItemCategory;
-  owned: boolean;
-}
-
-export interface UserProfile {
-  id: string;
-  displayName: string;
-  email?: string;
-  isPro: boolean;
-  createdAt: string;
-  onboardingCompleted: boolean;
-  language: string;
-}
-
 export interface DailyStats {
   date: string;
   habitsCompleted: number;
   habitsTotal: number;
   focusMinutes: number;
-  coinsEarned: number;
+  tokensEarned: number;
 }
 
 export interface AICoachMessage {
@@ -85,12 +103,4 @@ export interface AICoachMessage {
   role: 'user' | 'assistant';
   content: string;
   createdAt: string;
-}
-
-export type ThemeMode = 'light' | 'dark' | 'system';
-
-export interface AccessibilitySettings {
-  fontScale: number;
-  reduceMotion: boolean;
-  highContrast: boolean;
 }

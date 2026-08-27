@@ -96,7 +96,7 @@ export const FocusTimerModal: React.FC<FocusTimerModalProps> = ({
             entry.date === today ? { ...entry, focusMinutes: entry.focusMinutes + durationMinutes } : entry,
           );
         }
-        return [...prev, { date: today, habitsCompleted: 0, habitsTotal: 0, focusMinutes: durationMinutes, coinsEarned: 0 }];
+        return [...prev, { date: today, habitsCompleted: 0, habitsTotal: 0, focusMinutes: durationMinutes, tokensEarned: 0 }];
       });
 
       onComplete?.(habitId);
