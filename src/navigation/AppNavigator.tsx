@@ -2,7 +2,8 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Text } from 'react-native';
+import { Text, StyleSheet } from 'react-native';
+import { BlurView } from 'expo-blur';
 import { useTranslation } from 'react-i18next';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { useTheme } from '../context/ThemeContext';
@@ -47,13 +48,14 @@ const MainTabs: React.FC = () => {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: colors.accent,
+        tabBarStyle: styles.tabBar,
+        tabBarBackground: () => <BlurView intensity={50} tint="light" style={StyleSheet.absoluteFill} />,
+        tabBarActiveTintColor: colors.textPrimary,
         tabBarInactiveTintColor: colors.textSecondary,
-        tabBarStyle: { backgroundColor: colors.tabBarBackground, borderTopWidth: 0 },
         tabBarIcon: () => <Text style={{ fontSize: 20 }}>{TAB_ICONS[route.name]}</Text>,
       })}
     >
-      <Tab.Screen name="Home" component={HomeScreen} options={{ tabBarLabel: 'PomiPet' }} />
+      <Tab.Screen name="Home" component={HomeScreen} options={{ tabBarLabel: 'Pet' }} />
       <Tab.Screen name="Habits" component={HabitsScreen} options={{ tabBarLabel: t('habits.title') }} />
       <Tab.Screen name="Shop" component={ShopScreen} options={{ tabBarLabel: t('shop.title') }} />
       <Tab.Screen name="Stats" component={StatsScreen} options={{ tabBarLabel: t('stats.title') }} />
@@ -82,3 +84,14 @@ export const AppNavigator: React.FC = () => {
     </NavigationContainer>
   );
 };
+
+const styles = StyleSheet.create({
+  tabBar: {
+    position: 'absolute',
+    borderTopWidth: 0,
+    elevation: 0,
+    height: 70,
+    paddingBottom: 10,
+    backgroundColor: 'rgba(255,255,255,0.4)',
+  },
+});
