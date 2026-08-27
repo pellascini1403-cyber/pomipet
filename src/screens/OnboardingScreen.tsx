@@ -72,7 +72,7 @@ export const OnboardingScreen: React.FC = () => {
   };
 
   return (
-    <LinearGradient colors={colors.background} style={[styles.container, { paddingTop: insets.top + spacing.xl }]}>
+    <LinearGradient colors={colors.backgroundGradient} style={[styles.container, { paddingTop: insets.top + spacing.xl }]}>
       <GlassCard style={styles.card}>
         {step === 0 && (
           <>

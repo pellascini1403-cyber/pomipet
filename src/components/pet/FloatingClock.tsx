@@ -19,7 +19,7 @@ export const FloatingClock: React.FC<FloatingClockProps> = ({ label }) => {
   const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   return (
-    <View style={[styles.pill, { backgroundColor: colors.glass, borderColor: colors.glassBorder }]}>
+    <View style={[styles.pill, { backgroundColor: colors.glassBg, borderColor: colors.glassBorder }]}>
       <Text style={[styles.time, { color: colors.textPrimary }]}>{time}</Text>
       {label ? <Text style={[styles.label, { color: colors.textSecondary }]}>{label}</Text> : null}
     </View>

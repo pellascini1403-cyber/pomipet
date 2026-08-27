@@ -45,11 +45,11 @@ export const HomeScreen: React.FC = () => {
     pet.state === 'awake' ? t('pet.awake') : pet.state === 'asleep' ? t('pet.asleep') : t('pet.missingYou');
 
   return (
-    <LinearGradient colors={colors.background} style={styles.container}>
+    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
       <TopHeader
         title={t('home.greeting', { name: profile.displayName })}
         rightSlot={
-          <View style={[styles.coinPill, { backgroundColor: colors.glass, borderColor: colors.glassBorder }]}>
+          <View style={[styles.coinPill, { backgroundColor: colors.glassBg, borderColor: colors.glassBorder }]}>
             <Text style={{ color: colors.textPrimary }}>🪙 {profile.tokens}</Text>
           </View>
         }
@@ -68,7 +68,7 @@ export const HomeScreen: React.FC = () => {
           <StatBar
             label={t('home.energy')}
             value={pet.energy}
-            color={colors.accentSecondary}
+            color={colors.accentSoft}
             trackColor={colors.glassBorder}
             textColor={colors.textPrimary}
           />

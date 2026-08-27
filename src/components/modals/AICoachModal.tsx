@@ -77,7 +77,7 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView
-        style={[styles.container, { paddingTop: insets.top, backgroundColor: colors.background[0] }]}
+        style={[styles.container, { paddingTop: insets.top, backgroundColor: colors.backgroundGradient[0] }]}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.header}>
@@ -97,7 +97,7 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
                 styles.bubble,
                 item.role === 'user'
                   ? { alignSelf: 'flex-end', backgroundColor: colors.accent }
-                  : { alignSelf: 'flex-start', backgroundColor: colors.glass },
+                  : { alignSelf: 'flex-start', backgroundColor: colors.glassBg },
               ]}
             >
               <Text style={{ color: item.role === 'user' ? colors.textInverse : colors.textPrimary }}>

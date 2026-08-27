@@ -19,7 +19,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   padded = true,
   ...rest
 }) => {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const { profile } = useLocalStorage();
   const effectiveIntensity = profile?.reduceEffects ? Math.min(intensity, 12) : intensity;
 
@@ -32,12 +32,8 @@ export const GlassCard: React.FC<GlassCardProps> = ({
       ]}
       {...rest}
     >
-      <BlurView
-        intensity={effectiveIntensity}
-        tint={isDark ? 'dark' : 'light'}
-        style={[StyleSheet.absoluteFill, styles.blur]}
-      />
-      <View style={[styles.overlay, { backgroundColor: colors.glass }, padded && styles.padded]}>
+      <BlurView intensity={effectiveIntensity} tint="light" style={[StyleSheet.absoluteFill, styles.blur]} />
+      <View style={[styles.overlay, { backgroundColor: colors.glassBg }, padded && styles.padded]}>
         {children}
       </View>
     </View>

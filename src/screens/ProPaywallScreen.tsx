@@ -26,7 +26,7 @@ export const ProPaywallScreen: React.FC = () => {
   };
 
   return (
-    <LinearGradient colors={colors.background} style={styles.container}>
+    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
       <TopHeader title={t('paywall.title')} onBack={() => navigation.goBack()} />
       <View style={styles.content}>
         <Text style={styles.emoji}>🌟</Text>

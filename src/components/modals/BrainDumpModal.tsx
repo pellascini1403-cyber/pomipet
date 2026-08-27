@@ -70,7 +70,7 @@ export const BrainDumpModal: React.FC<BrainDumpModalProps> = ({ visible, onClose
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView
-        style={[styles.container, { paddingTop: insets.top, backgroundColor: colors.background[0] }]}
+        style={[styles.container, { paddingTop: insets.top, backgroundColor: colors.backgroundGradient[0] }]}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.header}>

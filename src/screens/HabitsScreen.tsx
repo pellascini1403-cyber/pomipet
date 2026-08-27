@@ -76,7 +76,7 @@ export const HabitsScreen: React.FC = () => {
   };
 
   return (
-    <LinearGradient colors={colors.background} style={styles.container}>
+    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
       <TopHeader title={t('habits.title')} />
 
       <View style={styles.addForm}>

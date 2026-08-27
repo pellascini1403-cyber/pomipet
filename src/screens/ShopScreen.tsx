@@ -75,11 +75,11 @@ export const ShopScreen: React.FC = () => {
   };
 
   return (
-    <LinearGradient colors={colors.background} style={styles.container}>
+    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
       <TopHeader
         title={t('shop.title')}
         rightSlot={
-          <View style={[styles.coinPill, { backgroundColor: colors.glass, borderColor: colors.glassBorder }]}>
+          <View style={[styles.coinPill, { backgroundColor: colors.glassBg, borderColor: colors.glassBorder }]}>
             <Text style={{ color: colors.textPrimary }}>🪙 {profile.tokens}</Text>
           </View>
         }

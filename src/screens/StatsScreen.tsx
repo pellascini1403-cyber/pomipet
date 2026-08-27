@@ -47,7 +47,7 @@ export const StatsScreen: React.FC = () => {
   const completionRate = totalPossible > 0 ? Math.round((totalCompletions / totalPossible) * 100) : 0;
 
   return (
-    <LinearGradient colors={colors.background} style={styles.container}>
+    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
       <TopHeader title={t('stats.title')} />
       <ScrollView contentContainerStyle={styles.scroll}>
         <GlassCard style={styles.card}>
@@ -60,7 +60,7 @@ export const StatsScreen: React.FC = () => {
                     styles.bar,
                     {
                       height: 12 + (minutes / maxFocus) * 80,
-                      backgroundColor: colors.accentSecondary,
+                      backgroundColor: colors.accentSoft,
                     },
                   ]}
                 />

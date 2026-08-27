@@ -34,7 +34,7 @@ export const GlassButton: React.FC<GlassButtonProps> = ({
   const { colors } = useTheme();
 
   const backgroundColor =
-    variant === 'primary' ? colors.accent : variant === 'secondary' ? colors.accentSecondary : 'transparent';
+    variant === 'primary' ? colors.accent : variant === 'secondary' ? colors.accentSoft : 'transparent';
   const textColor = variant === 'ghost' ? colors.textPrimary : colors.textInverse;
 
   const handlePress = () => {

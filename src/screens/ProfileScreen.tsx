@@ -50,7 +50,7 @@ export const ProfileScreen: React.FC = () => {
   };
 
   return (
-    <LinearGradient colors={colors.background} style={styles.container}>
+    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
       <TopHeader title={t('profile.title')} />
       <ScrollView contentContainerStyle={styles.scroll}>
         <GlassCard style={styles.card}>
