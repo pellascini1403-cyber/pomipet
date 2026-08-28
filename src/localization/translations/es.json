@@ -40,7 +40,8 @@
     "greeting": "Hola, {{name}}",
     "askCoach": "Preguntar al coach",
     "energyLabel": "Energía",
-    "sleeping": "Durmiendo plácidamente..."
+    "sleeping": "Durmiendo plácidamente...",
+    "tabLabel": "Inicio"
   },
   "pet": {
     "awake": "Despierto",
@@ -94,7 +95,8 @@
     "reduceMotion": "Reducir movimiento",
     "reduceEffects": "Reducir efectos visuales",
     "location": "Recordatorios por ubicación",
-    "goPro": "Hazte Pro"
+    "goPro": "Hazte Pro",
+    "viewStats": "Ver estadísticas"
   },
   "paywall": {
     "title": "PomiPet Pro",

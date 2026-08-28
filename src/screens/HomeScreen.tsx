@@ -18,6 +18,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
 import { MainTabParamList } from '../navigation/AppNavigator';
+import { TAB_BAR_CLEARANCE } from '../navigation/CustomTabBar';
 import { isDoneOn, todayKey } from '../utils/habitStats';
 import { spacing, fontSizes, radii } from '../theme/styles';
 
@@ -171,7 +172,7 @@ const styles = StyleSheet.create({
   },
   scroll: {
     padding: spacing.md,
-    paddingBottom: spacing.xxl,
+    paddingBottom: TAB_BAR_CLEARANCE,
     gap: spacing.md,
   },
   coinPill: {

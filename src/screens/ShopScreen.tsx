@@ -13,6 +13,7 @@ import { usePet } from '../context/PetContext';
 import { RootStackParamList } from '../navigation/AppNavigator';
 import { GlassThemePreset, PetSpecies, ShopItem } from '../models/types';
 import { spacing, fontSizes, radii } from '../theme/styles';
+import { TAB_BAR_CLEARANCE } from '../navigation/CustomTabBar';
 
 const ICON_BY_TYPE: Record<ShopItem['type'], string> = {
   pet: '🐾',
@@ -190,7 +191,7 @@ const styles = StyleSheet.create({
   },
   list: {
     padding: spacing.md,
-    paddingBottom: spacing.xxl,
+    paddingBottom: TAB_BAR_CLEARANCE,
   },
   row: {
     gap: spacing.md,

@@ -25,6 +25,9 @@ export const GlassPalettes: Record<GlassThemePreset, {
   danger: string;
   shadow: string;
   tabBarBackground: string;
+  // Diagonal gradient for the floating pill nav bar - deeper/more saturated
+  // than the airy backgroundGradient so it reads as a distinct floating layer.
+  tabBarGradient: [string, string];
 }> = {
   lavender: {
     accent: '#C7B8EA',
@@ -35,6 +38,7 @@ export const GlassPalettes: Record<GlassThemePreset, {
     textPrimary: '#2D2738',
     textSecondary: '#6B637B',
     ...SEMANTIC,
+    tabBarGradient: ['#B9A6E8', '#6C5CE7'],
   },
   rose: {
     accent: '#F3B0C3',
@@ -45,6 +49,7 @@ export const GlassPalettes: Record<GlassThemePreset, {
     textPrimary: '#3B232A',
     textSecondary: '#7A525E',
     ...SEMANTIC,
+    tabBarGradient: ['#F0A8C9', '#D6449B'],
   },
   mint: {
     accent: '#A8E6CF',
@@ -55,6 +60,7 @@ export const GlassPalettes: Record<GlassThemePreset, {
     textPrimary: '#1B382B',
     textSecondary: '#4A705D',
     ...SEMANTIC,
+    tabBarGradient: ['#8FE3C7', '#2FAE8B'],
   },
   peach: {
     accent: '#FFD3B6',
@@ -65,6 +71,7 @@ export const GlassPalettes: Record<GlassThemePreset, {
     textPrimary: '#3D2A1D',
     textSecondary: '#7A5B47',
     ...SEMANTIC,
+    tabBarGradient: ['#FFC896', '#F2894E'],
   },
 };
 

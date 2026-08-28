@@ -2,8 +2,9 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
-import { useNavigation } from '@react-navigation/native';
+import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import * as Location from 'expo-location';
 import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
@@ -13,17 +14,23 @@ import { useAccessibility } from '../context/AccessibilityContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { changeAppLanguage, supportedLanguages } from '../localization/i18n';
 import { PRESET_SWATCH } from '../theme/colors';
-import { RootStackParamList } from '../navigation/AppNavigator';
+import { RootStackParamList, MainTabParamList } from '../navigation/AppNavigator';
 import { GlassThemePreset, UserProfile } from '../models/types';
 import { spacing, fontSizes, radii } from '../theme/styles';
+import { TAB_BAR_CLEARANCE } from '../navigation/CustomTabBar';
 
 const PRESETS: GlassThemePreset[] = ['lavender', 'rose', 'mint', 'peach'];
 const COACH_TONES: UserProfile['coachTone'][] = ['gentle', 'direct', 'playful'];
 
+type ProfileNavigationProp = CompositeNavigationProp<
+  BottomTabNavigationProp<MainTabParamList, 'Profile'>,
+  NativeStackNavigationProp<RootStackParamList>
+>;
+
 export const ProfileScreen: React.FC = () => {
   const { palette: colors, themePreset, setThemePreset } = useTheme();
   const { t, i18n } = useTranslation();
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const navigation = useNavigation<ProfileNavigationProp>();
   const { profile, setProfile } = useLocalStorage();
   const { reduceMotion, setReduceMotion, reduceEffects, setReduceEffects } = useAccessibility();
 
@@ -149,6 +156,8 @@ export const ProfileScreen: React.FC = () => {
           </View>
         </GlassCard>
 
+        <GlassButton title={t('profile.viewStats')} onPress={() => navigation.navigate('Stats')} style={styles.proButton} />
+
         {profile.proStatus !== 'pro' && (
           <GlassButton title={t('profile.goPro')} onPress={() => navigation.navigate('ProPaywall')} primary style={styles.proButton} />
         )}
@@ -163,7 +172,7 @@ const styles = StyleSheet.create({
   },
   scroll: {
     padding: spacing.md,
-    paddingBottom: spacing.xxl,
+    paddingBottom: TAB_BAR_CLEARANCE,
   },
   card: {
     marginBottom: spacing.md,

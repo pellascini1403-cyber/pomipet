@@ -40,7 +40,8 @@
     "greeting": "你好，{{name}}",
     "askCoach": "咨询教练",
     "energyLabel": "精力",
-    "sleeping": "正在安睡..."
+    "sleeping": "正在安睡...",
+    "tabLabel": "首页"
   },
   "pet": {
     "awake": "醒着",
@@ -94,7 +95,8 @@
     "reduceMotion": "减少动效",
     "reduceEffects": "减少视觉效果",
     "location": "基于位置的提醒",
-    "goPro": "升级到 Pro"
+    "goPro": "升级到 Pro",
+    "viewStats": "查看统计"
   },
   "paywall": {
     "title": "PomiPet Pro",

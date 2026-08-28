@@ -40,7 +40,8 @@
     "greeting": "Привет, {{name}}",
     "askCoach": "Спросить коуча",
     "energyLabel": "Энергия",
-    "sleeping": "Мирно спит..."
+    "sleeping": "Мирно спит...",
+    "tabLabel": "Главная"
   },
   "pet": {
     "awake": "Бодрствует",
@@ -94,7 +95,8 @@
     "reduceMotion": "Уменьшить анимацию",
     "reduceEffects": "Уменьшить визуальные эффекты",
     "location": "Напоминания по геолокации",
-    "goPro": "Перейти на Pro"
+    "goPro": "Перейти на Pro",
+    "viewStats": "Статистика"
   },
   "paywall": {
     "title": "PomiPet Pro",

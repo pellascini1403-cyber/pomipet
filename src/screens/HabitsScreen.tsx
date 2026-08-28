@@ -13,6 +13,7 @@ import { usePet } from '../context/PetContext';
 import { Habit, HabitIconKey, HabitLog } from '../models/types';
 import { isDoneOn, todayKey } from '../utils/habitStats';
 import { spacing, fontSizes, radii } from '../theme/styles';
+import { TAB_BAR_CLEARANCE } from '../navigation/CustomTabBar';
 
 export const HabitsScreen: React.FC = () => {
   const { palette: colors } = useTheme();
@@ -172,7 +173,7 @@ const styles = StyleSheet.create({
   },
   list: {
     padding: spacing.md,
-    paddingBottom: spacing.xxl,
+    paddingBottom: TAB_BAR_CLEARANCE,
   },
   empty: {
     textAlign: 'center',

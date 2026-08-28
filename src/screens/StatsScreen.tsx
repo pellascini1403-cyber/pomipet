@@ -8,6 +8,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { computeBestStreak, countDoneInRange, dateKeyDaysAgo, todayKey } from '../utils/habitStats';
 import { spacing, fontSizes, radii, fontFamily } from '../theme/styles';
+import { TAB_BAR_CLEARANCE } from '../navigation/CustomTabBar';
 
 const DAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
@@ -95,7 +96,7 @@ const styles = StyleSheet.create({
   },
   scroll: {
     padding: spacing.md,
-    paddingBottom: spacing.xxl,
+    paddingBottom: TAB_BAR_CLEARANCE,
     gap: spacing.md,
   },
   card: {

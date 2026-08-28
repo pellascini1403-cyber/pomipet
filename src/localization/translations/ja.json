@@ -40,7 +40,8 @@
     "greeting": "こんにちは、{{name}}さん",
     "askCoach": "コーチに相談",
     "energyLabel": "エネルギー",
-    "sleeping": "静かに眠っています..."
+    "sleeping": "静かに眠っています...",
+    "tabLabel": "ホーム"
   },
   "pet": {
     "awake": "起きている",
@@ -94,7 +95,8 @@
     "reduceMotion": "モーションを減らす",
     "reduceEffects": "視覚効果を減らす",
     "location": "位置情報に基づくリマインダー",
-    "goPro": "Proにアップグレード"
+    "goPro": "Proにアップグレード",
+    "viewStats": "統計を見る"
   },
   "paywall": {
     "title": "PomiPet Pro",

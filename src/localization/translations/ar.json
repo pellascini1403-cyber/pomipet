@@ -40,7 +40,8 @@
     "greeting": "مرحبًا، {{name}}",
     "askCoach": "اسأل المدرّب",
     "energyLabel": "الطاقة",
-    "sleeping": "ينام بهدوء..."
+    "sleeping": "ينام بهدوء...",
+    "tabLabel": "الرئيسية"
   },
   "pet": {
     "awake": "مستيقظ",
@@ -94,7 +95,8 @@
     "reduceMotion": "تقليل الحركة",
     "reduceEffects": "تقليل التأثيرات البصرية",
     "location": "تذكيرات حسب الموقع",
-    "goPro": "الترقية إلى Pro"
+    "goPro": "الترقية إلى Pro",
+    "viewStats": "عرض الإحصائيات"
   },
   "paywall": {
     "title": "PomiPet Pro",
