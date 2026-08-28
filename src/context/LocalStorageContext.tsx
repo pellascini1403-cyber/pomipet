@@ -33,18 +33,28 @@ export const defaultPet: PetState = {
   state: 'awake',
   equippedBackground: '',
   equippedAccessories: [],
+  equippedToys: [],
 };
 
+// tier: 'pro' gates an item behind the Pro subscription (paid with tokens once
+// unlocked). usdPrice marks a one-time real-money purchase instead, available
+// to free and Pro users alike - the two monetization tracks are independent.
 export const defaultShopItems: ShopItem[] = [
   { itemId: 'pet-cat', name: 'Kitten', type: 'pet', tokenPrice: 80, tier: 'free', category: 'cat' },
-  { itemId: 'pet-dragon', name: 'Baby Dragon', type: 'pet', tokenPrice: 200, tier: 'pro', category: 'dragon' },
-  { itemId: 'bg-beach', name: 'Beach', type: 'background', tokenPrice: 60, tier: 'free', category: 'beach' },
-  { itemId: 'bg-space', name: 'Space', type: 'background', tokenPrice: 90, tier: 'pro', category: 'space' },
+  { itemId: 'pet-dragon', name: 'Baby Dragon', type: 'pet', tokenPrice: 0, usdPrice: 2.99, tier: 'free', category: 'dragon' },
+  { itemId: 'bg-cozy-bedroom', name: 'Cozy Bedroom', type: 'background', tokenPrice: 60, tier: 'free', category: 'cozyBedroom' },
+  { itemId: 'bg-backyard-garden', name: 'Backyard Garden', type: 'background', tokenPrice: 90, tier: 'pro', category: 'backyardGarden' },
+  { itemId: 'bg-sunny-park', name: 'Sunny Park', type: 'background', tokenPrice: 0, usdPrice: 1.99, tier: 'free', category: 'sunnyPark' },
   { itemId: 'acc-hat', name: 'Party Hat', type: 'accessory', tokenPrice: 30, tier: 'free', category: 'hat' },
   { itemId: 'acc-glasses', name: 'Cool Glasses', type: 'accessory', tokenPrice: 40, tier: 'free', category: 'glasses' },
+  { itemId: 'acc-crown', name: 'Golden Crown', type: 'accessory', tokenPrice: 0, usdPrice: 1.99, tier: 'free', category: 'crown' },
+  { itemId: 'toy-duck', name: 'Rubber Duck', type: 'toy', tokenPrice: 25, tier: 'free', category: 'duck' },
+  { itemId: 'toy-bone', name: 'Squeaky Bone', type: 'toy', tokenPrice: 0, usdPrice: 0.99, tier: 'free', category: 'bone' },
+  { itemId: 'food-apple', name: 'Shiny Apple', type: 'food', tokenPrice: 10, tier: 'free', category: 'apple' },
+  { itemId: 'food-cake', name: 'Birthday Cake', type: 'food', tokenPrice: 0, usdPrice: 0.99, tier: 'free', category: 'cake' },
   { itemId: 'theme-rose', name: 'Rose Theme', type: 'theme', tokenPrice: 50, tier: 'free', category: 'rose' },
   { itemId: 'theme-mint', name: 'Mint Theme', type: 'theme', tokenPrice: 50, tier: 'free', category: 'mint' },
-  { itemId: 'theme-peach', name: 'Peach Theme', type: 'theme', tokenPrice: 70, tier: 'pro', category: 'peach' },
+  { itemId: 'theme-peach-bundle', name: 'Peach Bundle', type: 'theme', tokenPrice: 0, usdPrice: 2.99, tier: 'free', category: 'peach' },
 ];
 
 type Updater<T> = T | ((prev: T) => T);

@@ -28,7 +28,12 @@ export interface PetState {
   state: PetPresenceState;
   equippedBackground: string;
   equippedAccessories: string[];
+  equippedToys: string[];
+  lastFoodEmoji?: string;
+  lastFedAt?: number;
 }
+
+export type HabitIconKey = 'water' | 'reading' | 'workout' | 'meditation' | 'study' | 'timer';
 
 export interface Habit {
   habitId: string;
@@ -43,6 +48,7 @@ export interface Habit {
   survivalModeEnabled: boolean;
   reminderType: 'time' | 'context';
   reminderValue?: string;
+  icon?: HabitIconKey;
 }
 
 export interface HabitLog {
@@ -57,7 +63,7 @@ export interface HabitLog {
 export interface ShopItem {
   itemId: string;
   name: string;
-  type: 'pet' | 'background' | 'accessory' | 'theme';
+  type: 'pet' | 'background' | 'accessory' | 'theme' | 'toy' | 'food';
   tokenPrice: number;
   usdPrice?: number;
   tier: 'free' | 'pro';

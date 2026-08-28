@@ -7,7 +7,8 @@ import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
-import { Pet2DCanvas } from '../components/pet/Pet2DCanvas';
+import { PetStage } from '../components/pet/PetStage';
+import { SCENE_IDS, SceneId } from '../components/pet/BackgroundScene';
 import { FloatingClock } from '../components/pet/FloatingClock';
 import { FocusTimerModal } from '../components/focus/FocusTimerModal';
 import { AICoachModal } from '../components/modals/AICoachModal';
@@ -43,6 +44,10 @@ export const HomeScreen: React.FC = () => {
       todayKey(),
     ),
   ).length;
+
+  const sceneId = (SCENE_IDS as string[]).includes(pet.equippedBackground)
+    ? (pet.equippedBackground as SceneId)
+    : undefined;
 
   const showMissedYouNudge = pet.state === 'missing-you' && activeHabits.length > 0;
   const showSimplifyNudge = !showMissedYouNudge && activeHabits.length > SIMPLIFY_THRESHOLD;
@@ -103,7 +108,7 @@ export const HomeScreen: React.FC = () => {
 
         <View style={styles.petSection}>
           <Pressable onPress={playWithPet}>
-            <Pet2DCanvas species={pet.species} isSleeping={pet.state === 'asleep'} />
+            <PetStage pet={pet} sceneId={sceneId} />
           </Pressable>
           <Text style={[styles.petName, { color: colors.textPrimary }]}>{pet.name}</Text>
           <View style={styles.clockOverlay}>

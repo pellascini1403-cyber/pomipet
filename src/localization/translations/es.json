@@ -53,6 +53,7 @@
     "newHabitPlaceholder": "¿Qué quieres construir?",
     "smallestNextStepPlaceholder": "Paso mínimo siguiente (opcional)",
     "survivalMode": "Modo supervivencia",
+    "chooseIcon": "Elige un ícono",
     "streak": "Racha de {{count}} días",
     "empty": "Aún no hay hábitos. ¡Añade el primero!",
     "startNow": "¿Empezar ahora?",
@@ -67,6 +68,7 @@
     "buy": "Comprar",
     "owned": "Adquirido",
     "equip": "Equipar",
+    "feed": "Alimentar",
     "notEnoughCoins": "No tienes suficientes fichas"
   },
   "stats": {

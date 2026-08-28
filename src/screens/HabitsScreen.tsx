@@ -6,10 +6,11 @@ import { TopHeader } from '../components/common/TopHeader';
 import { GlassButton } from '../components/common/GlassButton';
 import { HabitCard } from '../components/habits/HabitCard';
 import { StartNowModal } from '../components/habits/StartNowModal';
+import { HabitIconPicker } from '../components/habits/HabitIcon';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
-import { Habit, HabitLog } from '../models/types';
+import { Habit, HabitIconKey, HabitLog } from '../models/types';
 import { isDoneOn, todayKey } from '../utils/habitStats';
 import { spacing, fontSizes, radii } from '../theme/styles';
 
@@ -21,6 +22,7 @@ export const HabitsScreen: React.FC = () => {
   const [newHabitTitle, setNewHabitTitle] = useState('');
   const [newSmallestStep, setNewSmallestStep] = useState('');
   const [survivalModeEnabled, setSurvivalModeEnabled] = useState(false);
+  const [newHabitIcon, setNewHabitIcon] = useState<HabitIconKey | undefined>();
   const [pendingStartHabit, setPendingStartHabit] = useState<Habit | null>(null);
 
   const visibleHabits = habits.filter((habit) => habit.active);
@@ -39,11 +41,13 @@ export const HabitsScreen: React.FC = () => {
       createdAt: Date.now(),
       survivalModeEnabled,
       reminderType: 'time',
+      icon: newHabitIcon,
     };
     setHabits((prev) => [...prev, habit]);
     setNewHabitTitle('');
     setNewSmallestStep('');
     setSurvivalModeEnabled(false);
+    setNewHabitIcon(undefined);
     setPendingStartHabit(habit);
   };
 
@@ -97,6 +101,11 @@ export const HabitsScreen: React.FC = () => {
           onChangeText={setNewSmallestStep}
           onSubmitEditing={addHabit}
         />
+        <View style={styles.iconPickerBlock}>
+          <Text style={[styles.iconPickerLabel, { color: colors.textSecondary }]}>{t('habits.chooseIcon')}</Text>
+          <HabitIconPicker selected={newHabitIcon} onSelect={setNewHabitIcon} />
+        </View>
+
         <View style={styles.survivalRow}>
           <Text style={{ color: colors.textPrimary }}>{t('habits.survivalMode')}</Text>
           <Switch value={survivalModeEnabled} onValueChange={setSurvivalModeEnabled} />
@@ -140,6 +149,13 @@ const styles = StyleSheet.create({
   },
   secondaryInput: {
     marginBottom: spacing.sm,
+  },
+  iconPickerBlock: {
+    marginBottom: spacing.sm,
+  },
+  iconPickerLabel: {
+    fontSize: fontSizes.sm,
+    marginBottom: spacing.xs,
   },
   survivalRow: {
     flexDirection: 'row',

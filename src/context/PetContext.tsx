@@ -25,10 +25,13 @@ function computeState(energy: number, lastInteractionAt: number): PetPresenceSta
   return 'awake';
 }
 
+const FOOD_ENERGY_BOOST = 30;
+
 interface PetContextValue {
   addTokens: (amount: number) => void;
   spendTokens: (amount: number) => boolean;
   playWithPet: () => void;
+  feedPet: (emoji: string) => void;
   rewardHabitCompletion: () => void;
   rewardFocusSession: (minutes: number) => void;
 }
@@ -76,6 +79,17 @@ export const PetProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     interact();
   };
 
+  const feedPet = (emoji: string) => {
+    setPet((prev) => ({
+      ...prev,
+      energy: clamp(prev.energy + FOOD_ENERGY_BOOST),
+      lastInteractionAt: Date.now(),
+      state: 'awake',
+      lastFoodEmoji: emoji,
+      lastFedAt: Date.now(),
+    }));
+  };
+
   const rewardHabitCompletion = () => {
     interact();
     addTokens(5);
@@ -90,6 +104,7 @@ export const PetProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     addTokens,
     spendTokens,
     playWithPet,
+    feedPet,
     rewardHabitCompletion,
     rewardFocusSession,
   };

@@ -53,6 +53,7 @@
     "newHabitPlaceholder": "你想养成什么习惯？",
     "smallestNextStepPlaceholder": "最小的下一步（可选）",
     "survivalMode": "生存模式",
+    "chooseIcon": "选择一个图标",
     "streak": "连续 {{count}} 天",
     "empty": "还没有习惯，添加第一个吧！",
     "startNow": "现在开始吗？",
@@ -67,6 +68,7 @@
     "buy": "购买",
     "owned": "已拥有",
     "equip": "装备",
+    "feed": "喂食",
     "notEnoughCoins": "代币不足"
   },
   "stats": {

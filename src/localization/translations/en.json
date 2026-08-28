@@ -53,6 +53,7 @@
     "newHabitPlaceholder": "What do you want to build?",
     "smallestNextStepPlaceholder": "Smallest next step (optional)",
     "survivalMode": "Survival mode",
+    "chooseIcon": "Choose an icon",
     "streak": "{{count}} day streak",
     "empty": "No habits yet. Add your first one!",
     "startNow": "Start now?",
@@ -67,6 +68,7 @@
     "buy": "Buy",
     "owned": "Owned",
     "equip": "Equip",
+    "feed": "Feed",
     "notEnoughCoins": "Not enough tokens"
   },
   "stats": {

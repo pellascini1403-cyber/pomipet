@@ -4,6 +4,7 @@ import { Swipeable } from 'react-native-gesture-handler';
 import { useTranslation } from 'react-i18next';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { GlassCard } from '../common/GlassCard';
+import { HabitIcon } from './HabitIcon';
 import { useTheme } from '../../context/ThemeContext';
 import { Habit, HabitLog } from '../../models/types';
 import { computeStreak, isDoneOn, todayKey } from '../../utils/habitStats';
@@ -64,6 +65,9 @@ export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, o
       <Pressable onPress={() => onPress?.(habit)}>
         <GlassCard style={styles.card}>
           <View style={styles.content}>
+            <View style={styles.iconSlot}>
+              <HabitIcon iconKey={habit.icon} size={36} />
+            </View>
             <View style={styles.textBlock}>
               <View style={styles.titleRow}>
                 <Text style={[styles.title, { color: colors.textPrimary }]} numberOfLines={1}>
@@ -108,6 +112,9 @@ const styles = StyleSheet.create({
   content: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  iconSlot: {
+    marginRight: spacing.sm,
   },
   textBlock: {
     flex: 1,

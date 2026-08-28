@@ -53,6 +53,7 @@
     "newHabitPlaceholder": "ما الذي تريد بناءه؟",
     "smallestNextStepPlaceholder": "أصغر خطوة تالية (اختياري)",
     "survivalMode": "وضع البقاء",
+    "chooseIcon": "اختر أيقونة",
     "streak": "سلسلة {{count}} يوم",
     "empty": "لا توجد عادات بعد. أضف أول عادة!",
     "startNow": "هل تريد البدء الآن؟",
@@ -67,6 +68,7 @@
     "buy": "شراء",
     "owned": "مملوك",
     "equip": "ارتداء",
+    "feed": "إطعام",
     "notEnoughCoins": "رموز غير كافية"
   },
   "stats": {

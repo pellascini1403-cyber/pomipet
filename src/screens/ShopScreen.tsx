@@ -19,6 +19,22 @@ const ICON_BY_TYPE: Record<ShopItem['type'], string> = {
   background: '🖼️',
   accessory: '✨',
   theme: '🎨',
+  toy: '🧸',
+  food: '🍽️',
+};
+
+// Per-category emoji overrides, for a bit more flavor than the generic type icon.
+const CATEGORY_EMOJI: Record<string, string> = {
+  duck: '🦆',
+  bone: '🦴',
+  apple: '🍎',
+  cake: '🎂',
+  crown: '👑',
+  hat: '🎉',
+  glasses: '🕶️',
+  cozyBedroom: '🛋️',
+  backyardGarden: '🌷',
+  sunnyPark: '🌳',
 };
 
 export const ShopScreen: React.FC = () => {
@@ -26,19 +42,23 @@ export const ShopScreen: React.FC = () => {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { pet, setPet, profile, shopItems, ownedItemIds, setOwnedItemIds } = useLocalStorage();
-  const { spendTokens } = usePet();
+  const { spendTokens, feedPet } = usePet();
 
   if (!profile) return null;
 
   const isOwned = (item: ShopItem) => ownedItemIds.includes(item.itemId);
-  const isLocked = (item: ShopItem) => item.tier === 'pro' && profile.proStatus !== 'pro';
+  // usdPrice items are a separate, real-money track and are never gated by the
+  // Pro subscription - only token-priced items can be locked behind it.
+  const isLocked = (item: ShopItem) => item.tier === 'pro' && !item.usdPrice && profile.proStatus !== 'pro';
 
   const isEquipped = (item: ShopItem): boolean => {
     switch (item.type) {
       case 'background':
-        return pet.equippedBackground === item.itemId;
+        return pet.equippedBackground === item.category;
       case 'accessory':
         return pet.equippedAccessories.includes(item.itemId);
+      case 'toy':
+        return pet.equippedToys.includes(item.itemId);
       case 'pet':
         return pet.species === item.category;
       case 'theme':
@@ -49,6 +69,20 @@ export const ShopScreen: React.FC = () => {
   };
 
   const buyItem = (item: ShopItem) => {
+    if (item.type === 'food') {
+      const emoji = CATEGORY_EMOJI[item.category] ?? ICON_BY_TYPE.food;
+      if (item.usdPrice) {
+        feedPet(emoji);
+      } else if (spendTokens(item.tokenPrice)) {
+        feedPet(emoji);
+      }
+      return;
+    }
+    if (item.usdPrice) {
+      // Mocked IAP: unlock instantly, no real payment SDK wired up yet.
+      setOwnedItemIds((prev) => [...prev, item.itemId]);
+      return;
+    }
     if (isLocked(item)) {
       navigation.navigate('ProPaywall');
       return;
@@ -59,13 +93,20 @@ export const ShopScreen: React.FC = () => {
 
   const equipItem = (item: ShopItem) => {
     if (item.type === 'background') {
-      setPet((prev) => ({ ...prev, equippedBackground: item.itemId }));
+      setPet((prev) => ({ ...prev, equippedBackground: item.category }));
     } else if (item.type === 'accessory') {
       setPet((prev) => ({
         ...prev,
         equippedAccessories: prev.equippedAccessories.includes(item.itemId)
           ? prev.equippedAccessories.filter((id) => id !== item.itemId)
           : [...prev.equippedAccessories, item.itemId],
+      }));
+    } else if (item.type === 'toy') {
+      setPet((prev) => ({
+        ...prev,
+        equippedToys: prev.equippedToys.includes(item.itemId)
+          ? prev.equippedToys.filter((id) => id !== item.itemId)
+          : [...prev.equippedToys, item.itemId],
       }));
     } else if (item.type === 'pet') {
       setPet((prev) => ({ ...prev, species: item.category, tier: item.tier }));
@@ -94,13 +135,22 @@ export const ShopScreen: React.FC = () => {
           const owned = isOwned(item);
           const locked = isLocked(item);
           const equipped = isEquipped(item);
+          const priceLabel = item.usdPrice ? `$${item.usdPrice.toFixed(2)}` : `🪙${item.tokenPrice}`;
+
           return (
             <GlassCard style={styles.itemCard}>
-              <Text style={styles.itemEmoji}>{ICON_BY_TYPE[item.type]}</Text>
+              <Text style={styles.itemEmoji}>{CATEGORY_EMOJI[item.category] ?? ICON_BY_TYPE[item.type]}</Text>
               <Text style={[styles.itemName, { color: colors.textPrimary }]} numberOfLines={1}>
                 {item.name}
               </Text>
-              {owned ? (
+              {item.type === 'food' ? (
+                <GlassButton
+                  title={`${t('shop.feed')} ${priceLabel}`}
+                  onPress={() => buyItem(item)}
+                  primary
+                  style={styles.itemButton}
+                />
+              ) : owned ? (
                 <GlassButton
                   title={equipped ? t('common.done') : t('shop.equip')}
                   onPress={() => equipItem(item)}
@@ -108,7 +158,7 @@ export const ShopScreen: React.FC = () => {
                 />
               ) : (
                 <GlassButton
-                  title={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} 🪙${item.tokenPrice}`}
+                  title={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} ${priceLabel}`}
                   onPress={() => buyItem(item)}
                   primary
                   style={styles.itemButton}

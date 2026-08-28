@@ -53,6 +53,7 @@
     "newHabitPlaceholder": "何を身につけたいですか？",
     "smallestNextStepPlaceholder": "最小の次の一歩（任意）",
     "survivalMode": "サバイバルモード",
+    "chooseIcon": "アイコンを選ぶ",
     "streak": "{{count}}日連続",
     "empty": "まだ習慣がありません。最初の習慣を追加しましょう！",
     "startNow": "今すぐ始めますか？",
@@ -67,6 +68,7 @@
     "buy": "購入",
     "owned": "所有済み",
     "equip": "装備する",
+    "feed": "食べさせる",
     "notEnoughCoins": "トークンが足りません"
   },
   "stats": {
