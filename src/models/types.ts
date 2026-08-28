@@ -18,10 +18,14 @@ export interface UserProfile {
 
 export type PetPresenceState = 'awake' | 'asleep' | 'missing-you';
 
+// The exclusive 6-pet roster: free (default, token-unlockable) and premium
+// (real-money IAP only). See src/constants/pets.ts for display metadata.
+export type PetSpecies = 'dog' | 'cat' | 'babySheep' | 'pandaBear' | 'capybara' | 'rabbit';
+
 export interface PetState {
   petId: string;
   name: string;
-  species: string;
+  species: PetSpecies;
   tier: 'free' | 'pro';
   energy: number; // 0-100, drains ONLY by time
   lastInteractionAt: number;

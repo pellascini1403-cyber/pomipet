@@ -42,7 +42,7 @@ export const FocusTimerModal: React.FC<FocusTimerModalProps> = ({
   const { palette: colors } = useTheme();
   const { t } = useTranslation();
   const { rewardFocusSession } = usePet();
-  const { setDailyStats } = useLocalStorage();
+  const { pet, setDailyStats } = useLocalStorage();
   const totalSeconds = durationMinutes * 60;
   const [remainingSeconds, setRemainingSeconds] = useState(totalSeconds);
   const [isRunning, setIsRunning] = useState(true);
@@ -125,7 +125,7 @@ export const FocusTimerModal: React.FC<FocusTimerModalProps> = ({
             </Pressable>
           </View>
 
-          <PetLottieView state={isComplete ? 'celebrating' : 'focus'} size={120} />
+          <PetLottieView species={pet.species} state={isComplete ? 'celebrating' : 'focus'} size={120} />
 
           <View style={[styles.ring, { borderColor: colors.glassBorder }]}>
             <View

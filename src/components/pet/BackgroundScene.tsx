@@ -2,6 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import Svg, { Rect, Path, Circle, Ellipse, G } from 'react-native-svg';
 import { PetLottieView, PetAnimState } from './PetLottieView';
+import { PetSpecies } from '../../models/types';
 
 export type SceneId = 'cozyBedroom' | 'backyardGarden' | 'sunnyPark';
 
@@ -9,7 +10,7 @@ export const SCENE_IDS: SceneId[] = ['cozyBedroom', 'backyardGarden', 'sunnyPark
 
 interface BackgroundSceneProps {
   sceneId?: SceneId;
-  species: string;
+  species: PetSpecies;
   animState: PetAnimState;
 }
 
@@ -78,7 +79,7 @@ export const BackgroundScene: React.FC<BackgroundSceneProps> = ({ sceneId, speci
   if (!sceneId) {
     return (
       <View style={styles.plain}>
-        <PetLottieView state={animState} />
+        <PetLottieView species={species} state={animState} />
       </View>
     );
   }
@@ -91,7 +92,7 @@ export const BackgroundScene: React.FC<BackgroundSceneProps> = ({ sceneId, speci
       {sceneId === 'backyardGarden' && <BackyardGardenScene />}
       {sceneId === 'sunnyPark' && <SunnyParkScene />}
       <View style={[styles.petSpot, { top: spot.top, left: spot.left }]} pointerEvents="box-none">
-        <PetLottieView state={animState} size={spot.size} />
+        <PetLottieView species={species} state={animState} size={spot.size} />
       </View>
     </View>
   );

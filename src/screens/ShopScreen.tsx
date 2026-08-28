@@ -11,7 +11,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
 import { RootStackParamList } from '../navigation/AppNavigator';
-import { GlassThemePreset, ShopItem } from '../models/types';
+import { GlassThemePreset, PetSpecies, ShopItem } from '../models/types';
 import { spacing, fontSizes, radii } from '../theme/styles';
 
 const ICON_BY_TYPE: Record<ShopItem['type'], string> = {
@@ -35,6 +35,12 @@ const CATEGORY_EMOJI: Record<string, string> = {
   cozyBedroom: '🛋️',
   backyardGarden: '🌷',
   sunnyPark: '🌳',
+  dog: '🐶',
+  cat: '🐱',
+  babySheep: '🐑',
+  pandaBear: '🐼',
+  capybara: '🦫',
+  rabbit: '🐰',
 };
 
 export const ShopScreen: React.FC = () => {
@@ -109,7 +115,7 @@ export const ShopScreen: React.FC = () => {
           : [...prev.equippedToys, item.itemId],
       }));
     } else if (item.type === 'pet') {
-      setPet((prev) => ({ ...prev, species: item.category, tier: item.tier }));
+      setPet((prev) => ({ ...prev, species: item.category as PetSpecies, tier: item.tier }));
     } else if (item.type === 'theme') {
       setThemePreset(item.category as GlassThemePreset);
     }

@@ -9,13 +9,11 @@ import { GlassButton } from '../components/common/GlassButton';
 import { PetLottieView } from '../components/pet/PetLottieView';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
+import { PetSpecies } from '../models/types';
+import { FREE_PET_SPECIES, DEFAULT_PET_SPECIES } from '../constants/pets';
 import { spacing, fontSizes, radii, fontFamily } from '../theme/styles';
 
-const SPECIES_OPTIONS: { value: string; label: string }[] = [
-  { value: 'sprout', label: '🌱 Sprout' },
-  { value: 'cat', label: '🐱 Cat' },
-  { value: 'dragon', label: '🐲 Dragon' },
-];
+const SPECIES_OPTIONS = FREE_PET_SPECIES.map((p) => ({ value: p.id, label: `${p.emoji} ${p.name}` }));
 
 function generateUserId(): string {
   return `user-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -29,7 +27,7 @@ export const OnboardingScreen: React.FC = () => {
   const [step, setStep] = useState(0);
   const [displayName, setDisplayName] = useState('');
   const [petName, setPetName] = useState('');
-  const [species, setSpecies] = useState('sprout');
+  const [species, setSpecies] = useState<PetSpecies>(DEFAULT_PET_SPECIES);
   const [locationEnabled, setLocationEnabled] = useState(false);
 
   const requestLocation = async () => {
@@ -76,7 +74,7 @@ export const OnboardingScreen: React.FC = () => {
       <GlassCard style={styles.card}>
         {step === 0 && (
           <>
-            <PetLottieView state="idle" size={140} />
+            <PetLottieView species={DEFAULT_PET_SPECIES} state="idle" size={140} />
             <Text style={[styles.title, { color: colors.textPrimary }]}>{t('onboarding.welcomeTitle')}</Text>
             <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
               {t('onboarding.welcomeSubtitle')}
@@ -103,6 +101,7 @@ export const OnboardingScreen: React.FC = () => {
         {step === 2 && (
           <>
             <Text style={[styles.title, { color: colors.textPrimary }]}>{t('onboarding.choosePetTitle')}</Text>
+            <PetLottieView species={species} state="idle" size={110} />
             <View style={styles.speciesRow}>
               {SPECIES_OPTIONS.map((option) => (
                 <Pressable

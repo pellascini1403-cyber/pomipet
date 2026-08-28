@@ -10,6 +10,7 @@ import {
   ShopItem,
   UserProfile,
 } from '../models/types';
+import { DEFAULT_PET_SPECIES } from '../constants/pets';
 
 const KEYS = {
   habits: '@pomipet/habits',
@@ -26,7 +27,7 @@ const KEYS = {
 export const defaultPet: PetState = {
   petId: 'local-pet',
   name: 'Pomi',
-  species: 'sprout',
+  species: DEFAULT_PET_SPECIES,
   tier: 'free',
   energy: 100,
   lastInteractionAt: Date.now(),
@@ -40,8 +41,11 @@ export const defaultPet: PetState = {
 // unlocked). usdPrice marks a one-time real-money purchase instead, available
 // to free and Pro users alike - the two monetization tracks are independent.
 export const defaultShopItems: ShopItem[] = [
-  { itemId: 'pet-cat', name: 'Kitten', type: 'pet', tokenPrice: 80, tier: 'free', category: 'cat' },
-  { itemId: 'pet-dragon', name: 'Baby Dragon', type: 'pet', tokenPrice: 0, usdPrice: 2.99, tier: 'free', category: 'dragon' },
+  { itemId: 'pet-cat', name: 'Cat', type: 'pet', tokenPrice: 80, tier: 'free', category: 'cat' },
+  { itemId: 'pet-baby-sheep', name: 'Baby Sheep', type: 'pet', tokenPrice: 80, tier: 'free', category: 'babySheep' },
+  { itemId: 'pet-panda-bear', name: 'Panda Bear', type: 'pet', tokenPrice: 0, usdPrice: 3.99, tier: 'free', category: 'pandaBear' },
+  { itemId: 'pet-capybara', name: 'Capybara', type: 'pet', tokenPrice: 0, usdPrice: 3.99, tier: 'free', category: 'capybara' },
+  { itemId: 'pet-rabbit', name: 'Rabbit', type: 'pet', tokenPrice: 0, usdPrice: 2.99, tier: 'free', category: 'rabbit' },
   { itemId: 'bg-cozy-bedroom', name: 'Cozy Bedroom', type: 'background', tokenPrice: 60, tier: 'free', category: 'cozyBedroom' },
   { itemId: 'bg-backyard-garden', name: 'Backyard Garden', type: 'background', tokenPrice: 90, tier: 'pro', category: 'backyardGarden' },
   { itemId: 'bg-sunny-park', name: 'Sunny Park', type: 'background', tokenPrice: 0, usdPrice: 1.99, tier: 'free', category: 'sunnyPark' },
