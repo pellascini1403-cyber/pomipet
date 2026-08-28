@@ -9,6 +9,7 @@ import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
 import { PetStage } from '../components/pet/PetStage';
 import { SCENE_IDS, SceneId } from '../components/pet/BackgroundScene';
+import { usePetAnimState } from '../hooks/usePetAnimState';
 import { FloatingClock } from '../components/pet/FloatingClock';
 import { FocusTimerModal } from '../components/focus/FocusTimerModal';
 import { AICoachModal } from '../components/modals/AICoachModal';
@@ -28,6 +29,7 @@ export const HomeScreen: React.FC = () => {
   const navigation = useNavigation<BottomTabNavigationProp<MainTabParamList>>();
   const { pet, profile, habits, habitLogs, setHabitLogs } = useLocalStorage();
   const { playWithPet, rewardHabitCompletion } = usePet();
+  const animState = usePetAnimState(pet);
   const [showFocus, setShowFocus] = useState(false);
   const [showCoach, setShowCoach] = useState(false);
   const [showBrainDump, setShowBrainDump] = useState(false);
@@ -108,7 +110,7 @@ export const HomeScreen: React.FC = () => {
 
         <View style={styles.petSection}>
           <Pressable onPress={playWithPet}>
-            <PetStage pet={pet} sceneId={sceneId} />
+            <PetStage pet={pet} sceneId={sceneId} animState={animState} />
           </Pressable>
           <Text style={[styles.petName, { color: colors.textPrimary }]}>{pet.name}</Text>
           <View style={styles.clockOverlay}>

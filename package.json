@@ -26,6 +26,7 @@
     "expo-status-bar": "~1.12.1",
     "firebase": "^10.13.0",
     "i18next": "^23.10.0",
+    "lottie-react-native": "^6.7.2",
     "react": "18.2.0",
     "react-i18next": "^14.1.0",
     "react-native": "0.74.1",

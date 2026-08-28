@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Pressable, StyleSheet, View, ViewStyle } from 'react-native';
 import Animated, { useSharedValue, useAnimatedStyle, withSequence, withTiming } from 'react-native-reanimated';
 import { BackgroundScene, SceneId } from './BackgroundScene';
+import { PetAnimState } from './PetLottieView';
 import { usePet } from '../../context/PetContext';
 import { PetState } from '../../models/types';
 
@@ -66,12 +67,13 @@ const FoodFloatAnimation: React.FC<{ trigger: number; emoji: string }> = ({ trig
 interface PetStageProps {
   pet: PetState;
   sceneId?: SceneId;
+  animState: PetAnimState;
 }
 
-export const PetStage: React.FC<PetStageProps> = ({ pet, sceneId }) => {
+export const PetStage: React.FC<PetStageProps> = ({ pet, sceneId, animState }) => {
   return (
     <View style={styles.stage}>
-      <BackgroundScene sceneId={sceneId} species={pet.species} isSleeping={pet.state === 'asleep'} />
+      <BackgroundScene sceneId={sceneId} species={pet.species} animState={animState} />
       {pet.equippedToys.map((toyId, index) => {
         const emoji = TOY_EMOJI[toyId.replace('toy-', '')] ?? '🧸';
         const position = TOY_POSITIONS[index % TOY_POSITIONS.length];

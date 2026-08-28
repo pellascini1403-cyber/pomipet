@@ -3,6 +3,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { GlassCard } from '../common/GlassCard';
 import { GlassButton } from '../common/GlassButton';
+import { PetLottieView } from '../pet/PetLottieView';
 import { useTheme } from '../../context/ThemeContext';
 import { usePet } from '../../context/PetContext';
 import { useLocalStorage } from '../../context/LocalStorageContext';
@@ -123,6 +124,8 @@ export const FocusTimerModal: React.FC<FocusTimerModalProps> = ({
               <Text style={[styles.close, { color: colors.textPrimary }]}>✕</Text>
             </Pressable>
           </View>
+
+          <PetLottieView state={isComplete ? 'celebrating' : 'focus'} size={120} />
 
           <View style={[styles.ring, { borderColor: colors.glassBorder }]}>
             <View

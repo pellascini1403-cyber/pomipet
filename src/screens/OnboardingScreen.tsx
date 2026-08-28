@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
-import { Pet2DCanvas } from '../components/pet/Pet2DCanvas';
+import { PetLottieView } from '../components/pet/PetLottieView';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { spacing, fontSizes, radii, fontFamily } from '../theme/styles';
@@ -76,7 +76,7 @@ export const OnboardingScreen: React.FC = () => {
       <GlassCard style={styles.card}>
         {step === 0 && (
           <>
-            <Pet2DCanvas species="sprout" />
+            <PetLottieView state="idle" size={140} />
             <Text style={[styles.title, { color: colors.textPrimary }]}>{t('onboarding.welcomeTitle')}</Text>
             <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
               {t('onboarding.welcomeSubtitle')}

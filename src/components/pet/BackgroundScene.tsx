@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import Svg, { Rect, Path, Circle, Ellipse, G } from 'react-native-svg';
-import { Pet2DCanvas } from './Pet2DCanvas';
+import { PetLottieView, PetAnimState } from './PetLottieView';
 
 export type SceneId = 'cozyBedroom' | 'backyardGarden' | 'sunnyPark';
 
@@ -10,18 +10,18 @@ export const SCENE_IDS: SceneId[] = ['cozyBedroom', 'backyardGarden', 'sunnyPark
 interface BackgroundSceneProps {
   sceneId?: SceneId;
   species: string;
-  isSleeping?: boolean;
+  animState: PetAnimState;
 }
 
 const SCENE_WIDTH = 320;
 const SCENE_HEIGHT = 280;
 
-// Where the pet sits within each scene, and how much to shrink it to match
-// the scale of the surrounding furniture (Pet2DCanvas itself renders larger).
-const PET_SPOT: Record<SceneId, { top: number; left: number; scale: number }> = {
-  cozyBedroom: { top: 20, left: 100, scale: 0.6 },
-  backyardGarden: { top: 40, left: 100, scale: 0.6 },
-  sunnyPark: { top: 10, left: 100, scale: 0.6 },
+// Where the pet sits within each scene, and how large to render it to match
+// the scale of the surrounding furniture.
+const PET_SPOT: Record<SceneId, { top: number; left: number; size: number }> = {
+  cozyBedroom: { top: 20, left: 100, size: 120 },
+  backyardGarden: { top: 40, left: 100, size: 120 },
+  sunnyPark: { top: 10, left: 100, size: 120 },
 };
 
 const CozyBedroomScene: React.FC = () => (
@@ -74,11 +74,11 @@ const SunnyParkScene: React.FC = () => (
   </Svg>
 );
 
-export const BackgroundScene: React.FC<BackgroundSceneProps> = ({ sceneId, species, isSleeping }) => {
+export const BackgroundScene: React.FC<BackgroundSceneProps> = ({ sceneId, species, animState }) => {
   if (!sceneId) {
     return (
       <View style={styles.plain}>
-        <Pet2DCanvas species={species} isSleeping={isSleeping} />
+        <PetLottieView state={animState} />
       </View>
     );
   }
@@ -90,14 +90,8 @@ export const BackgroundScene: React.FC<BackgroundSceneProps> = ({ sceneId, speci
       {sceneId === 'cozyBedroom' && <CozyBedroomScene />}
       {sceneId === 'backyardGarden' && <BackyardGardenScene />}
       {sceneId === 'sunnyPark' && <SunnyParkScene />}
-      <View
-        style={[
-          styles.petSpot,
-          { top: spot.top, left: spot.left, transform: [{ scale: spot.scale }] },
-        ]}
-        pointerEvents="box-none"
-      >
-        <Pet2DCanvas species={species} isSleeping={isSleeping} />
+      <View style={[styles.petSpot, { top: spot.top, left: spot.left }]} pointerEvents="box-none">
+        <PetLottieView state={animState} size={spot.size} />
       </View>
     </View>
   );
