@@ -41,7 +41,16 @@
     "askCoach": "Coach fragen",
     "energyLabel": "Energie",
     "sleeping": "Schläft friedlich...",
-    "tabLabel": "Start"
+    "tabLabel": "Start",
+    "greetingMorning": "Guten Morgen, {{name}}",
+    "greetingAfternoon": "Guten Tag, {{name}}",
+    "greetingEvening": "Guten Abend, {{name}}",
+    "startFocusSession": "Fokus-Sitzung starten",
+    "focusSubtitle": "{{minutes}} Min · anpassbar",
+    "todaysFocus": "Heutiger Fokus",
+    "viewAll": "Alle anzeigen",
+    "noActiveHabits": "Noch keine Gewohnheiten — füge eine hinzu",
+    "renamePet": "Haustier umbenennen"
   },
   "pet": {
     "awake": "Wach",

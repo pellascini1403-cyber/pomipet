@@ -41,7 +41,16 @@
     "askCoach": "コーチに相談",
     "energyLabel": "エネルギー",
     "sleeping": "静かに眠っています...",
-    "tabLabel": "ホーム"
+    "tabLabel": "ホーム",
+    "greetingMorning": "おはよう、{{name}}さん",
+    "greetingAfternoon": "こんにちは、{{name}}さん",
+    "greetingEvening": "こんばんは、{{name}}さん",
+    "startFocusSession": "フォーカスセッションを開始",
+    "focusSubtitle": "{{minutes}}分・カスタム可能",
+    "todaysFocus": "今日のフォーカス",
+    "viewAll": "すべて見る",
+    "noActiveHabits": "まだ習慣がありません。追加してみましょう",
+    "renamePet": "ペットの名前を変更"
   },
   "pet": {
     "awake": "起きている",

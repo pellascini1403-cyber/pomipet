@@ -41,7 +41,16 @@
     "askCoach": "咨询教练",
     "energyLabel": "精力",
     "sleeping": "正在安睡...",
-    "tabLabel": "首页"
+    "tabLabel": "首页",
+    "greetingMorning": "早上好，{{name}}",
+    "greetingAfternoon": "下午好，{{name}}",
+    "greetingEvening": "晚上好，{{name}}",
+    "startFocusSession": "开始专注时段",
+    "focusSubtitle": "{{minutes}} 分钟 · 可自定义",
+    "todaysFocus": "今日专注",
+    "viewAll": "查看全部",
+    "noActiveHabits": "还没有习惯 — 添加一个开始吧",
+    "renamePet": "给宠物改名"
   },
   "pet": {
     "awake": "醒着",

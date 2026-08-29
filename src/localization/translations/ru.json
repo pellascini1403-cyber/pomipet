@@ -41,7 +41,16 @@
     "askCoach": "Спросить коуча",
     "energyLabel": "Энергия",
     "sleeping": "Мирно спит...",
-    "tabLabel": "Главная"
+    "tabLabel": "Главная",
+    "greetingMorning": "Доброе утро, {{name}}",
+    "greetingAfternoon": "Добрый день, {{name}}",
+    "greetingEvening": "Добрый вечер, {{name}}",
+    "startFocusSession": "Начать сессию фокуса",
+    "focusSubtitle": "{{minutes}} мин · настраивается",
+    "todaysFocus": "Фокус на сегодня",
+    "viewAll": "Смотреть все",
+    "noActiveHabits": "Пока нет привычек — добавьте первую",
+    "renamePet": "Переименовать питомца"
   },
   "pet": {
     "awake": "Бодрствует",

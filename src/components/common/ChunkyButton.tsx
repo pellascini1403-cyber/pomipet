@@ -5,12 +5,12 @@ import { fontFamily } from '../../theme/styles';
 
 const BUTTON_HEIGHT = 64;
 const LEDGE_HEIGHT = 6;
-const FACE_HEIGHT = BUTTON_HEIGHT - LEDGE_HEIGHT;
 const PRESS_DURATION = 90;
 
 interface ChunkyButtonProps {
   emoji: string;
   label: string;
+  subtitle?: string;
   onPress: () => void;
   fill: string;
   ledge: string;
@@ -18,6 +18,7 @@ interface ChunkyButtonProps {
   style?: ViewStyle;
   large?: boolean;
   radius?: number;
+  height?: number;
 }
 
 // A chunky "gumball" button: a colored top face sitting on a darker bottom
@@ -28,6 +29,7 @@ interface ChunkyButtonProps {
 export const ChunkyButton: React.FC<ChunkyButtonProps> = ({
   emoji,
   label,
+  subtitle,
   onPress,
   fill,
   ledge,
@@ -35,8 +37,10 @@ export const ChunkyButton: React.FC<ChunkyButtonProps> = ({
   style,
   large = false,
   radius,
+  height = BUTTON_HEIGHT,
 }) => {
   const pressAnim = useRef(new Animated.Value(0)).current;
+  const faceHeight = height - LEDGE_HEIGHT;
 
   const animateTo = (value: number) => {
     Animated.timing(pressAnim, { toValue: value, duration: PRESS_DURATION, useNativeDriver: true }).start();
@@ -56,18 +60,30 @@ export const ChunkyButton: React.FC<ChunkyButtonProps> = ({
       onPress={handlePress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
-      style={[styles.wrap, large && styles.wrapLarge, style]}
+      style={[styles.wrap, { height }, large && styles.wrapLarge, style]}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={subtitle ? `${label}. ${subtitle}` : label}
     >
-      <View style={[styles.ledge, { backgroundColor: ledge, borderColor: outline, borderRadius: radius ?? 20 }]} />
+      <View
+        style={[styles.ledge, { top: LEDGE_HEIGHT, height: faceHeight, backgroundColor: ledge, borderColor: outline, borderRadius: radius ?? 20 }]}
+      />
       <Animated.View
-        style={[styles.face, { backgroundColor: fill, borderColor: outline, borderRadius: radius ?? 20, transform: [{ translateY }] }]}
+        style={[
+          styles.face,
+          { height: faceHeight, backgroundColor: fill, borderColor: outline, borderRadius: radius ?? 20, transform: [{ translateY }] },
+        ]}
       >
-        <Text style={[styles.emoji, large && styles.emojiLarge]}>{emoji}</Text>
-        <Text style={[styles.label, large && styles.labelLarge]} numberOfLines={1}>
-          {label}
-        </Text>
+        <View style={subtitle ? styles.contentRow : undefined}>
+          <Text style={[styles.emoji, large && styles.emojiLarge, Boolean(subtitle) && styles.emojiWithSubtitle]}>{emoji}</Text>
+          <Text style={[styles.label, large && styles.labelLarge, Boolean(subtitle) && styles.labelWithSubtitle]} numberOfLines={1}>
+            {label}
+          </Text>
+        </View>
+        {subtitle ? (
+          <Text style={styles.subtitle} numberOfLines={1}>
+            {subtitle}
+          </Text>
+        ) : null}
       </Animated.View>
     </Pressable>
   );
@@ -76,18 +92,14 @@ export const ChunkyButton: React.FC<ChunkyButtonProps> = ({
 const styles = StyleSheet.create({
   wrap: {
     flex: 1,
-    height: BUTTON_HEIGHT,
   },
   wrapLarge: {
     flex: 1.3,
   },
   ledge: {
     position: 'absolute',
-    top: LEDGE_HEIGHT,
     left: 0,
     right: 0,
-    height: FACE_HEIGHT,
-    borderRadius: 20,
     borderWidth: 2.5,
   },
   face: {
@@ -95,18 +107,24 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    height: FACE_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 20,
     borderWidth: 2.5,
     gap: 2,
+  },
+  contentRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   emoji: {
     fontSize: 20,
   },
   emojiLarge: {
     fontSize: 24,
+  },
+  emojiWithSubtitle: {
+    fontSize: 22,
   },
   label: {
     fontSize: 11,
@@ -116,5 +134,14 @@ const styles = StyleSheet.create({
   },
   labelLarge: {
     fontSize: 12,
+  },
+  labelWithSubtitle: {
+    fontSize: 16,
+  },
+  subtitle: {
+    fontSize: 11.5,
+    fontWeight: '600',
+    color: '#6B5A46',
+    marginTop: 2,
   },
 });

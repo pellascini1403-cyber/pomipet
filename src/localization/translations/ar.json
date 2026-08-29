@@ -41,7 +41,16 @@
     "askCoach": "اسأل المدرّب",
     "energyLabel": "الطاقة",
     "sleeping": "ينام بهدوء...",
-    "tabLabel": "الرئيسية"
+    "tabLabel": "الرئيسية",
+    "greetingMorning": "صباح الخير، {{name}}",
+    "greetingAfternoon": "مساء الخير، {{name}}",
+    "greetingEvening": "مساء الخير، {{name}}",
+    "startFocusSession": "ابدأ جلسة تركيز",
+    "focusSubtitle": "{{minutes}} دقيقة · قابل للتخصيص",
+    "todaysFocus": "تركيز اليوم",
+    "viewAll": "عرض الكل",
+    "noActiveHabits": "لا توجد عادات بعد — أضف واحدة للبدء",
+    "renamePet": "إعادة تسمية الحيوان الأليف"
   },
   "pet": {
     "awake": "مستيقظ",
