@@ -75,11 +75,27 @@ const SunnyParkScene: React.FC = () => (
   </Svg>
 );
 
+// Default backdrop shown when no purchased scene is equipped, so the stage
+// is never bare - subtle pastel sky with a couple of soft cloud clusters.
+const DefaultSkyBackdrop: React.FC = () => (
+  <Svg width={SCENE_WIDTH} height={SCENE_HEIGHT} viewBox="0 0 320 280" style={StyleSheet.absoluteFill}>
+    <Rect x={0} y={0} width={320} height={280} fill="#DCEEFB" />
+    <Ellipse cx={70} cy={55} rx={34} ry={16} fill="#FFFFFF" opacity={0.85} />
+    <Ellipse cx={95} cy={45} rx={26} ry={14} fill="#FFFFFF" opacity={0.85} />
+    <Ellipse cx={232} cy={80} rx={30} ry={14} fill="#FFFFFF" opacity={0.8} />
+    <Ellipse cx={256} cy={70} rx={22} ry={12} fill="#FFFFFF" opacity={0.8} />
+    <Ellipse cx={160} cy={264} rx={150} ry={30} fill="#EAF7E5" opacity={0.7} />
+  </Svg>
+);
+
 export const BackgroundScene: React.FC<BackgroundSceneProps> = ({ sceneId, species, animState }) => {
   if (!sceneId) {
     return (
-      <View style={styles.plain}>
-        <PetLottieView species={species} state={animState} />
+      <View style={[styles.container, { width: SCENE_WIDTH, height: SCENE_HEIGHT }]}>
+        <DefaultSkyBackdrop />
+        <View style={styles.plain} pointerEvents="box-none">
+          <PetLottieView species={species} state={animState} size={150} />
+        </View>
       </View>
     );
   }
@@ -105,6 +121,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   plain: {
+    ...StyleSheet.absoluteFillObject,
     alignItems: 'center',
     justifyContent: 'center',
   },

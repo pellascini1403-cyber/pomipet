@@ -53,6 +53,7 @@ export const OnboardingScreen: React.FC = () => {
       locationEnabled,
       createdAt: Date.now(),
       tokens: 20,
+      gems: 0,
       proStatus: 'free',
       uiTheme: 'lavender',
       reduceMotion: false,

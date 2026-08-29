@@ -9,6 +9,9 @@ export interface UserProfile {
   locationEnabled: boolean;
   createdAt: number;
   tokens: number;
+  // Reserved for a future premium currency track - displayed in the Home
+  // header's currency counter, but no earn/spend mechanics are wired yet.
+  gems: number;
   proStatus: 'free' | 'pro';
   uiTheme: GlassThemePreset;
   reduceMotion: boolean;
