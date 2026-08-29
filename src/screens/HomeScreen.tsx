@@ -9,6 +9,7 @@ import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
 import { ChunkyButton } from '../components/common/ChunkyButton';
+import { CurrencyRow } from '../components/common/CurrencyRow';
 import { PetFrame } from '../components/pet/PetFrame';
 import { PetStage } from '../components/pet/PetStage';
 import { SCENE_IDS, SceneId } from '../components/pet/BackgroundScene';
@@ -46,21 +47,6 @@ const TimeBadge: React.FC = () => {
       <Text style={[styles.timeText, { color: colors.textPrimary }]}>
         {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
       </Text>
-    </View>
-  );
-};
-
-const CurrencyRow: React.FC<{ tokens: number; gems: number }> = ({ tokens, gems }) => {
-  const { palette: colors } = useTheme();
-  const pillStyle = [styles.coinPill, { backgroundColor: colors.glassBg, borderColor: colors.glassBorder }];
-  return (
-    <View style={styles.currencyRow}>
-      <View style={pillStyle}>
-        <Text style={{ color: colors.textPrimary }}>🪙 {tokens}</Text>
-      </View>
-      <View style={pillStyle}>
-        <Text style={{ color: colors.textPrimary }}>💎 {gems}</Text>
-      </View>
     </View>
   );
 };
@@ -240,16 +226,6 @@ const styles = StyleSheet.create({
   timeText: {
     fontSize: fontSizes.sm,
     fontWeight: '700',
-  },
-  currencyRow: {
-    flexDirection: 'row',
-    gap: spacing.xs,
-  },
-  coinPill: {
-    borderWidth: 1,
-    borderRadius: radii.round,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
   },
   petName: {
     fontSize: fontSizes.lg,

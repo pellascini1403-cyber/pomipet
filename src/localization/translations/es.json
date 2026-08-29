@@ -70,7 +70,15 @@
     "owned": "Adquirido",
     "equip": "Equipar",
     "feed": "Alimentar",
-    "notEnoughCoins": "No tienes suficientes fichas"
+    "notEnoughCoins": "No tienes suficientes fichas",
+    "premium": "Premium",
+    "freeRewards": "Recompensas gratis",
+    "props": "Objetos",
+    "clothes": "Ropa de mascota",
+    "dailyReward": "Recompensa diaria",
+    "claim": "Reclamar",
+    "claimed": "¡Reclamado! Vuelve mañana",
+    "toys": "Juguetes"
   },
   "stats": {
     "title": "Estadísticas",

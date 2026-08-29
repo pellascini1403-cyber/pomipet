@@ -1,19 +1,26 @@
-import React from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
-import { useNavigation } from '@react-navigation/native';
+import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
+import { ChunkyButton } from '../components/common/ChunkyButton';
+import { CurrencyRow } from '../components/common/CurrencyRow';
+import { HandDrawnFrame } from '../components/common/HandDrawnFrame';
+import { AwningTrim } from '../components/store/AwningTrim';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
-import { RootStackParamList } from '../navigation/AppNavigator';
+import { RootStackParamList, MainTabParamList } from '../navigation/AppNavigator';
 import { GlassThemePreset, PetSpecies, ShopItem } from '../models/types';
-import { spacing, fontSizes, radii } from '../theme/styles';
+import { GEM_BUNDLES, COIN_PACKS, GemBundle, CoinPack } from '../constants/store';
+import { spacing, fontSizes, radii, fontFamily } from '../theme/styles';
 import { TAB_BAR_CLEARANCE } from '../navigation/CustomTabBar';
+import { todayKey } from '../utils/habitStats';
 
 const ICON_BY_TYPE: Record<ShopItem['type'], string> = {
   pet: '🐾',
@@ -49,14 +56,58 @@ const CATEGORY_EMOJI: Record<string, string> = {
   star: '⭐',
 };
 
+type ShopTab = 'free' | 'props' | 'toys' | 'clothes' | 'pets' | 'backgrounds' | 'themes' | 'food';
+
+const TAB_ITEM_TYPE: Partial<Record<ShopTab, ShopItem['type']>> = {
+  props: 'prop',
+  toys: 'toy',
+  clothes: 'accessory',
+  pets: 'pet',
+  backgrounds: 'background',
+  themes: 'theme',
+  food: 'food',
+};
+
+type ShopNavigationProp = CompositeNavigationProp<
+  BottomTabNavigationProp<MainTabParamList, 'Shop'>,
+  NativeStackNavigationProp<RootStackParamList>
+>;
+
+const GemBundleCard: React.FC<{ bundle: GemBundle; onBuy: () => void }> = ({ bundle, onBuy }) => (
+  <Pressable onPress={onBuy} style={styles.currencyCard}>
+    <View style={styles.gemPile}>
+      <Text style={styles.gemPileEmojiSmall}>💎</Text>
+      <Text style={styles.gemPileEmojiBig}>💎</Text>
+      <Text style={styles.gemPileEmojiSmall}>💎</Text>
+    </View>
+    <Text style={styles.currencyAmount}>{bundle.gems}</Text>
+    <View style={styles.priceTagGreen}>
+      <Text style={styles.priceTagText}>${bundle.usdPrice.toFixed(2)}</Text>
+    </View>
+  </Pressable>
+);
+
+const CoinPackCard: React.FC<{ pack: CoinPack; disabled: boolean; onBuy: () => void }> = ({ pack, disabled, onBuy }) => (
+  <Pressable onPress={onBuy} style={[styles.currencyCard, disabled && styles.currencyCardDisabled]}>
+    <Text style={styles.coinPileEmoji}>🪙</Text>
+    <Text style={styles.currencyAmount}>{pack.coins}</Text>
+    <View style={styles.priceTagPurple}>
+      <Text style={styles.priceTagText}>💎{pack.gemPrice}</Text>
+    </View>
+  </Pressable>
+);
+
 export const ShopScreen: React.FC = () => {
   const { palette: colors, themePreset, setThemePreset } = useTheme();
   const { t } = useTranslation();
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const navigation = useNavigation<ShopNavigationProp>();
   const { pet, setPet, profile, shopItems, ownedItemIds, setOwnedItemIds } = useLocalStorage();
-  const { spendTokens, feedPet } = usePet();
+  const { addTokens, spendTokens, feedPet, addGems, spendGems, claimDailyReward } = usePet();
+  const [activeTab, setActiveTab] = useState<ShopTab>('free');
 
   if (!profile) return null;
+
+  const alreadyClaimedToday = profile.lastDailyClaimDate === todayKey();
 
   const isOwned = (item: ShopItem) => ownedItemIds.includes(item.itemId);
   // usdPrice items are a separate, real-money track and are never gated by the
@@ -136,8 +187,34 @@ export const ShopScreen: React.FC = () => {
     }
   };
 
+  const buyGemBundle = (bundle: GemBundle) => {
+    // Mocked IAP, same policy as usdPrice shop items: unlock instantly.
+    addGems(bundle.gems);
+  };
+
+  const buyCoinPack = (pack: CoinPack) => {
+    if (spendGems(pack.gemPrice)) {
+      addTokens(pack.coins);
+    }
+  };
+
+  const activeType = TAB_ITEM_TYPE[activeTab];
+  const tabItems = activeType ? shopItems.filter((item) => item.type === activeType) : [];
+
+  const TABS: { id: ShopTab; label: string }[] = [
+    { id: 'free', label: t('shop.freeRewards') },
+    { id: 'props', label: t('shop.props') },
+    { id: 'toys', label: t('shop.toys') },
+    { id: 'clothes', label: t('shop.clothes') },
+    { id: 'pets', label: 'Pets' },
+    { id: 'backgrounds', label: 'Backgrounds' },
+    { id: 'themes', label: t('profile.theme') },
+    { id: 'food', label: t('shop.feed') },
+  ];
+
   return (
     <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
+      <AwningTrim />
       <TopHeader
         title={t('shop.title')}
         rightSlot={
@@ -149,55 +226,112 @@ export const ShopScreen: React.FC = () => {
             >
               <Text style={styles.inventoryEmoji}>🎒</Text>
             </Pressable>
-            <View style={[styles.coinPill, { backgroundColor: colors.glassBg, borderColor: colors.glassBorder }]}>
-              <Text style={{ color: colors.textPrimary }}>🪙 {profile.tokens}</Text>
-            </View>
+            <CurrencyRow tokens={profile.tokens} gems={profile.gems} />
           </View>
         }
       />
-      <FlatList
-        data={shopItems}
-        keyExtractor={(item) => item.itemId}
-        numColumns={2}
-        contentContainerStyle={styles.list}
-        columnWrapperStyle={styles.row}
-        renderItem={({ item }) => {
-          const owned = isOwned(item);
-          const locked = isLocked(item);
-          const equipped = isEquipped(item);
-          const priceLabel = item.usdPrice ? `$${item.usdPrice.toFixed(2)}` : `🪙${item.tokenPrice}`;
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <HandDrawnFrame bandColor="#BEE3F8" style={styles.frameSpacing}>
+          <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('shop.premium')}</Text>
+          <View style={styles.grid}>
+            {GEM_BUNDLES.map((bundle) => (
+              <GemBundleCard key={bundle.id} bundle={bundle} onBuy={() => buyGemBundle(bundle)} />
+            ))}
+          </View>
+        </HandDrawnFrame>
 
-          return (
-            <GlassCard style={styles.itemCard}>
-              <Text style={styles.itemEmoji}>{CATEGORY_EMOJI[item.category] ?? ICON_BY_TYPE[item.type]}</Text>
-              <Text style={[styles.itemName, { color: colors.textPrimary }]} numberOfLines={1}>
-                {item.name}
+        <HandDrawnFrame bandColor="#F0BFAE" style={styles.frameSpacing}>
+          <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('common.coins')}</Text>
+          <View style={styles.grid}>
+            {COIN_PACKS.map((pack) => (
+              <CoinPackCard
+                key={pack.id}
+                pack={pack}
+                disabled={profile.gems < pack.gemPrice}
+                onBuy={() => buyCoinPack(pack)}
+              />
+            ))}
+          </View>
+        </HandDrawnFrame>
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabScroll} contentContainerStyle={styles.tabRow}>
+          {TABS.map((tab) => (
+            <Pressable
+              key={tab.id}
+              onPress={() => setActiveTab(tab.id)}
+              style={[
+                styles.tabChip,
+                {
+                  borderColor: colors.glassBorder,
+                  backgroundColor: activeTab === tab.id ? colors.accent : 'transparent',
+                },
+              ]}
+            >
+              <Text style={{ color: activeTab === tab.id ? colors.textInverse : colors.textPrimary, fontWeight: '600' }}>
+                {tab.label}
               </Text>
-              {item.type === 'food' ? (
-                <GlassButton
-                  title={`${t('shop.feed')} ${priceLabel}`}
-                  onPress={() => buyItem(item)}
-                  primary
-                  style={styles.itemButton}
-                />
-              ) : owned ? (
-                <GlassButton
-                  title={equipped ? t('common.done') : t('shop.equip')}
-                  onPress={() => equipItem(item)}
-                  style={styles.itemButton}
-                />
-              ) : (
-                <GlassButton
-                  title={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} ${priceLabel}`}
-                  onPress={() => buyItem(item)}
-                  primary
-                  style={styles.itemButton}
-                />
-              )}
-            </GlassCard>
-          );
-        }}
-      />
+            </Pressable>
+          ))}
+        </ScrollView>
+
+        {activeTab === 'free' ? (
+          <GlassCard style={styles.dailyCard}>
+            <Text style={styles.dailyEmoji}>🎁</Text>
+            <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('shop.dailyReward')}</Text>
+            <GlassButton
+              title={alreadyClaimedToday ? t('shop.claimed') : `${t('shop.claim')} 🪙15`}
+              onPress={() => claimDailyReward()}
+              primary={!alreadyClaimedToday}
+              style={styles.claimButton}
+            />
+          </GlassCard>
+        ) : (
+          <View style={styles.grid}>
+            {tabItems.map((item) => {
+              const owned = isOwned(item);
+              const locked = isLocked(item);
+              const equipped = isEquipped(item);
+              const priceLabel = item.usdPrice ? `$${item.usdPrice.toFixed(2)}` : `🪙${item.tokenPrice}`;
+
+              return (
+                <GlassCard key={item.itemId} style={styles.itemCard}>
+                  <Text style={styles.itemEmoji}>{CATEGORY_EMOJI[item.category] ?? ICON_BY_TYPE[item.type]}</Text>
+                  <Text style={[styles.itemName, { color: colors.textPrimary }]} numberOfLines={1}>
+                    {item.name}
+                  </Text>
+                  {item.type === 'food' ? (
+                    <GlassButton title={`${t('shop.feed')} ${priceLabel}`} onPress={() => buyItem(item)} primary style={styles.itemButton} />
+                  ) : owned ? (
+                    <GlassButton
+                      title={equipped ? t('common.done') : t('shop.equip')}
+                      onPress={() => equipItem(item)}
+                      style={styles.itemButton}
+                    />
+                  ) : (
+                    <GlassButton
+                      title={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} ${priceLabel}`}
+                      onPress={() => buyItem(item)}
+                      primary
+                      style={styles.itemButton}
+                    />
+                  )}
+                </GlassCard>
+              );
+            })}
+          </View>
+        )}
+
+        <ChunkyButton
+          emoji="✕"
+          label={t('common.close')}
+          onPress={() => navigation.navigate('Home')}
+          fill="#F3B0C3"
+          ledge="#D98AA3"
+          outline="#5C4530"
+          radius={32}
+          style={styles.closeButton}
+        />
+      </ScrollView>
     </LinearGradient>
   );
 };
@@ -222,23 +356,105 @@ const styles = StyleSheet.create({
   inventoryEmoji: {
     fontSize: fontSizes.md,
   },
-  coinPill: {
-    borderWidth: 1,
-    borderRadius: radii.round,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
-  },
-  list: {
+  scroll: {
     padding: spacing.md,
     paddingBottom: TAB_BAR_CLEARANCE,
+    gap: spacing.sm,
   },
-  row: {
-    gap: spacing.md,
+  frameSpacing: {
+    marginBottom: spacing.xs,
+  },
+  sectionTitle: {
+    fontSize: fontSizes.md,
+    fontWeight: '700',
+    fontFamily,
+    textAlign: 'center',
+    marginBottom: spacing.sm,
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+    justifyContent: 'center',
+  },
+  currencyCard: {
+    width: 76,
+    alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.6)',
+    borderRadius: 18,
+    borderWidth: 1.5,
+    borderColor: 'rgba(92,69,48,0.25)',
+    paddingVertical: spacing.sm,
+    gap: 4,
+  },
+  currencyCardDisabled: {
+    opacity: 0.45,
+  },
+  gemPile: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    height: 26,
+  },
+  gemPileEmojiSmall: {
+    fontSize: 14,
+  },
+  gemPileEmojiBig: {
+    fontSize: 20,
+    marginHorizontal: -2,
+  },
+  coinPileEmoji: {
+    fontSize: 28,
+  },
+  currencyAmount: {
+    fontSize: fontSizes.sm,
+    fontWeight: '700',
+    color: '#3D2F22',
+  },
+  priceTagGreen: {
+    backgroundColor: '#8FCB9F',
+    borderRadius: radii.round,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+  },
+  priceTagPurple: {
+    backgroundColor: '#C7B8EA',
+    borderRadius: radii.round,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+  },
+  priceTagText: {
+    fontSize: fontSizes.xs,
+    fontWeight: '700',
+    color: '#2D2738',
+  },
+  tabScroll: {
+    marginTop: spacing.sm,
+  },
+  tabRow: {
+    gap: spacing.sm,
+    paddingVertical: spacing.xs,
+  },
+  tabChip: {
+    borderWidth: 1,
+    borderRadius: radii.round,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+  },
+  dailyCard: {
+    alignItems: 'center',
+    marginTop: spacing.sm,
+  },
+  dailyEmoji: {
+    fontSize: fontSizes.xxl,
+    marginBottom: spacing.xs,
+  },
+  claimButton: {
+    width: '100%',
+    marginTop: spacing.xs,
   },
   itemCard: {
-    flex: 1,
+    width: '47%',
     alignItems: 'center',
-    marginBottom: spacing.md,
   },
   itemEmoji: {
     fontSize: fontSizes.xxl,
@@ -252,5 +468,10 @@ const styles = StyleSheet.create({
   },
   itemButton: {
     width: '100%',
+  },
+  closeButton: {
+    marginTop: spacing.md,
+    alignSelf: 'center',
+    width: '70%',
   },
 });

@@ -65,12 +65,20 @@
     "didFirstStep": "I did the first step!"
   },
   "shop": {
-    "title": "Shop",
+    "title": "Store",
     "buy": "Buy",
     "owned": "Owned",
     "equip": "Equip",
     "feed": "Feed",
-    "notEnoughCoins": "Not enough tokens"
+    "notEnoughCoins": "Not enough tokens",
+    "premium": "Premium",
+    "freeRewards": "Free Rewards",
+    "props": "Props",
+    "clothes": "Pet Clothes",
+    "dailyReward": "Daily Reward",
+    "claim": "Claim",
+    "claimed": "Claimed! Come back tomorrow",
+    "toys": "Toys"
   },
   "stats": {
     "title": "Stats",

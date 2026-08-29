@@ -70,7 +70,15 @@
     "owned": "Im Besitz",
     "equip": "Ausrüsten",
     "feed": "Füttern",
-    "notEnoughCoins": "Nicht genug Token"
+    "notEnoughCoins": "Nicht genug Token",
+    "premium": "Premium",
+    "freeRewards": "Gratis-Belohnungen",
+    "props": "Requisiten",
+    "clothes": "Haustier-Kleidung",
+    "dailyReward": "Tägliche Belohnung",
+    "claim": "Abholen",
+    "claimed": "Abgeholt! Komm morgen wieder",
+    "toys": "Spielzeug"
   },
   "stats": {
     "title": "Statistiken",

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import Svg, { Path, Circle } from 'react-native-svg';
+import Svg, { Circle } from 'react-native-svg';
 import { SCENE_WIDTH, SCENE_HEIGHT } from './BackgroundScene';
+import { CuteFace } from '../common/CuteFace';
 
 // Fixed, deliberately non-theme-colored art: this frame is Pomipet's signature
 // stage chrome (mint band + brown hand-drawn outline + cream paper), not a
@@ -12,20 +13,6 @@ const PAPER = '#FFFBF2';
 const PAPER_EDGE = '#E4D3B0';
 const PIN = '#E08D6D';
 const PIN_EDGE = '#B85F45';
-
-const FaceDetail: React.FC = () => (
-  <View style={styles.faceWrap}>
-    <View style={styles.faceBubble}>
-      <View style={styles.eyeRow}>
-        <View style={styles.eye} />
-        <View style={styles.eye} />
-      </View>
-      <Svg width={20} height={10} viewBox="0 0 20 10" style={styles.smile}>
-        <Path d="M 2 2 Q 10 12 18 2" stroke={BROWN} strokeWidth={2.5} strokeLinecap="round" fill="none" />
-      </Svg>
-    </View>
-  </View>
-);
 
 const PinDot: React.FC<{ style: object }> = ({ style }) => (
   <View style={[styles.pinBase, style]}>
@@ -42,7 +29,7 @@ interface PetFrameProps {
 export const PetFrame: React.FC<PetFrameProps> = ({ children }) => {
   return (
     <View style={styles.outer}>
-      <FaceDetail />
+      <CuteFace bandColor={MINT} outline={BROWN} />
       <View style={styles.paper}>
         <PinDot style={styles.pinTL} />
         <PinDot style={styles.pinTR} />
@@ -72,38 +59,6 @@ const styles = StyleSheet.create({
     borderColor: PAPER_EDGE,
     borderRadius: 24,
     overflow: 'hidden',
-  },
-  faceWrap: {
-    position: 'absolute',
-    top: -14,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    zIndex: 2,
-  },
-  faceBubble: {
-    width: 40,
-    height: 26,
-    borderRadius: 14,
-    backgroundColor: MINT,
-    borderWidth: 2.5,
-    borderColor: BROWN,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 2,
-  },
-  eyeRow: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  eye: {
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: BROWN,
-  },
-  smile: {
-    marginTop: -1,
   },
   pinBase: {
     position: 'absolute',

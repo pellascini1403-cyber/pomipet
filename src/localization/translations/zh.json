@@ -70,7 +70,15 @@
     "owned": "已拥有",
     "equip": "装备",
     "feed": "喂食",
-    "notEnoughCoins": "代币不足"
+    "notEnoughCoins": "代币不足",
+    "premium": "高级",
+    "freeRewards": "免费奖励",
+    "props": "道具",
+    "clothes": "宠物服装",
+    "dailyReward": "每日奖励",
+    "claim": "领取",
+    "claimed": "已领取！明天再来",
+    "toys": "玩具"
   },
   "stats": {
     "title": "统计",

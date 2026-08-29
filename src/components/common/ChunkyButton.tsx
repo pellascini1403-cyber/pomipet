@@ -17,6 +17,7 @@ interface ChunkyButtonProps {
   outline: string;
   style?: ViewStyle;
   large?: boolean;
+  radius?: number;
 }
 
 // A chunky "gumball" button: a colored top face sitting on a darker bottom
@@ -33,6 +34,7 @@ export const ChunkyButton: React.FC<ChunkyButtonProps> = ({
   outline,
   style,
   large = false,
+  radius,
 }) => {
   const pressAnim = useRef(new Animated.Value(0)).current;
 
@@ -58,8 +60,10 @@ export const ChunkyButton: React.FC<ChunkyButtonProps> = ({
       accessibilityRole="button"
       accessibilityLabel={label}
     >
-      <View style={[styles.ledge, { backgroundColor: ledge, borderColor: outline }]} />
-      <Animated.View style={[styles.face, { backgroundColor: fill, borderColor: outline, transform: [{ translateY }] }]}>
+      <View style={[styles.ledge, { backgroundColor: ledge, borderColor: outline, borderRadius: radius ?? 20 }]} />
+      <Animated.View
+        style={[styles.face, { backgroundColor: fill, borderColor: outline, borderRadius: radius ?? 20, transform: [{ translateY }] }]}
+      >
         <Text style={[styles.emoji, large && styles.emojiLarge]}>{emoji}</Text>
         <Text style={[styles.label, large && styles.labelLarge]} numberOfLines={1}>
           {label}

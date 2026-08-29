@@ -2,6 +2,8 @@ import React, { createContext, useContext, useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 import { useLocalStorage } from './LocalStorageContext';
 import { PetPresenceState } from '../models/types';
+import { todayKey } from '../utils/habitStats';
+import { DAILY_CLAIM_REWARD_TOKENS } from '../constants/store';
 
 const ENERGY_DECAY_PER_HOUR = 100 / 48; // fully drains over 48h of no interaction
 const MISSING_YOU_HOURS = 48;
@@ -30,6 +32,9 @@ const FOOD_ENERGY_BOOST = 30;
 interface PetContextValue {
   addTokens: (amount: number) => void;
   spendTokens: (amount: number) => boolean;
+  addGems: (amount: number) => void;
+  spendGems: (amount: number) => boolean;
+  claimDailyReward: () => boolean;
   playWithPet: () => void;
   feedPet: (emoji: string) => void;
   rewardHabitCompletion: () => void;
@@ -75,6 +80,24 @@ export const PetProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return true;
   };
 
+  const addGems = (amount: number) => {
+    setProfile((prev) => (prev ? { ...prev, gems: prev.gems + amount } : prev));
+  };
+
+  const spendGems = (amount: number): boolean => {
+    if (!profile || profile.gems < amount) return false;
+    setProfile((prev) => (prev ? { ...prev, gems: prev.gems - amount } : prev));
+    return true;
+  };
+
+  const claimDailyReward = (): boolean => {
+    if (!profile || profile.lastDailyClaimDate === todayKey()) return false;
+    setProfile((prev) =>
+      prev ? { ...prev, tokens: prev.tokens + DAILY_CLAIM_REWARD_TOKENS, lastDailyClaimDate: todayKey() } : prev,
+    );
+    return true;
+  };
+
   const playWithPet = () => {
     interact();
   };
@@ -103,6 +126,9 @@ export const PetProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const value: PetContextValue = {
     addTokens,
     spendTokens,
+    addGems,
+    spendGems,
+    claimDailyReward,
     playWithPet,
     feedPet,
     rewardHabitCompletion,

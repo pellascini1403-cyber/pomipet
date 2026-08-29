@@ -70,7 +70,15 @@
     "owned": "Posseduto",
     "equip": "Equipaggia",
     "feed": "Nutri",
-    "notEnoughCoins": "Gettoni insufficienti"
+    "notEnoughCoins": "Gettoni insufficienti",
+    "premium": "Premium",
+    "freeRewards": "Ricompense gratis",
+    "props": "Oggetti",
+    "clothes": "Vestiti per animali",
+    "dailyReward": "Ricompensa giornaliera",
+    "claim": "Riscuoti",
+    "claimed": "Riscattato! Torna domani",
+    "toys": "Giocattoli"
   },
   "stats": {
     "title": "Statistiche",

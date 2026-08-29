@@ -70,7 +70,15 @@
     "owned": "Possédé",
     "equip": "Équiper",
     "feed": "Nourrir",
-    "notEnoughCoins": "Pas assez de jetons"
+    "notEnoughCoins": "Pas assez de jetons",
+    "premium": "Premium",
+    "freeRewards": "Récompenses gratuites",
+    "props": "Objets",
+    "clothes": "Habits de l'animal",
+    "dailyReward": "Récompense quotidienne",
+    "claim": "Réclamer",
+    "claimed": "Réclamé ! Revenez demain",
+    "toys": "Jouets"
   },
   "stats": {
     "title": "Statistiques",

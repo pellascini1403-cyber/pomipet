@@ -70,7 +70,15 @@
     "owned": "所有済み",
     "equip": "装備する",
     "feed": "食べさせる",
-    "notEnoughCoins": "トークンが足りません"
+    "notEnoughCoins": "トークンが足りません",
+    "premium": "プレミアム",
+    "freeRewards": "無料報酬",
+    "props": "アイテム",
+    "clothes": "ペット服",
+    "dailyReward": "デイリー報酬",
+    "claim": "受け取る",
+    "claimed": "受け取り済み！また明日",
+    "toys": "おもちゃ"
   },
   "stats": {
     "title": "統計",

@@ -9,9 +9,12 @@ export interface UserProfile {
   locationEnabled: boolean;
   createdAt: number;
   tokens: number;
-  // Reserved for a future premium currency track - displayed in the Home
-  // header's currency counter, but no earn/spend mechanics are wired yet.
+  // Premium currency: earned via mocked gem-bundle IAP in the Store, spent
+  // there on coin packs (gems -> tokens exchange).
   gems: number;
+  // YYYY-MM-DD of the last Store "free daily reward" claim, or undefined if
+  // never claimed.
+  lastDailyClaimDate?: string;
   proStatus: 'free' | 'pro';
   uiTheme: GlassThemePreset;
   reduceMotion: boolean;

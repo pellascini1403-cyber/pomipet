@@ -70,7 +70,15 @@
     "owned": "مملوك",
     "equip": "ارتداء",
     "feed": "إطعام",
-    "notEnoughCoins": "رموز غير كافية"
+    "notEnoughCoins": "رموز غير كافية",
+    "premium": "مميز",
+    "freeRewards": "مكافآت مجانية",
+    "props": "أدوات",
+    "clothes": "ملابس الحيوان الأليف",
+    "dailyReward": "مكافأة يومية",
+    "claim": "استلام",
+    "claimed": "تم الاستلام! عد غدًا",
+    "toys": "ألعاب"
   },
   "stats": {
     "title": "الإحصائيات",
