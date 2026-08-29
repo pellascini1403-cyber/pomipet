@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View, ViewStyle } from 'react-native';
 import Animated, { useSharedValue, useAnimatedStyle, withSequence, withTiming } from 'react-native-reanimated';
 import { BackgroundScene, SceneId } from './BackgroundScene';
 import { PetAnimState } from './PetLottieView';
+import { PropPhysicsLayer } from './PropPhysicsLayer';
 import { usePet } from '../../context/PetContext';
 import { PetState } from '../../models/types';
 
@@ -80,6 +81,7 @@ export const PetStage: React.FC<PetStageProps> = ({ pet, sceneId, animState }) =
         return <ToyIcon key={toyId} emoji={emoji} position={position} />;
       })}
       {pet.lastFedAt ? <FoodFloatAnimation trigger={pet.lastFedAt} emoji={pet.lastFoodEmoji ?? '🍽️'} /> : null}
+      <PropPhysicsLayer propIds={pet.equippedProps} />
     </View>
   );
 };

@@ -130,5 +130,11 @@
     "convertToHabit": "Transformer en habitude",
     "markResolved": "Marquer comme résolu",
     "empty": "Votre esprit est clair !"
+  },
+  "inventory": {
+    "title": "Inventaire",
+    "empty": "Pas encore d'objets - direction la boutique !",
+    "equip": "Placer dans la scène",
+    "unequip": "Ranger"
   }
 }

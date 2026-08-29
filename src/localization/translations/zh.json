@@ -130,5 +130,11 @@
     "convertToHabit": "转换为习惯",
     "markResolved": "标记为已解决",
     "empty": "你的思绪很清晰！"
+  },
+  "inventory": {
+    "title": "道具背包",
+    "empty": "还没有道具，去商店看看吧！",
+    "equip": "放入场景",
+    "unequip": "收起"
   }
 }

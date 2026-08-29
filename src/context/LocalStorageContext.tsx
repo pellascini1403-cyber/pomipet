@@ -35,6 +35,7 @@ export const defaultPet: PetState = {
   equippedBackground: '',
   equippedAccessories: [],
   equippedToys: [],
+  equippedProps: [],
 };
 
 // tier: 'pro' gates an item behind the Pro subscription (paid with tokens once
@@ -56,6 +57,10 @@ export const defaultShopItems: ShopItem[] = [
   { itemId: 'toy-bone', name: 'Squeaky Bone', type: 'toy', tokenPrice: 0, usdPrice: 0.99, tier: 'free', category: 'bone' },
   { itemId: 'food-apple', name: 'Shiny Apple', type: 'food', tokenPrice: 10, tier: 'free', category: 'apple' },
   { itemId: 'food-cake', name: 'Birthday Cake', type: 'food', tokenPrice: 0, usdPrice: 0.99, tier: 'free', category: 'cake' },
+  { itemId: 'prop-ball', name: 'Beach Ball', type: 'prop', tokenPrice: 20, tier: 'free', category: 'ball' },
+  { itemId: 'prop-block', name: 'Wooden Block', type: 'prop', tokenPrice: 20, tier: 'free', category: 'block' },
+  { itemId: 'prop-plant', name: 'Plant Pot', type: 'prop', tokenPrice: 35, tier: 'free', category: 'plant' },
+  { itemId: 'prop-star', name: 'Bouncy Star', type: 'prop', tokenPrice: 0, usdPrice: 0.99, tier: 'free', category: 'star' },
   { itemId: 'theme-rose', name: 'Rose Theme', type: 'theme', tokenPrice: 50, tier: 'free', category: 'rose' },
   { itemId: 'theme-mint', name: 'Mint Theme', type: 'theme', tokenPrice: 50, tier: 'free', category: 'mint' },
   { itemId: 'theme-peach-bundle', name: 'Peach Bundle', type: 'theme', tokenPrice: 0, usdPrice: 2.99, tier: 'free', category: 'peach' },

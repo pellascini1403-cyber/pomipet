@@ -130,5 +130,11 @@
     "convertToHabit": "Turn into habit",
     "markResolved": "Mark resolved",
     "empty": "Your mind is clear!"
+  },
+  "inventory": {
+    "title": "Inventory",
+    "empty": "No props yet - visit the Shop to get some!",
+    "equip": "Place in scene",
+    "unequip": "Put away"
   }
 }

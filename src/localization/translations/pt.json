@@ -130,5 +130,11 @@
     "convertToHabit": "Transformar em hábito",
     "markResolved": "Marcar como resolvido",
     "empty": "Sua mente está limpa!"
+  },
+  "inventory": {
+    "title": "Inventário",
+    "empty": "Ainda sem itens - visite a Loja!",
+    "equip": "Colocar na cena",
+    "unequip": "Guardar"
   }
 }

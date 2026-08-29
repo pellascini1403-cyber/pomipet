@@ -130,5 +130,11 @@
     "convertToHabit": "習慣に変換",
     "markResolved": "解決済みにする",
     "empty": "頭の中はすっきりです！"
+  },
+  "inventory": {
+    "title": "アイテム",
+    "empty": "まだアイテムがありません。ショップをのぞいてみましょう！",
+    "equip": "シーンに置く",
+    "unequip": "しまう"
   }
 }

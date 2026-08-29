@@ -14,8 +14,8 @@ interface BackgroundSceneProps {
   animState: PetAnimState;
 }
 
-const SCENE_WIDTH = 320;
-const SCENE_HEIGHT = 280;
+export const SCENE_WIDTH = 320;
+export const SCENE_HEIGHT = 280;
 
 // Where the pet sits within each scene, and how large to render it to match
 // the scale of the surrounding furniture.

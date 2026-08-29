@@ -12,11 +12,13 @@ import { ShopScreen } from '../screens/ShopScreen';
 import { StatsScreen } from '../screens/StatsScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { ProPaywallScreen } from '../screens/ProPaywallScreen';
+import { InventoryScreen } from '../screens/InventoryScreen';
 
 export type RootStackParamList = {
   Onboarding: undefined;
   Main: undefined;
   ProPaywall: undefined;
+  Inventory: undefined;
 };
 
 export type MainTabParamList = {
@@ -62,6 +64,7 @@ export const AppNavigator: React.FC = () => {
           <>
             <RootStack.Screen name="Main" component={MainTabs} />
             <RootStack.Screen name="ProPaywall" component={ProPaywallScreen} options={{ presentation: 'modal' }} />
+            <RootStack.Screen name="Inventory" component={InventoryScreen} options={{ presentation: 'modal' }} />
           </>
         )}
       </RootStack.Navigator>

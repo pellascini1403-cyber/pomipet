@@ -130,5 +130,11 @@
     "convertToHabit": "Trasforma in abitudine",
     "markResolved": "Segna come risolto",
     "empty": "La tua mente è libera!"
+  },
+  "inventory": {
+    "title": "Inventario",
+    "empty": "Ancora nessun oggetto - visita il negozio!",
+    "equip": "Posiziona nella scena",
+    "unequip": "Riponi"
   }
 }

@@ -33,6 +33,10 @@ export interface PetState {
   equippedBackground: string;
   equippedAccessories: string[];
   equippedToys: string[];
+  // Decorative non-food props placed as physics objects in the scene -
+  // itemIds from the shop catalog, distinct from equippedToys (which are
+  // tap-to-play and fixed in place, not draggable/throwable).
+  equippedProps: string[];
   lastFoodEmoji?: string;
   lastFedAt?: number;
 }
@@ -67,7 +71,7 @@ export interface HabitLog {
 export interface ShopItem {
   itemId: string;
   name: string;
-  type: 'pet' | 'background' | 'accessory' | 'theme' | 'toy' | 'food';
+  type: 'pet' | 'background' | 'accessory' | 'theme' | 'toy' | 'food' | 'prop';
   tokenPrice: number;
   usdPrice?: number;
   tier: 'free' | 'pro';

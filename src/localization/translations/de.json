@@ -130,5 +130,11 @@
     "convertToHabit": "In Gewohnheit umwandeln",
     "markResolved": "Als erledigt markieren",
     "empty": "Dein Kopf ist frei!"
+  },
+  "inventory": {
+    "title": "Inventar",
+    "empty": "Noch keine Gegenstände - schau im Shop vorbei!",
+    "equip": "In der Szene platzieren",
+    "unequip": "Wegräumen"
   }
 }

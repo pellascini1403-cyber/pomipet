@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
@@ -22,6 +22,7 @@ const ICON_BY_TYPE: Record<ShopItem['type'], string> = {
   theme: '🎨',
   toy: '🧸',
   food: '🍽️',
+  prop: '🎁',
 };
 
 // Per-category emoji overrides, for a bit more flavor than the generic type icon.
@@ -42,6 +43,10 @@ const CATEGORY_EMOJI: Record<string, string> = {
   pandaBear: '🐼',
   capybara: '🦫',
   rabbit: '🐰',
+  ball: '🏐',
+  block: '🧱',
+  plant: '🪴',
+  star: '⭐',
 };
 
 export const ShopScreen: React.FC = () => {
@@ -66,6 +71,8 @@ export const ShopScreen: React.FC = () => {
         return pet.equippedAccessories.includes(item.itemId);
       case 'toy':
         return pet.equippedToys.includes(item.itemId);
+      case 'prop':
+        return pet.equippedProps.includes(item.itemId);
       case 'pet':
         return pet.species === item.category;
       case 'theme':
@@ -115,6 +122,13 @@ export const ShopScreen: React.FC = () => {
           ? prev.equippedToys.filter((id) => id !== item.itemId)
           : [...prev.equippedToys, item.itemId],
       }));
+    } else if (item.type === 'prop') {
+      setPet((prev) => ({
+        ...prev,
+        equippedProps: prev.equippedProps.includes(item.itemId)
+          ? prev.equippedProps.filter((id) => id !== item.itemId)
+          : [...prev.equippedProps, item.itemId],
+      }));
     } else if (item.type === 'pet') {
       setPet((prev) => ({ ...prev, species: item.category as PetSpecies, tier: item.tier }));
     } else if (item.type === 'theme') {
@@ -127,8 +141,17 @@ export const ShopScreen: React.FC = () => {
       <TopHeader
         title={t('shop.title')}
         rightSlot={
-          <View style={[styles.coinPill, { backgroundColor: colors.glassBg, borderColor: colors.glassBorder }]}>
-            <Text style={{ color: colors.textPrimary }}>🪙 {profile.tokens}</Text>
+          <View style={styles.headerActions}>
+            <Pressable
+              onPress={() => navigation.navigate('Inventory')}
+              accessibilityLabel={t('inventory.title')}
+              style={[styles.inventoryButton, { backgroundColor: colors.glassBg, borderColor: colors.glassBorder }]}
+            >
+              <Text style={styles.inventoryEmoji}>🎒</Text>
+            </Pressable>
+            <View style={[styles.coinPill, { backgroundColor: colors.glassBg, borderColor: colors.glassBorder }]}>
+              <Text style={{ color: colors.textPrimary }}>🪙 {profile.tokens}</Text>
+            </View>
           </View>
         }
       />
@@ -182,6 +205,22 @@ export const ShopScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  inventoryButton: {
+    borderWidth: 1,
+    borderRadius: radii.round,
+    width: 32,
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  inventoryEmoji: {
+    fontSize: fontSizes.md,
   },
   coinPill: {
     borderWidth: 1,
