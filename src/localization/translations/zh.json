@@ -87,7 +87,8 @@
     "dailyReward": "每日奖励",
     "claim": "领取",
     "claimed": "已领取！明天再来",
-    "toys": "玩具"
+    "toys": "玩具",
+    "bestValue": "超值"
   },
   "stats": {
     "title": "统计",

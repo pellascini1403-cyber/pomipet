@@ -11,6 +11,7 @@ import { GlassButton } from '../components/common/GlassButton';
 import { ChunkyButton } from '../components/common/ChunkyButton';
 import { CurrencyRow } from '../components/common/CurrencyRow';
 import { HandDrawnFrame } from '../components/common/HandDrawnFrame';
+import { GlowCard } from '../components/common/GlowCard';
 import { AwningTrim } from '../components/store/AwningTrim';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
@@ -201,6 +202,11 @@ export const ShopScreen: React.FC = () => {
   const activeType = TAB_ITEM_TYPE[activeTab];
   const tabItems = activeType ? shopItems.filter((item) => item.type === activeType) : [];
 
+  // The best-value bundle gets a featured glowing banner instead of a plain
+  // grid tile; the rest stay in the regular grid.
+  const featuredBundle = GEM_BUNDLES[GEM_BUNDLES.length - 1];
+  const regularBundles = GEM_BUNDLES.slice(0, -1);
+
   const TABS: { id: ShopTab; label: string }[] = [
     { id: 'free', label: t('shop.freeRewards') },
     { id: 'props', label: t('shop.props') },
@@ -233,8 +239,16 @@ export const ShopScreen: React.FC = () => {
       <ScrollView contentContainerStyle={styles.scroll}>
         <HandDrawnFrame bandColor="#BEE3F8" style={styles.frameSpacing}>
           <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('shop.premium')}</Text>
+          <GlowCard
+            icon="💎"
+            title={`${featuredBundle.gems} Gems`}
+            subtitle={`$${featuredBundle.usdPrice.toFixed(2)} · ${t('shop.bestValue')}`}
+            tint="lavender"
+            onPress={() => buyGemBundle(featuredBundle)}
+            style={styles.featuredBanner}
+          />
           <View style={styles.grid}>
-            {GEM_BUNDLES.map((bundle) => (
+            {regularBundles.map((bundle) => (
               <GemBundleCard key={bundle.id} bundle={bundle} onBuy={() => buyGemBundle(bundle)} />
             ))}
           </View>
@@ -275,16 +289,14 @@ export const ShopScreen: React.FC = () => {
         </ScrollView>
 
         {activeTab === 'free' ? (
-          <GlassCard style={styles.dailyCard}>
-            <Text style={styles.dailyEmoji}>🎁</Text>
-            <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('shop.dailyReward')}</Text>
-            <GlassButton
-              title={alreadyClaimedToday ? t('shop.claimed') : `${t('shop.claim')} 🪙15`}
-              onPress={() => claimDailyReward()}
-              primary={!alreadyClaimedToday}
-              style={styles.claimButton}
-            />
-          </GlassCard>
+          <GlowCard
+            icon="🎁"
+            title={t('shop.dailyReward')}
+            subtitle={alreadyClaimedToday ? t('shop.claimed') : `${t('shop.claim')} 🪙15`}
+            tint="pink"
+            onPress={alreadyClaimedToday ? undefined : () => claimDailyReward()}
+            style={styles.dailyGlow}
+          />
         ) : (
           <View style={styles.grid}>
             {tabItems.map((item) => {
@@ -440,17 +452,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
   },
-  dailyCard: {
-    alignItems: 'center',
+  dailyGlow: {
     marginTop: spacing.sm,
   },
-  dailyEmoji: {
-    fontSize: fontSizes.xxl,
-    marginBottom: spacing.xs,
-  },
-  claimButton: {
-    width: '100%',
-    marginTop: spacing.xs,
+  featuredBanner: {
+    marginBottom: spacing.sm,
   },
   itemCard: {
     width: '47%',

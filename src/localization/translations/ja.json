@@ -87,7 +87,8 @@
     "dailyReward": "デイリー報酬",
     "claim": "受け取る",
     "claimed": "受け取り済み！また明日",
-    "toys": "おもちゃ"
+    "toys": "おもちゃ",
+    "bestValue": "お得"
   },
   "stats": {
     "title": "統計",

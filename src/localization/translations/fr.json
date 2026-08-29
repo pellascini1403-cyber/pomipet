@@ -87,7 +87,8 @@
     "dailyReward": "Récompense quotidienne",
     "claim": "Réclamer",
     "claimed": "Réclamé ! Revenez demain",
-    "toys": "Jouets"
+    "toys": "Jouets",
+    "bestValue": "Meilleure offre"
   },
   "stats": {
     "title": "Statistiques",

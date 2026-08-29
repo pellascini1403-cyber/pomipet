@@ -1,0 +1,164 @@
+import React from 'react';
+import { Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { BlurView } from 'expo-blur';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { useAccessibility } from '../../context/AccessibilityContext';
+import { fontFamily } from '../../theme/styles';
+
+export type GlowTint = 'pink' | 'lavender';
+
+// Signature pastel pink/lavender pair per tint: [gradient center, gradient
+// edge, ambient glow shadow color]. Deliberately fixed art (like the other
+// hand-drawn stage chrome), not theme-preset-driven - this is the app's own
+// glassmorphism accent language, not a themable surface.
+const TINTS: Record<GlowTint, { center: string; edge: string; glow: string }> = {
+  pink: { center: '#FCD3E1', edge: '#F3A9C3', glow: '#E8749F' },
+  lavender: { center: '#E4D8FA', edge: '#C4AEEB', glow: '#8F6FD9' },
+};
+
+interface GlowCardProps {
+  icon: string;
+  title: string;
+  subtitle?: string;
+  tint: GlowTint;
+  onPress?: () => void;
+  style?: ViewStyle;
+}
+
+let gradientIdCounter = 0;
+
+// A glowing iOS-style glassmorphism surface: a radial pink/lavender wash over
+// a frosted blur, a bright top/left inner-border highlight, an icon in a
+// translucent circular badge top-left, and bold white type bottom-left. Used
+// for the app's few genuine standout surfaces (a primary CTA, a featured
+// banner) - most buttons and cards keep the plain frosted GlassCard/
+// GlassButton look; this is deliberately not a blanket replacement.
+export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint, onPress, style }) => {
+  const { reduceEffects } = useAccessibility();
+  const colors = TINTS[tint];
+  const gradientId = React.useMemo(() => `glow-gradient-${gradientIdCounter++}`, []);
+
+  const content = (
+    <View style={[styles.glowWrap, { shadowColor: colors.glow }, style]}>
+      {reduceEffects ? (
+        <View style={[styles.surface, styles.solidFallback, { backgroundColor: colors.edge }]}>
+          <CardBody icon={icon} title={title} subtitle={subtitle} />
+        </View>
+      ) : (
+        <BlurView intensity={50} tint="light" style={styles.surface}>
+          <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
+            <Defs>
+              <RadialGradient id={gradientId} cx="28%" cy="22%" r="85%">
+                <Stop offset="0" stopColor={colors.center} stopOpacity={0.92} />
+                <Stop offset="1" stopColor={colors.edge} stopOpacity={0.85} />
+              </RadialGradient>
+            </Defs>
+            <Rect width="100%" height="100%" fill={`url(#${gradientId})`} />
+          </Svg>
+          <View style={styles.borderHighlight} pointerEvents="none" />
+          <CardBody icon={icon} title={title} subtitle={subtitle} />
+        </BlurView>
+      )}
+    </View>
+  );
+
+  if (!onPress) return content;
+
+  return (
+    <Pressable onPress={onPress} style={({ pressed }) => [pressed && styles.pressed]}>
+      {content}
+    </Pressable>
+  );
+};
+
+const CardBody: React.FC<{ icon: string; title: string; subtitle?: string }> = ({ icon, title, subtitle }) => (
+  <View style={styles.content}>
+    <View style={styles.iconPill}>
+      <Text style={styles.iconText}>{icon}</Text>
+    </View>
+    <View style={styles.textBlock}>
+      <Text style={styles.title} numberOfLines={1}>
+        {title}
+      </Text>
+      {subtitle ? (
+        <Text style={styles.subtitle} numberOfLines={1}>
+          {subtitle}
+        </Text>
+      ) : null}
+    </View>
+  </View>
+);
+
+const styles = StyleSheet.create({
+  glowWrap: {
+    borderRadius: 24,
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.55,
+    shadowRadius: 22,
+    elevation: 12,
+  },
+  pressed: {
+    opacity: 0.9,
+    transform: [{ scale: 0.98 }],
+  },
+  surface: {
+    borderRadius: 24,
+    overflow: 'hidden',
+    minHeight: 120,
+  },
+  solidFallback: {
+    minHeight: 120,
+  },
+  borderHighlight: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 24,
+    borderTopWidth: 1.5,
+    borderLeftWidth: 1.5,
+    borderRightWidth: 1,
+    borderBottomWidth: 1,
+    borderTopColor: 'rgba(255,255,255,0.75)',
+    borderLeftColor: 'rgba(255,255,255,0.6)',
+    borderRightColor: 'rgba(255,255,255,0.15)',
+    borderBottomColor: 'rgba(255,255,255,0.1)',
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'space-between',
+    padding: 16,
+  },
+  iconPill: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: 'rgba(255,255,255,0.3)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.55)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+  },
+  iconText: {
+    fontSize: 20,
+  },
+  textBlock: {
+    marginTop: 12,
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: '800',
+    fontFamily,
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.18)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
+  },
+  subtitle: {
+    fontSize: 12.5,
+    fontWeight: '600',
+    color: 'rgba(255,255,255,0.92)',
+    marginTop: 2,
+    textShadowColor: 'rgba(0,0,0,0.15)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
+  },
+});

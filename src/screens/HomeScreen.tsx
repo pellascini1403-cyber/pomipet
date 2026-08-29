@@ -8,7 +8,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
-import { ChunkyButton } from '../components/common/ChunkyButton';
+import { GlowCard } from '../components/common/GlowCard';
 import { HabitIcon } from '../components/habits/HabitIcon';
 import { PetStageCard } from '../components/pet/PetStageCard';
 import { SCENE_IDS, SceneId } from '../components/pet/BackgroundScene';
@@ -168,17 +168,12 @@ export const HomeScreen: React.FC = () => {
         />
 
         <View style={styles.ctaSection}>
-          <ChunkyButton
-            emoji="⏱️"
-            label={t('home.startFocusSession')}
+          <GlowCard
+            icon="⏱️"
+            title={t('home.startFocusSession')}
             subtitle={t('home.focusSubtitle', { minutes: focusDuration })}
+            tint="lavender"
             onPress={() => setShowFocus(true)}
-            fill="#FFD97D"
-            ledge="#F0B94D"
-            outline={INK}
-            height={76}
-            radius={26}
-            style={styles.ctaButton}
           />
           <View style={styles.durationRow}>
             {FOCUS_DURATIONS.map((mins) => (
@@ -297,10 +292,6 @@ const styles = StyleSheet.create({
   ctaSection: {
     paddingHorizontal: spacing.md,
     gap: spacing.sm,
-  },
-  ctaButton: {
-    flex: 0,
-    width: '100%',
   },
   durationRow: {
     flexDirection: 'row',

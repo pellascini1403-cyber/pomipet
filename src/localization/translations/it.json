@@ -87,7 +87,8 @@
     "dailyReward": "Ricompensa giornaliera",
     "claim": "Riscuoti",
     "claimed": "Riscattato! Torna domani",
-    "toys": "Giocattoli"
+    "toys": "Giocattoli",
+    "bestValue": "Miglior offerta"
   },
   "stats": {
     "title": "Statistiche",

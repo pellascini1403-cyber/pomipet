@@ -87,7 +87,8 @@
     "dailyReward": "Daily Reward",
     "claim": "Claim",
     "claimed": "Claimed! Come back tomorrow",
-    "toys": "Toys"
+    "toys": "Toys",
+    "bestValue": "Best value"
   },
   "stats": {
     "title": "Stats",

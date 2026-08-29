@@ -87,7 +87,8 @@
     "dailyReward": "Tägliche Belohnung",
     "claim": "Abholen",
     "claimed": "Abgeholt! Komm morgen wieder",
-    "toys": "Spielzeug"
+    "toys": "Spielzeug",
+    "bestValue": "Bestes Angebot"
   },
   "stats": {
     "title": "Statistiken",
