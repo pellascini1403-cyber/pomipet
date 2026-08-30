@@ -52,7 +52,7 @@ export const AccordionCard: React.FC<AccordionCardProps> = ({ title, expanded, o
           <Text style={styles.chevron}>{expanded ? '⌃' : '⌄'}</Text>
         </Pressable>
         {expanded && <View style={styles.body}>{children}</View>}
-        <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
+        <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
           <Defs>
             <SvgLinearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
               <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.6} />

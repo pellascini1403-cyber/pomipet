@@ -7,7 +7,6 @@ import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GlassCard } from '../components/common/GlassCard';
-import { GlowCard } from '../components/common/GlowCard';
 import { HabitIcon } from '../components/habits/HabitIcon';
 import { PetStageCard } from '../components/pet/PetStageCard';
 import { SCENE_IDS, SceneId } from '../components/pet/BackgroundScene';
@@ -149,26 +148,29 @@ export const HomeScreen: React.FC = () => {
         />
 
         <View style={styles.ctaSection}>
-          <GlowCard
-            icon="⏱️"
-            title={t('home.startFocusSession')}
-            subtitle={t('home.focusSubtitle', { minutes: focusDuration })}
-            tint="lavender"
-            onPress={() => setShowFocus(true)}
-          />
+          <GlassCard style={styles.focusCard}>
+            <Pressable onPress={() => setShowFocus(true)} style={styles.focusCardInner}>
+              <View style={styles.focusIconPill}>
+                <Text style={styles.focusIconText}>⏱️</Text>
+              </View>
+              <View style={styles.focusTextBlock}>
+                <Text style={styles.focusTitle} numberOfLines={1}>
+                  {t('home.startFocusSession')}
+                </Text>
+                <Text style={styles.focusSubtitle} numberOfLines={1}>
+                  {t('home.focusSubtitle', { minutes: focusDuration })}
+                </Text>
+              </View>
+            </Pressable>
+          </GlassCard>
           <View style={styles.durationRow}>
             {FOCUS_DURATIONS.map((mins) => (
               <Pressable
                 key={mins}
                 onPress={() => setFocusDuration(mins)}
-                style={[
-                  styles.durationChip,
-                  { borderColor: colors.glassBorder, backgroundColor: focusDuration === mins ? colors.accent : 'transparent' },
-                ]}
+                style={[styles.durationChip, focusDuration === mins && styles.durationChipActive]}
               >
-                <Text style={{ color: focusDuration === mins ? colors.textInverse : colors.textPrimary, fontWeight: '700', fontSize: fontSizes.xs }}>
-                  {mins}m
-                </Text>
+                <Text style={styles.durationChipText}>{mins}m</Text>
               </Pressable>
             ))}
           </View>
@@ -275,16 +277,75 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     gap: spacing.sm,
   },
+  focusCard: {},
+  focusCardInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  focusIconPill: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: 'rgba(255,255,255,0.3)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.55)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  focusIconText: {
+    fontSize: 22,
+  },
+  focusTextBlock: {
+    flex: 1,
+  },
+  focusTitle: {
+    fontSize: fontSizes.md,
+    fontWeight: '800',
+    fontFamily,
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.35)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
+  },
+  focusSubtitle: {
+    fontSize: fontSizes.xs,
+    fontWeight: '600',
+    color: '#E9D5FF',
+    marginTop: 2,
+    textShadowColor: 'rgba(0,0,0,0.3)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
+  },
   durationRow: {
     flexDirection: 'row',
     justifyContent: 'center',
     gap: spacing.sm,
   },
   durationChip: {
-    borderWidth: 1,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.5)',
     borderRadius: radii.round,
     paddingHorizontal: spacing.md,
-    paddingVertical: 5,
+    paddingVertical: 7,
+    backgroundColor: 'rgba(255,255,255,0.16)',
+    shadowColor: '#0F0722',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  durationChipActive: {
+    backgroundColor: 'rgba(168,85,247,0.55)',
+    borderColor: 'rgba(255,255,255,0.8)',
+  },
+  durationChipText: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+    fontSize: fontSizes.xs,
+    textShadowColor: 'rgba(0,0,0,0.35)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   section: {
     paddingHorizontal: spacing.md,

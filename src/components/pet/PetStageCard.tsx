@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { LayoutChangeEvent, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { PetStage } from './PetStage';
-import { SceneId } from './BackgroundScene';
+import { SceneId, SCENE_HEIGHT, SCENE_WIDTH } from './BackgroundScene';
 import { PetAnimState } from './PetLottieView';
 import { PetState } from '../../models/types';
 import { useAccessibility } from '../../context/AccessibilityContext';
@@ -38,6 +38,21 @@ export const PetStageCard: React.FC<PetStageCardProps> = ({
   const { reduceEffects } = useAccessibility();
   const [editing, setEditing] = useState(false);
   const [draftName, setDraftName] = useState(pet.name);
+  const [viewportSize, setViewportSize] = useState({ width: SCENE_WIDTH, height: SCENE_HEIGHT });
+
+  const handleViewportLayout = (event: LayoutChangeEvent) => {
+    const { width, height } = event.nativeEvent.layout;
+    if (width > 0 && height > 0) setViewportSize({ width, height });
+  };
+
+  // The scene/toy/physics composition is authored at a fixed SCENE_WIDTH x
+  // SCENE_HEIGHT canvas; rather than rebuild that as a percentage-based
+  // layout (which would need every toy position and the physics world
+  // bounds to change), scale the whole canvas uniformly to cover the
+  // viewport - like CSS `background-size: cover` - so it fills the card
+  // edge-to-edge with no gaps while every internal position stays correct
+  // relative to everything else.
+  const scale = Math.max(viewportSize.width / SCENE_WIDTH, viewportSize.height / SCENE_HEIGHT);
 
   const startEdit = () => {
     setDraftName(pet.name);
@@ -69,38 +84,48 @@ export const PetStageCard: React.FC<PetStageCardProps> = ({
         />
       )}
       {!reduceEffects && <View style={styles.borderHighlight} pointerEvents="none" />}
-      <View style={styles.nameRow}>
-        {editing ? (
-          <TextInput
-            value={draftName}
-            onChangeText={setDraftName}
-            onSubmitEditing={commitEdit}
-            onBlur={commitEdit}
-            autoFocus
-            style={styles.nameInput}
-            maxLength={20}
-          />
-        ) : (
-          <Text style={styles.name} numberOfLines={1}>
-            {pet.name}
-          </Text>
-        )}
-        <Pressable onPress={editing ? commitEdit : startEdit} hitSlop={10} accessibilityLabel={renameLabel}>
-          <Text style={styles.editIcon}>{editing ? '✓' : '✏️'}</Text>
+      <View style={styles.headerArea}>
+        <View style={styles.nameRow}>
+          {editing ? (
+            <TextInput
+              value={draftName}
+              onChangeText={setDraftName}
+              onSubmitEditing={commitEdit}
+              onBlur={commitEdit}
+              autoFocus
+              style={styles.nameInput}
+              maxLength={20}
+            />
+          ) : (
+            <Text style={styles.name} numberOfLines={1}>
+              {pet.name}
+            </Text>
+          )}
+          <Pressable onPress={editing ? commitEdit : startEdit} hitSlop={10} accessibilityLabel={renameLabel}>
+            <Text style={styles.editIcon}>{editing ? '✓' : '✏️'}</Text>
+          </Pressable>
+        </View>
+
+        <Pressable onPress={onSpeechPress} disabled={!onSpeechPress} style={styles.speechWrap}>
+          <View style={styles.speechBubble}>
+            <Text style={styles.speechText} numberOfLines={2}>
+              {speechMessage}
+            </Text>
+          </View>
+          <View style={styles.speechTail} />
         </Pressable>
       </View>
 
-      <Pressable onPress={onSpeechPress} disabled={!onSpeechPress} style={styles.speechWrap}>
-        <View style={styles.speechBubble}>
-          <Text style={styles.speechText} numberOfLines={2}>
-            {speechMessage}
-          </Text>
+      <Pressable onPress={onPressStage} onLayout={handleViewportLayout} style={styles.viewport}>
+        <View
+          style={{
+            width: SCENE_WIDTH,
+            height: SCENE_HEIGHT,
+            transform: [{ scale }],
+          }}
+        >
+          <PetStage pet={pet} sceneId={sceneId} animState={animState} />
         </View>
-        <View style={styles.speechTail} />
-      </Pressable>
-
-      <Pressable onPress={onPressStage} style={styles.viewport}>
-        <PetStage pet={pet} sceneId={sceneId} animState={animState} />
       </Pressable>
     </CardSurface>
   );
@@ -111,8 +136,11 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     marginHorizontal: 16,
     borderRadius: 32,
-    padding: 14,
     overflow: 'hidden',
+  },
+  headerArea: {
+    paddingHorizontal: 14,
+    paddingTop: 14,
   },
   cardGlass: {
     backgroundColor: 'transparent',
@@ -186,8 +214,10 @@ const styles = StyleSheet.create({
     marginTop: -7,
   },
   viewport: {
-    borderRadius: 24,
+    width: '100%',
+    aspectRatio: SCENE_WIDTH / SCENE_HEIGHT,
     overflow: 'hidden',
     alignItems: 'center',
+    justifyContent: 'center',
   },
 });

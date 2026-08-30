@@ -53,7 +53,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ visible, title, on
               {children}
             </ScrollView>
 
-            <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
+            <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
               <Defs>
                 <SvgLinearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
                   <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.6} />

@@ -86,7 +86,7 @@ export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint,
         </View>
       ) : (
         <BlurView intensity={55} tint="dark" style={[styles.surface, compact && styles.surfaceCompact]}>
-          <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
+          <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
             <Defs>
               <RadialGradient id={gradientId} cx="28%" cy="22%" r="85%">
                 <Stop offset="0" stopColor={colors.center} stopOpacity={0.92} />
@@ -105,7 +105,7 @@ export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint,
   if (!onPress) return content;
 
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [pressed && styles.pressed]}>
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.pressWrap, pressed && styles.pressed]}>
       {content}
     </Pressable>
   );
@@ -142,11 +142,15 @@ const styles = StyleSheet.create({
     shadowRadius: 22,
     elevation: 12,
   },
+  pressWrap: {
+    width: '100%',
+  },
   pressed: {
     opacity: 0.9,
     transform: [{ scale: 0.98 }],
   },
   surface: {
+    width: '100%',
     borderRadius: 24,
     overflow: 'hidden',
     minHeight: 120,
@@ -155,6 +159,7 @@ const styles = StyleSheet.create({
     minHeight: 64,
   },
   solidFallback: {
+    width: '100%',
     minHeight: 120,
   },
   borderHighlight: {

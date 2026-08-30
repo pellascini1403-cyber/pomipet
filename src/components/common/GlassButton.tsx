@@ -56,7 +56,7 @@ export const GlassButton: React.FC<GlassButtonProps> = ({ title, onPress, style,
             pointerEvents="none"
           />
           <Text style={[styles.text, { color: textColor }, textStyle]}>{title}</Text>
-          <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
+          <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
             <Defs>
               <SvgLinearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
                 <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.6} />
