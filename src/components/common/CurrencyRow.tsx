@@ -12,8 +12,8 @@ interface CurrencyRowProps {
 
 // Signature translucent violet glass, matching the app's other glass chrome
 // (tab bar, accordions) - fixed, not theme-preset-driven.
-const GLASS_BG = 'rgba(216, 180, 254, 0.35)';
-const GLASS_BORDER = 'rgba(255, 255, 255, 0.55)';
+const GLASS_BG = 'rgba(233, 213, 255, 0.5)';
+const GLASS_BORDER = 'rgba(196, 165, 255, 0.6)';
 
 let iconGradientIdCounter = 0;
 
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   pillFallback: {
-    backgroundColor: 'rgba(216, 180, 254, 0.55)',
+    backgroundColor: 'rgba(233, 213, 255, 0.65)',
   },
   pillTint: {
     ...StyleSheet.absoluteFillObject,
@@ -111,9 +111,6 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.sm,
     fontWeight: '700',
     fontFamily,
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0,0,0,0.2)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
+    color: '#2E1065',
   },
 });

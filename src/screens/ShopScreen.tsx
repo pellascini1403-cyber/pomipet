@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { TopHeader } from '../components/common/TopHeader';
+import { MeshBackground } from '../components/common/MeshBackground';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
 import { ChunkyButton } from '../components/common/ChunkyButton';
@@ -220,7 +220,7 @@ export const ShopScreen: React.FC = () => {
   ];
 
   return (
-    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
+    <MeshBackground style={styles.container}>
       <AwningTrim />
       <TopHeader
         title={t('shop.title')}
@@ -345,7 +345,7 @@ export const ShopScreen: React.FC = () => {
           style={styles.closeButton}
         />
       </ScrollView>
-    </LinearGradient>
+    </MeshBackground>
   );
 };
 

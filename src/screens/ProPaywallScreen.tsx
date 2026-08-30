@@ -1,12 +1,12 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
+import { MeshBackground } from '../components/common/MeshBackground';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { RootStackParamList } from '../navigation/AppNavigator';
@@ -26,7 +26,7 @@ export const ProPaywallScreen: React.FC = () => {
   };
 
   return (
-    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
+    <MeshBackground style={styles.container}>
       <TopHeader title={t('paywall.title')} onBack={() => navigation.goBack()} />
       <View style={styles.content}>
         <Text style={styles.emoji}>🌟</Text>
@@ -53,7 +53,7 @@ export const ProPaywallScreen: React.FC = () => {
           style={styles.button}
         />
       </View>
-    </LinearGradient>
+    </MeshBackground>
   );
 };
 

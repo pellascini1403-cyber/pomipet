@@ -27,7 +27,7 @@ interface AccordionCardProps {
 export const AccordionCard: React.FC<AccordionCardProps> = ({ title, expanded, onToggle, children }) => {
   const { reduceEffects } = useAccessibility();
   const Surface = reduceEffects ? View : BlurView;
-  const surfaceProps = reduceEffects ? {} : { intensity: 55, tint: 'dark' as const };
+  const surfaceProps = reduceEffects ? {} : { intensity: 55, tint: 'light' as const };
   const gradientId = useMemo(() => `accordionEdge-${gradientIdCounter++}`, []);
 
   const handleToggle = () => {
@@ -39,8 +39,7 @@ export const AccordionCard: React.FC<AccordionCardProps> = ({ title, expanded, o
     <View style={styles.shadowWrap}>
       <Surface {...surfaceProps} style={[styles.surface, reduceEffects && styles.surfaceFallback]}>
         <LinearGradient
-          colors={['rgba(255,255,255,0.25)', 'rgba(168,85,247,0.35)', 'rgba(109,40,217,0.45)']}
-          locations={[0, 0.5, 1]}
+          colors={['rgba(255,255,255,0.55)', 'rgba(233,213,255,0.45)']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
@@ -69,10 +68,10 @@ export const AccordionCard: React.FC<AccordionCardProps> = ({ title, expanded, o
 const styles = StyleSheet.create({
   shadowWrap: {
     borderRadius: 24,
-    shadowColor: '#0F0722',
-    shadowOffset: { width: 0, height: 20 },
-    shadowOpacity: 0.4,
-    shadowRadius: 40,
+    shadowColor: '#4C1D95',
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.2,
+    shadowRadius: 32,
     elevation: 14,
   },
   surface: {
@@ -80,7 +79,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   surfaceFallback: {
-    backgroundColor: 'rgba(109, 40, 217, 0.55)',
+    backgroundColor: 'rgba(233, 213, 255, 0.65)',
   },
   innerHighlight: {
     position: 'absolute',
@@ -88,7 +87,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 2,
-    backgroundColor: 'rgba(255,255,255,0.5)',
+    backgroundColor: 'rgba(255,255,255,0.75)',
   },
   header: {
     flexDirection: 'row',
@@ -101,15 +100,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     fontFamily,
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
+    color: '#2E1065',
   },
   chevron: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#FFFFFF',
+    color: '#2E1065',
   },
   body: {
     paddingHorizontal: 14,

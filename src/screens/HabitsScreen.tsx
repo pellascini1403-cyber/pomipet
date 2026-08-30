@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { TopHeader } from '../components/common/TopHeader';
+import { MeshBackground } from '../components/common/MeshBackground';
 import { GlassButton } from '../components/common/GlassButton';
 import { HabitCard } from '../components/habits/HabitCard';
 import { StartNowModal } from '../components/habits/StartNowModal';
@@ -115,7 +115,7 @@ export const HabitsScreen: React.FC = () => {
   };
 
   return (
-    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
+    <MeshBackground style={styles.container}>
       <TopHeader
         title={t('habits.title')}
         rightSlot={
@@ -215,7 +215,7 @@ export const HabitsScreen: React.FC = () => {
 
       <AICoachModal visible={showCoach} onClose={() => setShowCoach(false)} />
       <BrainDumpModal visible={showBrainDump} onClose={() => setShowBrainDump(false)} />
-    </LinearGradient>
+    </MeshBackground>
   );
 };
 

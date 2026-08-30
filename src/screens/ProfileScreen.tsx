@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -11,6 +10,7 @@ import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import { GlassButton } from '../components/common/GlassButton';
 import { TopHeader } from '../components/common/TopHeader';
+import { MeshBackground } from '../components/common/MeshBackground';
 import { ProfileHeaderCard } from '../components/profile/ProfileHeaderCard';
 import { SettingsRow } from '../components/profile/SettingsRow';
 import { SettingsModal } from '../components/profile/SettingsModal';
@@ -138,7 +138,7 @@ export const ProfileScreen: React.FC = () => {
   const appVersion = Constants.expoConfig?.version ?? '1.0.0';
 
   return (
-    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
+    <MeshBackground style={styles.container}>
       <TopHeader title={t('profile.title')} />
       <ScrollView contentContainerStyle={styles.scroll}>
         <ProfileHeaderCard
@@ -300,7 +300,7 @@ export const ProfileScreen: React.FC = () => {
           <GlassButton title={t('profile.logoutConfirm')} onPress={confirmLogout} primary style={styles.logoutButton} />
         </View>
       </SettingsModal>
-    </LinearGradient>
+    </MeshBackground>
   );
 };
 

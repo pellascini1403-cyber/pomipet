@@ -35,12 +35,13 @@ const ICON_VIEWBOX = 24;
 // Fixed brand chrome for the bar itself - deliberately not theme-preset-
 // driven, matching the spec's exact glass sphere / lavender glass language
 // regardless of which GlassThemePreset the rest of the app is on.
-const LAVENDER_GLASS_BG = 'rgba(216, 180, 254, 0.45)';
+const LAVENDER_GLASS_BG = 'rgba(233, 213, 255, 0.55)';
 const ORB_GRADIENT: [string, string] = ['#FBC7DC', '#C9A8F5'];
 // Soft, low-saturation pink ambient light behind the active orb/icon.
 const GLOW_TINT = '#F3B6D1';
-// Flat, non-lit tint for inactive icons - lavender-white glass, no gradient.
-const INACTIVE_ICON_COLOR = 'rgba(230, 222, 245, 0.62)';
+// Flat, non-lit tint for inactive icons - a muted deep violet, visible
+// against the light lavender glass bar.
+const INACTIVE_ICON_COLOR = 'rgba(107, 33, 168, 0.5)';
 
 const SPRING_CONFIG = { damping: 16, stiffness: 180 };
 const POP_CONFIG = { damping: 6, stiffness: 260 };
@@ -132,8 +133,8 @@ const TabIcon: React.FC<{
         <Svg width={TAB_ICON_SIZE} height={TAB_ICON_SIZE} viewBox={`0 0 ${ICON_VIEWBOX} ${ICON_VIEWBOX}`}>
           <Defs>
             <SvgLinearGradient id={gradientId} x1="0%" y1="100%" x2="100%" y2="0%">
-              <Stop offset="0" stopColor="#FFFFFF" stopOpacity={1} />
-              <Stop offset="1" stopColor="#E9E4F2" stopOpacity={0.55} />
+              <Stop offset="0" stopColor="#3B0764" stopOpacity={1} />
+              <Stop offset="1" stopColor="#5B21B6" stopOpacity={0.9} />
             </SvgLinearGradient>
           </Defs>
           <TabGlyph routeName={routeName} color={`url(#${gradientId})`} />
@@ -212,7 +213,7 @@ export const CustomTabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, 
   return (
     <View style={styles.wrapper} pointerEvents="box-none">
       <View style={styles.shadowLayer}>
-        <BlurView intensity={32} tint="dark" style={styles.barBlur}>
+        <BlurView intensity={32} tint="light" style={styles.barBlur}>
           <View style={styles.barTint} pointerEvents="none" />
 
           <GestureDetector gesture={panGesture}>
@@ -392,6 +393,6 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: '#3B0764',
   },
 });

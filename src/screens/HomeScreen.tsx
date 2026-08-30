@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GlassCard } from '../components/common/GlassCard';
+import { MeshBackground } from '../components/common/MeshBackground';
 import { HabitIcon } from '../components/habits/HabitIcon';
 import { PetStageCard } from '../components/pet/PetStageCard';
 import { SCENE_IDS, SceneId } from '../components/pet/BackgroundScene';
@@ -117,7 +117,7 @@ export const HomeScreen: React.FC = () => {
   const focusProgressPct = activeHabits.length > 0 ? Math.round((doneToday / activeHabits.length) * 100) : 0;
 
   return (
-    <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
+    <MeshBackground style={styles.container}>
       <View style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
         <View style={styles.headerLeft}>
           <Text style={styles.greeting} numberOfLines={1}>
@@ -170,7 +170,9 @@ export const HomeScreen: React.FC = () => {
                 onPress={() => setFocusDuration(mins)}
                 style={[styles.durationChip, focusDuration === mins && styles.durationChipActive]}
               >
-                <Text style={styles.durationChipText}>{mins}m</Text>
+                <Text style={[styles.durationChipText, focusDuration === mins && styles.durationChipTextActive]}>
+                  {mins}m
+                </Text>
               </Pressable>
             ))}
           </View>
@@ -219,7 +221,7 @@ export const HomeScreen: React.FC = () => {
         onClose={() => setOneMinHabitId(undefined)}
         onComplete={completeOneMinVersion}
       />
-    </LinearGradient>
+    </MeshBackground>
   );
 };
 
@@ -241,18 +243,12 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.lg,
     fontWeight: '700',
     fontFamily,
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
+    color: '#2E1065',
   },
   dateText: {
     fontSize: fontSizes.xs,
-    color: '#E9D5FF',
+    color: '#6B21A8',
     marginTop: 2,
-    textShadowColor: 'rgba(0,0,0,0.35)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
   },
   headerRight: {
     flexDirection: 'row',
@@ -287,9 +283,9 @@ const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 23,
-    backgroundColor: 'rgba(255,255,255,0.3)',
+    backgroundColor: 'rgba(255,255,255,0.55)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.55)',
+    borderColor: 'rgba(196,165,255,0.5)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -303,19 +299,13 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.md,
     fontWeight: '800',
     fontFamily,
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0,0,0,0.35)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
+    color: '#2E1065',
   },
   focusSubtitle: {
     fontSize: fontSizes.xs,
     fontWeight: '600',
-    color: '#E9D5FF',
+    color: '#6B21A8',
     marginTop: 2,
-    textShadowColor: 'rgba(0,0,0,0.3)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
   },
   durationRow: {
     flexDirection: 'row',
@@ -324,26 +314,29 @@ const styles = StyleSheet.create({
   },
   durationChip: {
     borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.5)',
+    borderColor: 'rgba(196,165,255,0.5)',
     borderRadius: radii.round,
     paddingHorizontal: spacing.md,
     paddingVertical: 7,
-    backgroundColor: 'rgba(255,255,255,0.16)',
-    shadowColor: '#0F0722',
+    backgroundColor: 'rgba(255,255,255,0.5)',
+    shadowColor: '#4C1D95',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.15,
     shadowRadius: 8,
     elevation: 4,
   },
   durationChipActive: {
-    backgroundColor: 'rgba(168,85,247,0.55)',
+    backgroundColor: 'rgba(168,85,247,0.75)',
     borderColor: 'rgba(255,255,255,0.8)',
   },
   durationChipText: {
-    color: '#FFFFFF',
+    color: '#2E1065',
     fontWeight: '700',
     fontSize: fontSizes.xs,
-    textShadowColor: 'rgba(0,0,0,0.35)',
+  },
+  durationChipTextActive: {
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.25)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 2,
   },
@@ -360,18 +353,12 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.md,
     fontWeight: '700',
     fontFamily,
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
+    color: '#2E1065',
   },
   viewAllText: {
     fontSize: fontSizes.sm,
     fontWeight: '600',
-    color: '#E9D5FF',
-    textShadowColor: 'rgba(0,0,0,0.35)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
+    color: '#6B21A8',
   },
   taskCard: {},
   taskCardInner: {

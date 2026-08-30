@@ -42,7 +42,7 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
   const { palette: colors } = useTheme();
   const { reduceEffects } = useAccessibility();
   const Surface = reduceEffects ? View : BlurView;
-  const surfaceProps = reduceEffects ? {} : { intensity: 55, tint: 'dark' as const };
+  const surfaceProps = reduceEffects ? {} : { intensity: 55, tint: 'light' as const };
   const gradientId = useMemo(() => `profileHeaderEdge-${gradientIdCounter++}`, []);
 
   const [editing, setEditing] = useState(false);
@@ -66,8 +66,7 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
         style={[styles.surface, reduceEffects && styles.surfaceFallback]}
       >
         <LinearGradient
-          colors={['rgba(255,255,255,0.25)', 'rgba(168,85,247,0.35)', 'rgba(109,40,217,0.45)']}
-          locations={[0, 0.5, 1]}
+          colors={['rgba(255,255,255,0.55)', 'rgba(233,213,255,0.45)']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
@@ -149,10 +148,10 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
 const styles = StyleSheet.create({
   shadowLayer: {
     borderRadius: CARD_RADIUS,
-    shadowColor: '#0F0722',
-    shadowOffset: { width: 0, height: 20 },
-    shadowOpacity: 0.4,
-    shadowRadius: 40,
+    shadowColor: '#4C1D95',
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.2,
+    shadowRadius: 32,
     elevation: 14,
   },
   surface: {
@@ -160,7 +159,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   surfaceFallback: {
-    backgroundColor: 'rgba(109, 40, 217, 0.55)',
+    backgroundColor: 'rgba(233, 213, 255, 0.65)',
   },
   innerHighlight: {
     position: 'absolute',
@@ -168,7 +167,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 2,
-    backgroundColor: 'rgba(255,255,255,0.5)',
+    backgroundColor: 'rgba(255,255,255,0.75)',
   },
   banner: {
     height: BANNER_HEIGHT,
@@ -231,9 +230,6 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.lg,
     fontWeight: '700',
     fontFamily,
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
   },
   nameInput: {
     flexShrink: 1,
@@ -271,9 +267,6 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: fontSizes.sm,
     fontWeight: '700',
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
   },
   statLabel: {
     fontSize: fontSizes.xs,

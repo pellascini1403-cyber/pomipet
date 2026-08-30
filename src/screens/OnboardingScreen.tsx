@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
+import { MeshBackground } from '../components/common/MeshBackground';
 import { PetLottieView } from '../components/pet/PetLottieView';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
@@ -86,7 +86,7 @@ export const OnboardingScreen: React.FC = () => {
   };
 
   return (
-    <LinearGradient colors={colors.backgroundGradient} style={[styles.container, { paddingTop: insets.top + spacing.xl }]}>
+    <MeshBackground style={[styles.container, { paddingTop: insets.top + spacing.xl }]}>
       <GlassCard style={styles.card}>
         <View style={styles.cardInner}>
         {step === 0 && (
@@ -173,7 +173,7 @@ export const OnboardingScreen: React.FC = () => {
         )}
         </View>
       </GlassCard>
-    </LinearGradient>
+    </MeshBackground>
   );
 };
 

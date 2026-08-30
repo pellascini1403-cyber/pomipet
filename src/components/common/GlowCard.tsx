@@ -74,7 +74,7 @@ export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint,
 
   const pulseStyle = useAnimatedStyle(() => ({
     transform: [{ scale: interpolate(beat.value, [0, 1], [1, 1.03]) }],
-    shadowOpacity: interpolate(beat.value, [0, 1], [0.45, 0.85]),
+    shadowOpacity: interpolate(beat.value, [0, 1], [0.3, 0.6]),
     shadowRadius: interpolate(beat.value, [0, 1], [18, 30]),
   }));
 
@@ -85,7 +85,7 @@ export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint,
           <CardBody icon={icon} title={title} subtitle={subtitle} compact={compact} />
         </View>
       ) : (
-        <BlurView intensity={55} tint="dark" style={[styles.surface, compact && styles.surfaceCompact]}>
+        <BlurView intensity={55} tint="light" style={[styles.surface, compact && styles.surfaceCompact]}>
           <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
             <Defs>
               <RadialGradient id={gradientId} cx="28%" cy="22%" r="85%">
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   glowWrap: {
     borderRadius: 24,
     shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.55,
+    shadowOpacity: 0.3,
     shadowRadius: 22,
     elevation: 12,
   },
@@ -169,10 +169,10 @@ const styles = StyleSheet.create({
     borderLeftWidth: 1.5,
     borderRightWidth: 1,
     borderBottomWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.75)',
-    borderLeftColor: 'rgba(255,255,255,0.6)',
-    borderRightColor: 'rgba(255,255,255,0.15)',
-    borderBottomColor: 'rgba(255,255,255,0.1)',
+    borderTopColor: 'rgba(255,255,255,0.9)',
+    borderLeftColor: 'rgba(255,255,255,0.75)',
+    borderRightColor: 'rgba(196,165,255,0.35)',
+    borderBottomColor: 'rgba(196,165,255,0.25)',
   },
   content: {
     flex: 1,
@@ -190,9 +190,9 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: 'rgba(255,255,255,0.3)',
+    backgroundColor: 'rgba(255,255,255,0.55)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.55)',
+    borderColor: 'rgba(196,165,255,0.5)',
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'flex-start',
@@ -217,18 +217,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '800',
     fontFamily,
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0,0,0,0.18)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
+    color: '#2E1065',
   },
   subtitle: {
     fontSize: 12.5,
     fontWeight: '600',
-    color: 'rgba(255,255,255,0.92)',
+    color: '#6B21A8',
     marginTop: 2,
-    textShadowColor: 'rgba(0,0,0,0.15)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
   },
 });

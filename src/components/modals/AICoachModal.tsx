@@ -13,6 +13,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GlassButton } from '../common/GlassButton';
+import { MeshBackground } from '../common/MeshBackground';
 import { FocusTimerModal } from '../focus/FocusTimerModal';
 import { useTheme } from '../../context/ThemeContext';
 import { useLocalStorage } from '../../context/LocalStorageContext';
@@ -78,8 +79,9 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+      <MeshBackground>
       <KeyboardAvoidingView
-        style={[styles.container, { paddingTop: insets.top, backgroundColor: colors.backgroundGradient[0] }]}
+        style={[styles.container, { paddingTop: insets.top }]}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.header}>
@@ -138,6 +140,7 @@ export const AICoachModal: React.FC<AICoachModalProps> = ({ visible, onClose }) 
           <GlassButton title={t('common.confirm')} onPress={() => sendMessage()} primary />
         </View>
       </KeyboardAvoidingView>
+      </MeshBackground>
 
       <FocusTimerModal visible={showFocus} onClose={() => setShowFocus(false)} />
     </Modal>

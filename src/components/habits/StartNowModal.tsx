@@ -49,7 +49,7 @@ export const StartNowModal: React.FC<StartNowModalProps> = ({
           {countdown !== null ? (
             <View style={styles.center}>
               <Text style={[styles.sub, { color: palette.textSecondary }]}>{t('habits.getReady')}</Text>
-              <Text style={[styles.count, { color: palette.accent }]}>{countdown}</Text>
+              <Text style={[styles.count, { color: palette.textPrimary }]}>{countdown}</Text>
             </View>
           ) : (
             <View style={styles.content}>

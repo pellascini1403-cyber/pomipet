@@ -22,7 +22,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ visible, title, on
   const { palette: colors } = useTheme();
   const { reduceEffects } = useAccessibility();
   const Surface = reduceEffects ? View : BlurView;
-  const surfaceProps = reduceEffects ? {} : { intensity: 55, tint: 'dark' as const };
+  const surfaceProps = reduceEffects ? {} : { intensity: 55, tint: 'light' as const };
   const gradientId = useMemo(() => `settingsModalEdge-${gradientIdCounter++}`, []);
 
   return (
@@ -31,8 +31,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ visible, title, on
         <Pressable style={styles.cardWrap} onPress={(e) => e.stopPropagation()}>
           <Surface {...surfaceProps} style={[styles.surface, reduceEffects && styles.surfaceFallback]}>
             <LinearGradient
-              colors={['rgba(255,255,255,0.25)', 'rgba(168,85,247,0.35)', 'rgba(109,40,217,0.45)']}
-              locations={[0, 0.5, 1]}
+              colors={['rgba(255,255,255,0.55)', 'rgba(233,213,255,0.45)']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={StyleSheet.absoluteFill}
@@ -81,10 +80,10 @@ const styles = StyleSheet.create({
     width: '100%',
     maxHeight: '78%',
     borderRadius: 24,
-    shadowColor: '#0F0722',
-    shadowOffset: { width: 0, height: 20 },
-    shadowOpacity: 0.45,
-    shadowRadius: 40,
+    shadowColor: '#4C1D95',
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.25,
+    shadowRadius: 34,
     elevation: 14,
   },
   surface: {
@@ -93,7 +92,7 @@ const styles = StyleSheet.create({
     maxHeight: '100%',
   },
   surfaceFallback: {
-    backgroundColor: 'rgba(109, 40, 217, 0.6)',
+    backgroundColor: 'rgba(233, 213, 255, 0.7)',
   },
   innerHighlight: {
     position: 'absolute',
@@ -101,7 +100,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 2,
-    backgroundColor: 'rgba(255,255,255,0.5)',
+    backgroundColor: 'rgba(255,255,255,0.75)',
   },
   header: {
     flexDirection: 'row',
@@ -116,16 +115,10 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.lg,
     fontWeight: '700',
     fontFamily,
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
   },
   close: {
     fontSize: fontSizes.lg,
     fontWeight: '700',
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
   },
   body: {
     paddingHorizontal: spacing.lg,

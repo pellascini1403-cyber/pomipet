@@ -33,23 +33,25 @@ export const GlassButton: React.FC<GlassButtonProps> = ({ title, onPress, style,
     onPress();
   };
 
-  const textColor = primary ? '#FFFFFF' : palette.textPrimary;
+  // Accent colors are light pastels, so even the "primary" solid-fill button
+  // needs dark plum text (not white) to stay legible - only the diagonal
+  // glass fill is white/translucent enough to warrant a lighter reading.
+  const textColor = palette.textPrimary;
 
   return (
     <Pressable onPress={handlePress} style={[styles.shadowWrap, style]}>
       {reduceEffects ? (
-        <View style={[styles.surface, { backgroundColor: primary ? palette.accent : 'rgba(109, 40, 217, 0.55)' }]}>
+        <View style={[styles.surface, { backgroundColor: primary ? palette.accent : 'rgba(233, 213, 255, 0.65)' }]}>
           <Text style={[styles.text, { color: textColor }, textStyle]}>{title}</Text>
         </View>
       ) : (
-        <BlurView intensity={50} tint="dark" style={styles.surface}>
+        <BlurView intensity={50} tint="light" style={styles.surface}>
           <LinearGradient
             colors={
               primary
                 ? [palette.accent, palette.accent]
-                : ['rgba(255,255,255,0.25)', 'rgba(168,85,247,0.35)', 'rgba(109,40,217,0.45)']
+                : ['rgba(255,255,255,0.55)', 'rgba(233,213,255,0.45)']
             }
-            locations={primary ? undefined : [0, 0.5, 1]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={StyleSheet.absoluteFill}
@@ -59,8 +61,8 @@ export const GlassButton: React.FC<GlassButtonProps> = ({ title, onPress, style,
           <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
             <Defs>
               <SvgLinearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-                <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.6} />
-                <Stop offset="1" stopColor="#D8B4FE" stopOpacity={0.2} />
+                <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.85} />
+                <Stop offset="1" stopColor="#C4A5FF" stopOpacity={0.35} />
               </SvgLinearGradient>
             </Defs>
             <Rect x={0} y={0} width="100%" height="100%" rx={30} ry={30} fill="none" stroke={`url(#${gradientId})`} strokeWidth={1.5} />
@@ -74,10 +76,10 @@ export const GlassButton: React.FC<GlassButtonProps> = ({ title, onPress, style,
 const styles = StyleSheet.create({
   shadowWrap: {
     borderRadius: 30,
-    shadowColor: '#0F0722',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.3,
-    shadowRadius: 14,
+    shadowColor: '#4C1D95',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.2,
+    shadowRadius: 12,
     elevation: 6,
   },
   surface: {
@@ -94,8 +96,5 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: 0.3,
     fontFamily,
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
   },
 });

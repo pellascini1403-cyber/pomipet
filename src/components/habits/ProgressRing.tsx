@@ -36,7 +36,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({ progress, size = 56,
             <Stop offset="1" stopColor="#C4AEEB" />
           </LinearGradient>
         </Defs>
-        <Circle cx={size / 2} cy={size / 2} r={radius} stroke="rgba(255,255,255,0.45)" strokeWidth={strokeWidth} fill="none" />
+        <Circle cx={size / 2} cy={size / 2} r={radius} stroke="rgba(196,165,255,0.35)" strokeWidth={strokeWidth} fill="none" />
         <AnimatedCircle
           cx={size / 2}
           cy={size / 2}

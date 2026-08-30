@@ -19,7 +19,7 @@ import { Habit, HabitLog } from '../../models/types';
 import { computeStreak, isDoneOn, todayKey } from '../../utils/habitStats';
 import { spacing, fontSizes, radii, fontFamily } from '../../theme/styles';
 
-const GLASS_BORDER = 'rgba(255, 255, 255, 0.6)';
+const GLASS_BORDER = 'rgba(196, 165, 255, 0.6)';
 const TAP_GLOW = '#F0A0C4';
 
 let gradientIdCounter = 0;
@@ -42,7 +42,7 @@ function formatMinSec(totalSeconds: number): string {
 export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, onSkip, onSetProgress, onPress }) => {
   const { reduceEffects } = useAccessibility();
   const Surface = reduceEffects ? View : BlurView;
-  const surfaceProps = reduceEffects ? {} : { intensity: 50, tint: 'dark' as const };
+  const surfaceProps = reduceEffects ? {} : { intensity: 50, tint: 'light' as const };
   const gradientId = useMemo(() => `habitCardEdge-${gradientIdCounter++}`, []);
 
   const today = todayKey();
@@ -214,8 +214,7 @@ export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, o
     <Animated.View style={[styles.shadowWrap, cardAnimatedStyle]}>
       <Surface {...surfaceProps} style={[styles.surface, reduceEffects && styles.surfaceFallback]}>
         <LinearGradient
-          colors={['rgba(255,255,255,0.25)', 'rgba(168,85,247,0.35)', 'rgba(109,40,217,0.45)']}
-          locations={[0, 0.5, 1]}
+          colors={['rgba(255,255,255,0.55)', 'rgba(233,213,255,0.45)']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
@@ -305,10 +304,10 @@ const styles = StyleSheet.create({
   shadowWrap: {
     borderRadius: 24,
     marginBottom: spacing.md,
-    shadowColor: '#0F0722',
-    shadowOffset: { width: 0, height: 20 },
-    shadowOpacity: 0.4,
-    shadowRadius: 40,
+    shadowColor: '#4C1D95',
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.2,
+    shadowRadius: 32,
     elevation: 14,
   },
   surface: {
@@ -316,7 +315,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   surfaceFallback: {
-    backgroundColor: 'rgba(109, 40, 217, 0.55)',
+    backgroundColor: 'rgba(233, 213, 255, 0.65)',
   },
   innerHighlight: {
     position: 'absolute',
@@ -324,7 +323,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 2,
-    backgroundColor: 'rgba(255,255,255,0.5)',
+    backgroundColor: 'rgba(255,255,255,0.75)',
   },
   wave: {
     ...StyleSheet.absoluteFillObject,
@@ -356,7 +355,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
     borderColor: GLASS_BORDER,
-    backgroundColor: 'rgba(255,255,255,0.25)',
+    backgroundColor: 'rgba(255,255,255,0.55)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -373,11 +372,8 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.md,
     fontWeight: '700',
     fontFamily,
-    color: '#FFFFFF',
+    color: '#2E1065',
     flexShrink: 1,
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
   },
   survivalBadge: {
     fontSize: fontSizes.sm,
@@ -385,33 +381,21 @@ const styles = StyleSheet.create({
   status: {
     fontSize: fontSizes.sm,
     fontWeight: '600',
-    color: '#E9D5FF',
-    textShadowColor: 'rgba(0,0,0,0.35)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
+    color: '#6B21A8',
   },
   streak: {
     fontSize: fontSizes.xs,
     fontWeight: '600',
-    color: '#E9D5FF',
-    textShadowColor: 'rgba(0,0,0,0.35)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
+    color: '#6B21A8',
   },
   ringGlyph: {
     fontSize: fontSizes.md,
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
+    color: '#2E1065',
   },
   ringCount: {
     fontSize: fontSizes.xs,
     fontWeight: '700',
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
+    color: '#2E1065',
   },
   particleWrap: {
     position: 'absolute',

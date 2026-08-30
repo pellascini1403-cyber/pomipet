@@ -75,8 +75,7 @@ export const PetStageCard: React.FC<PetStageCardProps> = ({
     >
       {!reduceEffects && (
         <LinearGradient
-          colors={['rgba(255,255,255,0.25)', 'rgba(168,85,247,0.35)', 'rgba(109,40,217,0.45)']}
-          locations={[0, 0.5, 1]}
+          colors={['rgba(255,255,255,0.55)', 'rgba(233,213,255,0.45)']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
@@ -146,13 +145,13 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   cardFallback: {
-    backgroundColor: 'rgba(109, 40, 217, 0.55)',
+    backgroundColor: 'rgba(233, 213, 255, 0.65)',
   },
   borderHighlight: {
     ...StyleSheet.absoluteFillObject,
     borderRadius: 32,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.55)',
+    borderColor: 'rgba(196,165,255,0.5)',
   },
   nameRow: {
     flexDirection: 'row',
@@ -164,18 +163,15 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '700',
     fontFamily,
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
+    color: '#2E1065',
   },
   nameInput: {
     fontSize: 17,
     fontWeight: '700',
     fontFamily,
-    color: '#FFFFFF',
+    color: '#2E1065',
     borderBottomWidth: 1.5,
-    borderBottomColor: '#FFFFFF',
+    borderBottomColor: '#2E1065',
     paddingVertical: 0,
     minWidth: 80,
   },
