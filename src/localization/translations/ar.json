@@ -99,6 +99,9 @@
   },
   "profile": {
     "title": "الملف الشخصي",
+    "level": "المستوى",
+    "streak": "التتابع",
+    "joinDate": "الانضمام",
     "language": "اللغة",
     "theme": "المظهر",
     "presetLavender": "لافندر",

@@ -99,6 +99,9 @@
   },
   "profile": {
     "title": "プロフィール",
+    "level": "レベル",
+    "streak": "連続記録",
+    "joinDate": "登録日",
     "language": "言語",
     "theme": "テーマ",
     "presetLavender": "ラベンダー",

@@ -99,6 +99,9 @@
   },
   "profile": {
     "title": "Профиль",
+    "level": "Уровень",
+    "streak": "Серия",
+    "joinDate": "С нами с",
     "language": "Язык",
     "theme": "Тема",
     "presetLavender": "Лаванда",

@@ -1,14 +1,16 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import * as Location from 'expo-location';
+import * as ImagePicker from 'expo-image-picker';
 import { TopHeader } from '../components/common/TopHeader';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
+import { ProfileHeaderCard } from '../components/profile/ProfileHeaderCard';
 import { useTheme } from '../context/ThemeContext';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
@@ -16,8 +18,14 @@ import { changeAppLanguage, supportedLanguages } from '../localization/i18n';
 import { PRESET_SWATCH } from '../theme/colors';
 import { RootStackParamList, MainTabParamList } from '../navigation/AppNavigator';
 import { GlassThemePreset, UserProfile } from '../models/types';
+import { computeBestStreak } from '../utils/habitStats';
 import { spacing, fontSizes, radii } from '../theme/styles';
 import { TAB_BAR_CLEARANCE } from '../navigation/CustomTabBar';
+
+// Lightweight derived "level": the app has no persisted XP system, so this
+// is just a friendly proxy for overall usage - one level per 5 completed
+// habit-days, starting at 1.
+const HABITS_PER_LEVEL = 5;
 
 const PRESETS: GlassThemePreset[] = ['lavender', 'rose', 'mint', 'peach'];
 const COACH_TONES: UserProfile['coachTone'][] = ['gentle', 'direct', 'playful'];
@@ -31,7 +39,7 @@ export const ProfileScreen: React.FC = () => {
   const { palette: colors, themePreset, setThemePreset } = useTheme();
   const { t, i18n } = useTranslation();
   const navigation = useNavigation<ProfileNavigationProp>();
-  const { profile, setProfile } = useLocalStorage();
+  const { profile, setProfile, habits, habitLogs } = useLocalStorage();
   const { reduceMotion, setReduceMotion, reduceEffects, setReduceEffects } = useAccessibility();
 
   if (!profile) return null;
@@ -58,17 +66,49 @@ export const ProfileScreen: React.FC = () => {
     }
   };
 
+  const pickAvatar = async () => {
+    try {
+      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (status !== 'granted') return;
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.7,
+      });
+      if (!result.canceled && result.assets[0]) {
+        const uri = result.assets[0].uri;
+        setProfile((prev) => (prev ? { ...prev, avatarUri: uri } : prev));
+      }
+    } catch {
+      // No-op: picker/permission failures just leave the current avatar as-is.
+    }
+  };
+
+  const completedHabitDays = habitLogs.filter((log) => log.status === 'done').length;
+  const level = Math.floor(completedHabitDays / HABITS_PER_LEVEL) + 1;
+  const bestStreak = habits.reduce(
+    (max, habit) => Math.max(max, computeBestStreak(habitLogs.filter((log) => log.habitId === habit.habitId))),
+    0,
+  );
+  const joinDateLabel = new Date(profile.createdAt).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+
   return (
     <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
       <TopHeader title={t('profile.title')} />
       <ScrollView contentContainerStyle={styles.scroll}>
-        <GlassCard style={styles.card}>
-          <TextInput
-            style={[styles.nameInput, { color: colors.textPrimary, borderColor: colors.glassBorder }]}
-            value={profile.displayName}
-            onChangeText={(text) => setProfile((prev) => (prev ? { ...prev, displayName: text } : prev))}
-          />
-        </GlassCard>
+        <ProfileHeaderCard
+          displayName={profile.displayName}
+          onRename={(name) => setProfile((prev) => (prev ? { ...prev, displayName: name } : prev))}
+          avatarUri={profile.avatarUri}
+          onPickAvatar={pickAvatar}
+          stats={[
+            { icon: '⭐', value: `${level}`, label: t('profile.level') },
+            { icon: '🔥', value: `${bestStreak}`, label: t('profile.streak') },
+            { icon: '📅', value: joinDateLabel, label: t('profile.joinDate') },
+          ]}
+          style={styles.card}
+        />
 
         <GlassCard style={styles.card}>
           <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('profile.language')}</Text>
@@ -176,14 +216,6 @@ const styles = StyleSheet.create({
   },
   card: {
     marginBottom: spacing.md,
-  },
-  nameInput: {
-    fontSize: fontSizes.md,
-    fontWeight: '600',
-    borderWidth: 1,
-    borderRadius: radii.round,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
   },
   sectionTitle: {
     fontSize: fontSizes.sm,

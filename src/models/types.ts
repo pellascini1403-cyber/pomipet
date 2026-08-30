@@ -4,6 +4,8 @@ export interface UserProfile {
   userId: string;
   email: string;
   displayName: string;
+  // Local file URI of a gallery photo picked in ProfileScreen, if any.
+  avatarUri?: string;
   language: string;
   timezone: string;
   locationEnabled: boolean;

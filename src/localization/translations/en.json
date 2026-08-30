@@ -99,6 +99,9 @@
   },
   "profile": {
     "title": "Profile",
+    "level": "Level",
+    "streak": "Streak",
+    "joinDate": "Joined",
     "language": "Language",
     "theme": "Theme",
     "presetLavender": "Lavender",

@@ -99,6 +99,9 @@
   },
   "profile": {
     "title": "个人资料",
+    "level": "等级",
+    "streak": "连续天数",
+    "joinDate": "加入时间",
     "language": "语言",
     "theme": "主题",
     "presetLavender": "薰衣草",

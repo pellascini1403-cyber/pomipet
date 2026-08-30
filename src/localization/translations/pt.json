@@ -99,6 +99,9 @@
   },
   "profile": {
     "title": "Perfil",
+    "level": "Nível",
+    "streak": "Sequência",
+    "joinDate": "Desde",
     "language": "Idioma",
     "theme": "Tema",
     "presetLavender": "Lavanda",

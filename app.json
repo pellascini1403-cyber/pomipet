@@ -13,7 +13,10 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.pomipet.app"
+      "bundleIdentifier": "com.pomipet.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "PomiPet uses your photo library so you can choose a profile picture."
+      }
     },
     "android": {
       "package": "com.pomipet.app",
