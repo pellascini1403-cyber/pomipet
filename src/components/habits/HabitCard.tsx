@@ -57,7 +57,9 @@ export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, o
   const progress = useSharedValue(0);
   const cardScale = useSharedValue(1);
   const waveOpacity = useSharedValue(0);
-  const particleProgress = useSharedValue(0);
+  // 1 at rest (opacity 1 - progress = 0, hidden); trigger resets to 0 and
+  // animates back up to 1 so the reward pops in, floats, then fades out.
+  const particleProgress = useSharedValue(1);
   const badgeGlow = useSharedValue(0);
 
   const triggerCelebration = () => {
