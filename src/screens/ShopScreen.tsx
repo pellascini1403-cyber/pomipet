@@ -10,16 +10,16 @@ import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
 import { ChunkyButton } from '../components/common/ChunkyButton';
 import { CurrencyRow } from '../components/common/CurrencyRow';
-import { HandDrawnFrame } from '../components/common/HandDrawnFrame';
 import { GlowCard } from '../components/common/GlowCard';
 import { AwningTrim } from '../components/store/AwningTrim';
+import { AccordionCard } from '../components/store/AccordionCard';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
 import { RootStackParamList, MainTabParamList } from '../navigation/AppNavigator';
 import { GlassThemePreset, PetSpecies, ShopItem } from '../models/types';
 import { GEM_BUNDLES, COIN_PACKS, GemBundle, CoinPack } from '../constants/store';
-import { spacing, fontSizes, radii, fontFamily } from '../theme/styles';
+import { spacing, fontSizes, radii } from '../theme/styles';
 import { TAB_BAR_CLEARANCE } from '../navigation/CustomTabBar';
 import { todayKey } from '../utils/habitStats';
 
@@ -57,7 +57,7 @@ const CATEGORY_EMOJI: Record<string, string> = {
   star: '⭐',
 };
 
-type ShopTab = 'free' | 'props' | 'toys' | 'clothes' | 'pets' | 'backgrounds' | 'themes' | 'food';
+type ShopTab = 'props' | 'toys' | 'clothes' | 'pets' | 'backgrounds' | 'themes' | 'food';
 
 const TAB_ITEM_TYPE: Partial<Record<ShopTab, ShopItem['type']>> = {
   props: 'prop',
@@ -104,7 +104,9 @@ export const ShopScreen: React.FC = () => {
   const navigation = useNavigation<ShopNavigationProp>();
   const { pet, setPet, profile, shopItems, ownedItemIds, setOwnedItemIds } = useLocalStorage();
   const { addTokens, spendTokens, feedPet, addGems, spendGems, claimDailyReward } = usePet();
-  const [activeTab, setActiveTab] = useState<ShopTab>('free');
+  const [activeTab, setActiveTab] = useState<ShopTab>('props');
+  const [premiumExpanded, setPremiumExpanded] = useState(false);
+  const [tokensExpanded, setTokensExpanded] = useState(false);
 
   if (!profile) return null;
 
@@ -208,7 +210,6 @@ export const ShopScreen: React.FC = () => {
   const regularBundles = GEM_BUNDLES.slice(0, -1);
 
   const TABS: { id: ShopTab; label: string }[] = [
-    { id: 'free', label: t('shop.freeRewards') },
     { id: 'props', label: t('shop.props') },
     { id: 'toys', label: t('shop.toys') },
     { id: 'clothes', label: t('shop.clothes') },
@@ -237,8 +238,18 @@ export const ShopScreen: React.FC = () => {
         }
       />
       <ScrollView contentContainerStyle={styles.scroll}>
-        <HandDrawnFrame bandColor="#BEE3F8" style={styles.frameSpacing}>
-          <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('shop.premium')}</Text>
+        <GlowCard
+          icon="🎁"
+          title={t('shop.dailyReward')}
+          subtitle={alreadyClaimedToday ? t('shop.claimed') : `${t('shop.claim')} 🪙15`}
+          tint="pink"
+          onPress={alreadyClaimedToday ? undefined : () => claimDailyReward()}
+          style={styles.dailyBanner}
+          compact
+          pulse={!alreadyClaimedToday}
+        />
+
+        <AccordionCard title={t('shop.premium')} expanded={premiumExpanded} onToggle={() => setPremiumExpanded((v) => !v)}>
           <GlowCard
             icon="💎"
             title={`${featuredBundle.gems} Gems`}
@@ -252,10 +263,9 @@ export const ShopScreen: React.FC = () => {
               <GemBundleCard key={bundle.id} bundle={bundle} onBuy={() => buyGemBundle(bundle)} />
             ))}
           </View>
-        </HandDrawnFrame>
+        </AccordionCard>
 
-        <HandDrawnFrame bandColor="#F0BFAE" style={styles.frameSpacing}>
-          <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>{t('common.coins')}</Text>
+        <AccordionCard title={t('common.coins')} expanded={tokensExpanded} onToggle={() => setTokensExpanded((v) => !v)}>
           <View style={styles.grid}>
             {COIN_PACKS.map((pack) => (
               <CoinPackCard
@@ -266,7 +276,7 @@ export const ShopScreen: React.FC = () => {
               />
             ))}
           </View>
-        </HandDrawnFrame>
+        </AccordionCard>
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabScroll} contentContainerStyle={styles.tabRow}>
           {TABS.map((tab) => (
@@ -288,51 +298,39 @@ export const ShopScreen: React.FC = () => {
           ))}
         </ScrollView>
 
-        {activeTab === 'free' ? (
-          <GlowCard
-            icon="🎁"
-            title={t('shop.dailyReward')}
-            subtitle={alreadyClaimedToday ? t('shop.claimed') : `${t('shop.claim')} 🪙15`}
-            tint="pink"
-            onPress={alreadyClaimedToday ? undefined : () => claimDailyReward()}
-            style={styles.dailyGlow}
-            compact
-          />
-        ) : (
-          <View style={styles.grid}>
-            {tabItems.map((item) => {
-              const owned = isOwned(item);
-              const locked = isLocked(item);
-              const equipped = isEquipped(item);
-              const priceLabel = item.usdPrice ? `$${item.usdPrice.toFixed(2)}` : `🪙${item.tokenPrice}`;
+        <View style={styles.grid}>
+          {tabItems.map((item) => {
+            const owned = isOwned(item);
+            const locked = isLocked(item);
+            const equipped = isEquipped(item);
+            const priceLabel = item.usdPrice ? `$${item.usdPrice.toFixed(2)}` : `🪙${item.tokenPrice}`;
 
-              return (
-                <GlassCard key={item.itemId} style={styles.itemCard}>
-                  <Text style={styles.itemEmoji}>{CATEGORY_EMOJI[item.category] ?? ICON_BY_TYPE[item.type]}</Text>
-                  <Text style={[styles.itemName, { color: colors.textPrimary }]} numberOfLines={1}>
-                    {item.name}
-                  </Text>
-                  {item.type === 'food' ? (
-                    <GlassButton title={`${t('shop.feed')} ${priceLabel}`} onPress={() => buyItem(item)} primary style={styles.itemButton} />
-                  ) : owned ? (
-                    <GlassButton
-                      title={equipped ? t('common.done') : t('shop.equip')}
-                      onPress={() => equipItem(item)}
-                      style={styles.itemButton}
-                    />
-                  ) : (
-                    <GlassButton
-                      title={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} ${priceLabel}`}
-                      onPress={() => buyItem(item)}
-                      primary
-                      style={styles.itemButton}
-                    />
-                  )}
-                </GlassCard>
-              );
-            })}
-          </View>
-        )}
+            return (
+              <GlassCard key={item.itemId} style={styles.itemCard}>
+                <Text style={styles.itemEmoji}>{CATEGORY_EMOJI[item.category] ?? ICON_BY_TYPE[item.type]}</Text>
+                <Text style={[styles.itemName, { color: colors.textPrimary }]} numberOfLines={1}>
+                  {item.name}
+                </Text>
+                {item.type === 'food' ? (
+                  <GlassButton title={`${t('shop.feed')} ${priceLabel}`} onPress={() => buyItem(item)} primary style={styles.itemButton} />
+                ) : owned ? (
+                  <GlassButton
+                    title={equipped ? t('common.done') : t('shop.equip')}
+                    onPress={() => equipItem(item)}
+                    style={styles.itemButton}
+                  />
+                ) : (
+                  <GlassButton
+                    title={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} ${priceLabel}`}
+                    onPress={() => buyItem(item)}
+                    primary
+                    style={styles.itemButton}
+                  />
+                )}
+              </GlassCard>
+            );
+          })}
+        </View>
 
         <ChunkyButton
           emoji="✕"
@@ -373,16 +371,6 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     paddingBottom: TAB_BAR_CLEARANCE,
     gap: spacing.sm,
-  },
-  frameSpacing: {
-    marginBottom: spacing.xs,
-  },
-  sectionTitle: {
-    fontSize: fontSizes.md,
-    fontWeight: '700',
-    fontFamily,
-    textAlign: 'center',
-    marginBottom: spacing.sm,
   },
   grid: {
     flexDirection: 'row',
@@ -453,8 +441,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
   },
-  dailyGlow: {
-    marginTop: spacing.sm,
+  dailyBanner: {
+    marginBottom: spacing.xs,
   },
   featuredBanner: {
     marginBottom: spacing.sm,

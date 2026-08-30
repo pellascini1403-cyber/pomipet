@@ -9,7 +9,7 @@ import { useAccessibility } from '../../context/AccessibilityContext';
 import { fontFamily } from '../../theme/styles';
 
 // Fixed, deliberately non-theme-colored ink, matching the rest of the pet
-// stage chrome (see HandDrawnFrame/CuteFace/GlowCard).
+// stage chrome (see CuteFace/GlowCard).
 const INK = '#5C4530';
 const BUBBLE_BG = '#FFFFFF';
 const BUBBLE_EDGE = 'rgba(92, 69, 48, 0.18)';
