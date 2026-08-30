@@ -57,11 +57,11 @@ export const StartNowModal: React.FC<StartNowModalProps> = ({
               <Text style={[styles.stepLabel, { color: palette.textSecondary }]}>
                 {t('habits.firstStepOnly')}
               </Text>
-              <GlassCard style={styles.stepBox}>
+              <View style={styles.stepBox}>
                 <Text style={[styles.stepText, { color: palette.textPrimary }]}>
                   {habit.smallestNextStep || t('habits.defaultFirstStep')}
                 </Text>
-              </GlassCard>
+              </View>
 
               <GlassButton
                 title={t('habits.didFirstStep')}
@@ -88,10 +88,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 24,
   },
-  card: {
-    padding: 24,
-    borderRadius: 32,
-  },
+  card: {},
   center: {
     alignItems: 'center',
     paddingVertical: 32,
@@ -114,7 +111,11 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   stepBox: {
-    backgroundColor: 'rgba(255,255,255,0.5)',
+    backgroundColor: 'rgba(255,255,255,0.18)',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.35)',
+    padding: 16,
     marginVertical: 12,
   },
   stepText: {

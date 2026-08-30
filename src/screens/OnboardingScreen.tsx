@@ -88,6 +88,7 @@ export const OnboardingScreen: React.FC = () => {
   return (
     <LinearGradient colors={colors.backgroundGradient} style={[styles.container, { paddingTop: insets.top + spacing.xl }]}>
       <GlassCard style={styles.card}>
+        <View style={styles.cardInner}>
         {step === 0 && (
           <>
             <PetLottieView species={DEFAULT_PET_SPECIES} state="idle" size={140} />
@@ -170,6 +171,7 @@ export const OnboardingScreen: React.FC = () => {
             <GlassButton title={t('onboarding.getStarted')} onPress={finish} primary style={styles.button} />
           </>
         )}
+        </View>
       </GlassCard>
     </LinearGradient>
   );
@@ -184,6 +186,8 @@ const styles = StyleSheet.create({
   },
   card: {
     width: '100%',
+  },
+  cardInner: {
     alignItems: 'center',
   },
   title: {

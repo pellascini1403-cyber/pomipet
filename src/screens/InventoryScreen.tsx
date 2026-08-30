@@ -59,16 +59,18 @@ export const InventoryScreen: React.FC = () => {
             const equipped = pet.equippedProps.includes(item.itemId);
             return (
               <GlassCard style={styles.itemCard}>
-                <Text style={styles.itemEmoji}>{PROP_EMOJI[item.category] ?? '🎁'}</Text>
-                <Text style={[styles.itemName, { color: colors.textPrimary }]} numberOfLines={1}>
-                  {item.name}
-                </Text>
-                <GlassButton
-                  title={equipped ? t('inventory.unequip') : t('inventory.equip')}
-                  onPress={() => toggleEquip(item)}
-                  primary={!equipped}
-                  style={styles.itemButton}
-                />
+                <View style={styles.itemCardInner}>
+                  <Text style={styles.itemEmoji}>{PROP_EMOJI[item.category] ?? '🎁'}</Text>
+                  <Text style={[styles.itemName, { color: colors.textPrimary }]} numberOfLines={1}>
+                    {item.name}
+                  </Text>
+                  <GlassButton
+                    title={equipped ? t('inventory.unequip') : t('inventory.equip')}
+                    onPress={() => toggleEquip(item)}
+                    primary={!equipped}
+                    style={styles.itemButton}
+                  />
+                </View>
               </GlassCard>
             );
           }}
@@ -91,8 +93,10 @@ const styles = StyleSheet.create({
   },
   itemCard: {
     flex: 1,
-    alignItems: 'center',
     marginBottom: spacing.md,
+  },
+  itemCardInner: {
+    alignItems: 'center',
   },
   itemEmoji: {
     fontSize: fontSizes.xxl,

@@ -183,26 +183,28 @@ export const HomeScreen: React.FC = () => {
           </View>
 
           <GlassCard style={styles.taskCard}>
-            {!focusHabit ? (
-              <Pressable onPress={() => navigation.navigate('Habits')}>
-                <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('home.noActiveHabits')}</Text>
-              </Pressable>
-            ) : (
-              <>
-                <View style={styles.taskRow}>
-                  <HabitIcon iconKey={focusHabit.icon ?? 'timer'} size={30} />
-                  <Text style={[styles.taskTitle, { color: colors.textPrimary }]} numberOfLines={1}>
-                    {focusHabit.title}
+            <View style={styles.taskCardInner}>
+              {!focusHabit ? (
+                <Pressable onPress={() => navigation.navigate('Habits')}>
+                  <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('home.noActiveHabits')}</Text>
+                </Pressable>
+              ) : (
+                <>
+                  <View style={styles.taskRow}>
+                    <HabitIcon iconKey={focusHabit.icon ?? 'timer'} size={30} />
+                    <Text style={[styles.taskTitle, { color: colors.textPrimary }]} numberOfLines={1}>
+                      {focusHabit.title}
+                    </Text>
+                  </View>
+                  <View style={[styles.barBg, { backgroundColor: colors.glassBorder }]}>
+                    <View style={[styles.barFill, { width: `${focusProgressPct}%`, backgroundColor: colors.accent }]} />
+                  </View>
+                  <Text style={[styles.taskProgressText, { color: colors.textPrimary }]}>
+                    {t('common.todayHabits', { done: doneToday, total: activeHabits.length })}
                   </Text>
-                </View>
-                <View style={[styles.barBg, { backgroundColor: colors.glassBorder }]}>
-                  <View style={[styles.barFill, { width: `${focusProgressPct}%`, backgroundColor: colors.accent }]} />
-                </View>
-                <Text style={[styles.taskProgressText, { color: colors.textPrimary }]}>
-                  {t('common.todayHabits', { done: doneToday, total: activeHabits.length })}
-                </Text>
-              </>
-            )}
+                </>
+              )}
+            </View>
           </GlassCard>
         </View>
       </ScrollView>
@@ -237,12 +239,18 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.lg,
     fontWeight: '700',
     fontFamily,
-    color: INK,
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   dateText: {
     fontSize: fontSizes.xs,
-    color: INK_SOFT,
+    color: '#E9D5FF',
     marginTop: 2,
+    textShadowColor: 'rgba(0,0,0,0.35)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   headerRight: {
     flexDirection: 'row',
@@ -291,14 +299,21 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.md,
     fontWeight: '700',
     fontFamily,
-    color: INK,
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   viewAllText: {
     fontSize: fontSizes.sm,
     fontWeight: '600',
-    color: INK_SOFT,
+    color: '#E9D5FF',
+    textShadowColor: 'rgba(0,0,0,0.35)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
-  taskCard: {
+  taskCard: {},
+  taskCardInner: {
     gap: spacing.sm,
   },
   emptyText: {

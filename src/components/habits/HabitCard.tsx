@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BlurView } from 'expo-blur';
+import { LinearGradient } from 'expo-linear-gradient';
+import Svg, { Defs, LinearGradient as SvgLinearGradient, Rect, Stop } from 'react-native-svg';
 import { Gesture, GestureDetector, Swipeable } from 'react-native-gesture-handler';
 import Animated, {
   runOnJS,
@@ -17,9 +19,10 @@ import { Habit, HabitLog } from '../../models/types';
 import { computeStreak, isDoneOn, todayKey } from '../../utils/habitStats';
 import { spacing, fontSizes, radii, fontFamily } from '../../theme/styles';
 
-const GLASS_BG = 'rgba(216, 180, 254, 0.35)';
 const GLASS_BORDER = 'rgba(255, 255, 255, 0.6)';
 const TAP_GLOW = '#F0A0C4';
+
+let gradientIdCounter = 0;
 
 interface HabitCardProps {
   habit: Habit;
@@ -39,7 +42,8 @@ function formatMinSec(totalSeconds: number): string {
 export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, onSkip, onSetProgress, onPress }) => {
   const { reduceEffects } = useAccessibility();
   const Surface = reduceEffects ? View : BlurView;
-  const surfaceProps = reduceEffects ? {} : { intensity: 28, tint: 'light' as const };
+  const surfaceProps = reduceEffects ? {} : { intensity: 50, tint: 'dark' as const };
+  const gradientId = useMemo(() => `habitCardEdge-${gradientIdCounter++}`, []);
 
   const today = todayKey();
   const todayLog = logs.find((log) => log.date === today);
@@ -207,9 +211,17 @@ export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, o
   })();
 
   const cardBody = (
-    <Animated.View style={cardAnimatedStyle}>
+    <Animated.View style={[styles.shadowWrap, cardAnimatedStyle]}>
       <Surface {...surfaceProps} style={[styles.surface, reduceEffects && styles.surfaceFallback]}>
-        <View style={styles.tint} pointerEvents="none" />
+        <LinearGradient
+          colors={['rgba(255,255,255,0.25)', 'rgba(168,85,247,0.35)', 'rgba(109,40,217,0.45)']}
+          locations={[0, 0.5, 1]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={StyleSheet.absoluteFill}
+          pointerEvents="none"
+        />
+        <View style={styles.innerHighlight} pointerEvents="none" />
         <Animated.View style={[styles.wave, waveStyle]} pointerEvents="none" />
 
         <View style={styles.row}>
@@ -242,7 +254,15 @@ export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, o
           <Animated.Text style={[styles.particle, particleStyle]}>+5 Tokens</Animated.Text>
         </View>
 
-        <View style={styles.border} pointerEvents="none" />
+        <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
+          <Defs>
+            <SvgLinearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.6} />
+              <Stop offset="1" stopColor="#D8B4FE" stopOpacity={0.2} />
+            </SvgLinearGradient>
+          </Defs>
+          <Rect x={0} y={0} width="100%" height="100%" rx={24} ry={24} fill="none" stroke={`url(#${gradientId})`} strokeWidth={1.5} />
+        </Svg>
       </Surface>
     </Animated.View>
   );
@@ -282,27 +302,33 @@ export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, o
 };
 
 const styles = StyleSheet.create({
+  shadowWrap: {
+    borderRadius: 24,
+    marginBottom: spacing.md,
+    shadowColor: '#0F0722',
+    shadowOffset: { width: 0, height: 20 },
+    shadowOpacity: 0.4,
+    shadowRadius: 40,
+    elevation: 14,
+  },
   surface: {
     borderRadius: 24,
     overflow: 'hidden',
-    marginBottom: spacing.md,
   },
   surfaceFallback: {
-    backgroundColor: 'rgba(216, 180, 254, 0.55)',
+    backgroundColor: 'rgba(109, 40, 217, 0.55)',
   },
-  tint: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: GLASS_BG,
+  innerHighlight: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 2,
+    backgroundColor: 'rgba(255,255,255,0.5)',
   },
   wave: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(240, 160, 196, 0.35)',
-  },
-  border: {
-    ...StyleSheet.absoluteFillObject,
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: GLASS_BORDER,
+    backgroundColor: 'rgba(244, 114, 182, 0.4)',
   },
   row: {
     flexDirection: 'row',
@@ -347,8 +373,11 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.md,
     fontWeight: '700',
     fontFamily,
-    color: '#3D2738',
+    color: '#FFFFFF',
     flexShrink: 1,
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   survivalBadge: {
     fontSize: fontSizes.sm,
@@ -356,21 +385,33 @@ const styles = StyleSheet.create({
   status: {
     fontSize: fontSizes.sm,
     fontWeight: '600',
-    color: '#5C4A6E',
+    color: '#E9D5FF',
+    textShadowColor: 'rgba(0,0,0,0.35)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   streak: {
     fontSize: fontSizes.xs,
     fontWeight: '600',
-    color: '#8A6D9E',
+    color: '#E9D5FF',
+    textShadowColor: 'rgba(0,0,0,0.35)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   ringGlyph: {
     fontSize: fontSizes.md,
-    color: '#5C4A6E',
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   ringCount: {
     fontSize: fontSizes.xs,
     fontWeight: '700',
-    color: '#5C4A6E',
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   particleWrap: {
     position: 'absolute',

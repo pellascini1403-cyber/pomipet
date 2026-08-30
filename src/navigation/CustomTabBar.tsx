@@ -36,7 +36,6 @@ const ICON_VIEWBOX = 24;
 // driven, matching the spec's exact glass sphere / lavender glass language
 // regardless of which GlassThemePreset the rest of the app is on.
 const LAVENDER_GLASS_BG = 'rgba(216, 180, 254, 0.45)';
-const GLASS_BORDER = 'rgba(255, 255, 255, 0.55)';
 const ORB_GRADIENT: [string, string] = ['#FBC7DC', '#C9A8F5'];
 // Soft, low-saturation pink ambient light behind the active orb/icon.
 const GLOW_TINT = '#F3B6D1';
@@ -213,7 +212,7 @@ export const CustomTabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, 
   return (
     <View style={styles.wrapper} pointerEvents="box-none">
       <View style={styles.shadowLayer}>
-        <BlurView intensity={26} tint="light" style={styles.barBlur}>
+        <BlurView intensity={32} tint="dark" style={styles.barBlur}>
           <View style={styles.barTint} pointerEvents="none" />
 
           <GestureDetector gesture={panGesture}>
@@ -285,7 +284,25 @@ export const CustomTabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, 
             </View>
           </GestureDetector>
 
-          <View style={styles.barBorder} pointerEvents="none" />
+          <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
+            <Defs>
+              <SvgLinearGradient id="tabBarEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.75} />
+                <Stop offset="1" stopColor="#D8B4FE" stopOpacity={0.25} />
+              </SvgLinearGradient>
+            </Defs>
+            <Rect
+              x={0}
+              y={0}
+              width="100%"
+              height="100%"
+              rx={BAR_HEIGHT / 2}
+              ry={BAR_HEIGHT / 2}
+              fill="none"
+              stroke="url(#tabBarEdge)"
+              strokeWidth={1.5}
+            />
+          </Svg>
         </BlurView>
       </View>
     </View>
@@ -316,12 +333,6 @@ const styles = StyleSheet.create({
   barTint: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: LAVENDER_GLASS_BG,
-  },
-  barBorder: {
-    ...StyleSheet.absoluteFillObject,
-    borderRadius: BAR_HEIGHT / 2,
-    borderWidth: 1,
-    borderColor: GLASS_BORDER,
   },
   row: {
     flex: 1,

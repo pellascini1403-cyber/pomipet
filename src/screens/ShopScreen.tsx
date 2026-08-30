@@ -307,26 +307,28 @@ export const ShopScreen: React.FC = () => {
 
             return (
               <GlassCard key={item.itemId} style={styles.itemCard}>
-                <Text style={styles.itemEmoji}>{CATEGORY_EMOJI[item.category] ?? ICON_BY_TYPE[item.type]}</Text>
-                <Text style={[styles.itemName, { color: colors.textPrimary }]} numberOfLines={1}>
-                  {item.name}
-                </Text>
-                {item.type === 'food' ? (
-                  <GlassButton title={`${t('shop.feed')} ${priceLabel}`} onPress={() => buyItem(item)} primary style={styles.itemButton} />
-                ) : owned ? (
-                  <GlassButton
-                    title={equipped ? t('common.done') : t('shop.equip')}
-                    onPress={() => equipItem(item)}
-                    style={styles.itemButton}
-                  />
-                ) : (
-                  <GlassButton
-                    title={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} ${priceLabel}`}
-                    onPress={() => buyItem(item)}
-                    primary
-                    style={styles.itemButton}
-                  />
-                )}
+                <View style={styles.itemCardInner}>
+                  <Text style={styles.itemEmoji}>{CATEGORY_EMOJI[item.category] ?? ICON_BY_TYPE[item.type]}</Text>
+                  <Text style={[styles.itemName, { color: colors.textPrimary }]} numberOfLines={1}>
+                    {item.name}
+                  </Text>
+                  {item.type === 'food' ? (
+                    <GlassButton title={`${t('shop.feed')} ${priceLabel}`} onPress={() => buyItem(item)} primary style={styles.itemButton} />
+                  ) : owned ? (
+                    <GlassButton
+                      title={equipped ? t('common.done') : t('shop.equip')}
+                      onPress={() => equipItem(item)}
+                      style={styles.itemButton}
+                    />
+                  ) : (
+                    <GlassButton
+                      title={locked ? `🔒 ${t('profile.goPro')}` : `${t('shop.buy')} ${priceLabel}`}
+                      onPress={() => buyItem(item)}
+                      primary
+                      style={styles.itemButton}
+                    />
+                  )}
+                </View>
               </GlassCard>
             );
           })}
@@ -449,6 +451,8 @@ const styles = StyleSheet.create({
   },
   itemCard: {
     width: '47%',
+  },
+  itemCardInner: {
     alignItems: 'center',
   },
   itemEmoji: {

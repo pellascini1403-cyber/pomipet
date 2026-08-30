@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, TextInput, View, ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
+import Svg, { Defs, LinearGradient as SvgLinearGradient, Rect, Stop } from 'react-native-svg';
 import { useTheme } from '../../context/ThemeContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { fontFamily, fontSizes, radii, spacing } from '../../theme/styles';
@@ -12,8 +13,8 @@ const AVATAR_SIZE = 76;
 // Same pink -> soft violet blend used for the tab bar's active orb, so the
 // banner reads as this app's signature gradient rather than a generic one.
 const BANNER_GRADIENT: [string, string] = ['#FBC7DC', '#C9A8F5'];
-const AMBIENT_GLOW = '#8F6FD9';
-const BORDER_HIGHLIGHT = 'rgba(224, 208, 250, 0.65)';
+
+let gradientIdCounter = 0;
 
 interface StatItem {
   icon: string;
@@ -41,7 +42,8 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
   const { palette: colors } = useTheme();
   const { reduceEffects } = useAccessibility();
   const Surface = reduceEffects ? View : BlurView;
-  const surfaceProps = reduceEffects ? {} : { intensity: 40, tint: 'light' as const };
+  const surfaceProps = reduceEffects ? {} : { intensity: 55, tint: 'dark' as const };
+  const gradientId = useMemo(() => `profileHeaderEdge-${gradientIdCounter++}`, []);
 
   const [editing, setEditing] = useState(false);
   const [draftName, setDraftName] = useState(displayName);
@@ -61,11 +63,18 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
     <View style={[styles.shadowLayer, style]}>
       <Surface
         {...surfaceProps}
-        style={[
-          styles.surface,
-          { backgroundColor: reduceEffects ? colors.glassBg : 'transparent' },
-        ]}
+        style={[styles.surface, reduceEffects && styles.surfaceFallback]}
       >
+        <LinearGradient
+          colors={['rgba(255,255,255,0.25)', 'rgba(168,85,247,0.35)', 'rgba(109,40,217,0.45)']}
+          locations={[0, 0.5, 1]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={StyleSheet.absoluteFill}
+          pointerEvents="none"
+        />
+        <View style={styles.innerHighlight} pointerEvents="none" />
+
         <LinearGradient
           colors={BANNER_GRADIENT}
           start={{ x: 0, y: 0 }}
@@ -123,7 +132,15 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
           </View>
         </View>
 
-        <View style={styles.borderHighlight} pointerEvents="none" />
+        <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
+          <Defs>
+            <SvgLinearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.6} />
+              <Stop offset="1" stopColor="#D8B4FE" stopOpacity={0.2} />
+            </SvgLinearGradient>
+          </Defs>
+          <Rect x={0} y={0} width="100%" height="100%" rx={CARD_RADIUS} ry={CARD_RADIUS} fill="none" stroke={`url(#${gradientId})`} strokeWidth={1.5} />
+        </Svg>
       </Surface>
     </View>
   );
@@ -132,24 +149,29 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
 const styles = StyleSheet.create({
   shadowLayer: {
     borderRadius: CARD_RADIUS,
-    shadowColor: AMBIENT_GLOW,
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.3,
-    shadowRadius: 20,
-    elevation: 8,
+    shadowColor: '#0F0722',
+    shadowOffset: { width: 0, height: 20 },
+    shadowOpacity: 0.4,
+    shadowRadius: 40,
+    elevation: 14,
   },
   surface: {
     borderRadius: CARD_RADIUS,
     overflow: 'hidden',
   },
+  surfaceFallback: {
+    backgroundColor: 'rgba(109, 40, 217, 0.55)',
+  },
+  innerHighlight: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 2,
+    backgroundColor: 'rgba(255,255,255,0.5)',
+  },
   banner: {
     height: BANNER_HEIGHT,
-  },
-  borderHighlight: {
-    ...StyleSheet.absoluteFillObject,
-    borderRadius: CARD_RADIUS,
-    borderWidth: 1,
-    borderColor: BORDER_HIGHLIGHT,
   },
   avatarWrap: {
     position: 'absolute',
@@ -209,6 +231,9 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.lg,
     fontWeight: '700',
     fontFamily,
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   nameInput: {
     flexShrink: 1,
@@ -246,6 +271,9 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: fontSizes.sm,
     fontWeight: '700',
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   statLabel: {
     fontSize: fontSizes.xs,

@@ -85,7 +85,7 @@ export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint,
           <CardBody icon={icon} title={title} subtitle={subtitle} compact={compact} />
         </View>
       ) : (
-        <BlurView intensity={50} tint="light" style={[styles.surface, compact && styles.surfaceCompact]}>
+        <BlurView intensity={55} tint="dark" style={[styles.surface, compact && styles.surfaceCompact]}>
           <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
             <Defs>
               <RadialGradient id={gradientId} cx="28%" cy="22%" r="85%">

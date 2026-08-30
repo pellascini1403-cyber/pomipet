@@ -73,16 +73,22 @@ export const StatsScreen: React.FC = () => {
 
         <View style={styles.statGrid}>
           <GlassCard style={styles.statCard}>
-            <Text style={[styles.statValue, { color: colors.textPrimary }]}>{totalFocusMinutes}</Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('stats.totalFocusMinutes')}</Text>
+            <View style={styles.statCardInner}>
+              <Text style={[styles.statValue, { color: colors.textPrimary }]}>{totalFocusMinutes}</Text>
+              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('stats.totalFocusMinutes')}</Text>
+            </View>
           </GlassCard>
           <GlassCard style={styles.statCard}>
-            <Text style={[styles.statValue, { color: colors.textPrimary }]}>{bestStreak}</Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('stats.bestStreak')}</Text>
+            <View style={styles.statCardInner}>
+              <Text style={[styles.statValue, { color: colors.textPrimary }]}>{bestStreak}</Text>
+              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('stats.bestStreak')}</Text>
+            </View>
           </GlassCard>
           <GlassCard style={styles.statCard}>
-            <Text style={[styles.statValue, { color: colors.textPrimary }]}>{completionRate}%</Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('stats.completionRate')}</Text>
+            <View style={styles.statCardInner}>
+              <Text style={[styles.statValue, { color: colors.textPrimary }]}>{completionRate}%</Text>
+              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('stats.completionRate')}</Text>
+            </View>
           </GlassCard>
         </View>
       </ScrollView>
@@ -131,6 +137,8 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
+  },
+  statCardInner: {
     alignItems: 'center',
   },
   statValue: {

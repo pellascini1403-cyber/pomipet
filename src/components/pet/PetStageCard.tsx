@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { BlurView } from 'expo-blur';
+import { LinearGradient } from 'expo-linear-gradient';
 import { PetStage } from './PetStage';
 import { SceneId } from './BackgroundScene';
 import { PetAnimState } from './PetLottieView';
@@ -13,11 +14,6 @@ import { fontFamily } from '../../theme/styles';
 const INK = '#5C4530';
 const BUBBLE_BG = '#FFFFFF';
 const BUBBLE_EDGE = 'rgba(92, 69, 48, 0.18)';
-// Borderless iOS-glass card: no uniform border, just a bright top/left inner
-// highlight fading to a faint right/bottom edge, matching GlowCard's glass
-// language.
-const GLASS_FALLBACK_BG = 'rgba(255,255,255,0.55)';
-
 interface PetStageCardProps {
   pet: PetState;
   sceneId?: SceneId;
@@ -62,6 +58,16 @@ export const PetStageCard: React.FC<PetStageCardProps> = ({
       {...surfaceProps}
       style={[styles.card, reduceEffects ? styles.cardFallback : styles.cardGlass]}
     >
+      {!reduceEffects && (
+        <LinearGradient
+          colors={['rgba(255,255,255,0.25)', 'rgba(168,85,247,0.35)', 'rgba(109,40,217,0.45)']}
+          locations={[0, 0.5, 1]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={StyleSheet.absoluteFill}
+          pointerEvents="none"
+        />
+      )}
       {!reduceEffects && <View style={styles.borderHighlight} pointerEvents="none" />}
       <View style={styles.nameRow}>
         {editing ? (
@@ -112,7 +118,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   cardFallback: {
-    backgroundColor: GLASS_FALLBACK_BG,
+    backgroundColor: 'rgba(109, 40, 217, 0.55)',
   },
   borderHighlight: {
     ...StyleSheet.absoluteFillObject,
@@ -130,15 +136,18 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '700',
     fontFamily,
-    color: INK,
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   nameInput: {
     fontSize: 17,
     fontWeight: '700',
     fontFamily,
-    color: INK,
+    color: '#FFFFFF',
     borderBottomWidth: 1.5,
-    borderBottomColor: INK,
+    borderBottomColor: '#FFFFFF',
     paddingVertical: 0,
     minWidth: 80,
   },
