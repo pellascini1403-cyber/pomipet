@@ -22,7 +22,6 @@ import { usePet } from '../context/PetContext';
 import { MainTabParamList, RootStackParamList } from '../navigation/AppNavigator';
 import { TAB_BAR_CLEARANCE } from '../navigation/CustomTabBar';
 import { isDoneOn, todayKey, computeStreak } from '../utils/habitStats';
-import { PetState } from '../models/types';
 import { spacing, fontSizes, fontFamily, radii } from '../theme/styles';
 
 const SIMPLIFY_THRESHOLD = 3;
@@ -39,17 +38,6 @@ type HomeNavigationProp = CompositeNavigationProp<
   BottomTabNavigationProp<MainTabParamList, 'Home'>,
   NativeStackNavigationProp<RootStackParamList>
 >;
-
-// Hunger isn't a separate persisted stat - it's derived from how long it's
-// been since the pet was last fed, decaying to 0 over HUNGER_DECAY_HOURS.
-// A pet that's never been fed starts as if fed 6h ago (moderately hungry)
-// rather than showing a misleading 0% or 100%.
-const HUNGER_DECAY_HOURS = 12;
-function computeHunger(pet: PetState, now: number): number {
-  const reference = pet.lastFedAt ?? pet.lastInteractionAt - 6 * 60 * 60 * 1000;
-  const hoursSince = (now - reference) / (1000 * 60 * 60);
-  return Math.max(0, Math.min(100, 100 - (100 / HUNGER_DECAY_HOURS) * hoursSince));
-}
 
 function greetingBucket(hour: number): 'Morning' | 'Afternoon' | 'Evening' {
   if (hour < 12) return 'Morning';
@@ -163,8 +151,6 @@ export const HomeScreen: React.FC = () => {
           onPressStage={playWithPet}
           onRename={(name) => setPet((prev) => ({ ...prev, name }))}
           renameLabel={t('home.renamePet')}
-          hunger={computeHunger(pet, now)}
-          happiness={pet.energy}
         />
 
         <View style={styles.ctaSection}>

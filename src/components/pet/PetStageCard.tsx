@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { BlurView } from 'expo-blur';
 import { PetStage } from './PetStage';
 import { SceneId } from './BackgroundScene';
 import { PetAnimState } from './PetLottieView';
 import { PetState } from '../../models/types';
-import { glassShadow, fontFamily, radii } from '../../theme/styles';
+import { useAccessibility } from '../../context/AccessibilityContext';
+import { fontFamily } from '../../theme/styles';
 
-// Fixed, deliberately non-theme-colored art, matching the rest of the pet
-// stage chrome (see HandDrawnFrame/CuteFace): warm cream card, brown ink.
-const CARD_BG = '#FBF3E6';
-const CARD_BORDER = '#EDD9BE';
+// Fixed, deliberately non-theme-colored ink, matching the rest of the pet
+// stage chrome (see HandDrawnFrame/CuteFace/GlowCard).
 const INK = '#5C4530';
 const BUBBLE_BG = '#FFFFFF';
-const OVERLAY_BG = 'rgba(92, 69, 48, 0.82)';
+const BUBBLE_EDGE = 'rgba(92, 69, 48, 0.18)';
+// Borderless iOS-glass card: no uniform border, just a bright top/left inner
+// highlight fading to a faint right/bottom edge, matching GlowCard's glass
+// language.
+const GLASS_FALLBACK_BG = 'rgba(255,255,255,0.55)';
 
 interface PetStageCardProps {
   pet: PetState;
@@ -23,8 +27,6 @@ interface PetStageCardProps {
   onPressStage: () => void;
   onRename: (name: string) => void;
   renameLabel: string;
-  hunger: number;
-  happiness: number;
 }
 
 export const PetStageCard: React.FC<PetStageCardProps> = ({
@@ -36,9 +38,8 @@ export const PetStageCard: React.FC<PetStageCardProps> = ({
   onPressStage,
   onRename,
   renameLabel,
-  hunger,
-  happiness,
 }) => {
+  const { reduceEffects } = useAccessibility();
   const [editing, setEditing] = useState(false);
   const [draftName, setDraftName] = useState(pet.name);
 
@@ -53,8 +54,15 @@ export const PetStageCard: React.FC<PetStageCardProps> = ({
     setEditing(false);
   };
 
+  const CardSurface = reduceEffects ? View : BlurView;
+  const surfaceProps = reduceEffects ? {} : { intensity: 45, tint: 'light' as const };
+
   return (
-    <View style={styles.card}>
+    <CardSurface
+      {...surfaceProps}
+      style={[styles.card, reduceEffects ? styles.cardFallback : styles.cardGlass]}
+    >
+      {!reduceEffects && <View style={styles.borderHighlight} pointerEvents="none" />}
       <View style={styles.nameRow}>
         {editing ? (
           <TextInput
@@ -87,18 +95,8 @@ export const PetStageCard: React.FC<PetStageCardProps> = ({
 
       <Pressable onPress={onPressStage} style={styles.viewport}>
         <PetStage pet={pet} sceneId={sceneId} animState={animState} />
-        <View style={styles.statOverlay}>
-          <View style={styles.statPill}>
-            <Text style={styles.statEmoji}>🍖</Text>
-            <Text style={styles.statText}>{Math.round(hunger)}%</Text>
-          </View>
-          <View style={styles.statPill}>
-            <Text style={styles.statEmoji}>😊</Text>
-            <Text style={styles.statText}>{Math.round(happiness)}%</Text>
-          </View>
-        </View>
       </Pressable>
-    </View>
+    </CardSurface>
   );
 };
 
@@ -106,13 +104,27 @@ const styles = StyleSheet.create({
   card: {
     alignSelf: 'stretch',
     marginHorizontal: 16,
-    backgroundColor: CARD_BG,
     borderRadius: 32,
-    borderWidth: 1.5,
-    borderColor: CARD_BORDER,
     padding: 14,
-    ...glassShadow,
-    shadowColor: INK,
+    overflow: 'hidden',
+  },
+  cardGlass: {
+    backgroundColor: 'transparent',
+  },
+  cardFallback: {
+    backgroundColor: GLASS_FALLBACK_BG,
+  },
+  borderHighlight: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 32,
+    borderTopWidth: 1.5,
+    borderLeftWidth: 1.5,
+    borderRightWidth: 1,
+    borderBottomWidth: 1,
+    borderTopColor: 'rgba(255,255,255,0.85)',
+    borderLeftColor: 'rgba(255,255,255,0.7)',
+    borderRightColor: 'rgba(255,255,255,0.2)',
+    borderBottomColor: 'rgba(255,255,255,0.15)',
   },
   nameRow: {
     flexDirection: 'row',
@@ -149,7 +161,7 @@ const styles = StyleSheet.create({
     backgroundColor: BUBBLE_BG,
     borderRadius: 16,
     borderWidth: 1.5,
-    borderColor: CARD_BORDER,
+    borderColor: BUBBLE_EDGE,
     paddingHorizontal: 12,
     paddingVertical: 8,
     maxWidth: 240,
@@ -165,7 +177,7 @@ const styles = StyleSheet.create({
     backgroundColor: BUBBLE_BG,
     borderRightWidth: 1.5,
     borderBottomWidth: 1.5,
-    borderColor: CARD_BORDER,
+    borderColor: BUBBLE_EDGE,
     transform: [{ rotate: '45deg' }],
     marginLeft: 18,
     marginTop: -7,
@@ -174,30 +186,5 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     overflow: 'hidden',
     alignItems: 'center',
-  },
-  statOverlay: {
-    position: 'absolute',
-    left: 10,
-    right: 10,
-    bottom: 10,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  statPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: OVERLAY_BG,
-    borderRadius: radii.round,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  statEmoji: {
-    fontSize: 13,
-  },
-  statText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#FFFFFF',
   },
 });
