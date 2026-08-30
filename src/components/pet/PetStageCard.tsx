@@ -117,14 +117,8 @@ const styles = StyleSheet.create({
   borderHighlight: {
     ...StyleSheet.absoluteFillObject,
     borderRadius: 32,
-    borderTopWidth: 1.5,
-    borderLeftWidth: 1.5,
-    borderRightWidth: 1,
-    borderBottomWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.85)',
-    borderLeftColor: 'rgba(255,255,255,0.7)',
-    borderRightColor: 'rgba(255,255,255,0.2)',
-    borderBottomColor: 'rgba(255,255,255,0.15)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.55)',
   },
   nameRow: {
     flexDirection: 'row',
