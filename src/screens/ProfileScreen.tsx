@@ -319,7 +319,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xs,
   },
   logoutSlot: {
-    marginTop: spacing.md,
+    marginTop: 32,
     paddingHorizontal: spacing.xs,
   },
   sectionTitle: {

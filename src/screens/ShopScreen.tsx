@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BlurView } from 'expo-blur';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -8,12 +10,12 @@ import { TopHeader } from '../components/common/TopHeader';
 import { MeshBackground } from '../components/common/MeshBackground';
 import { GlassCard } from '../components/common/GlassCard';
 import { GlassButton } from '../components/common/GlassButton';
-import { ChunkyButton } from '../components/common/ChunkyButton';
 import { CurrencyRow } from '../components/common/CurrencyRow';
 import { GlowCard } from '../components/common/GlowCard';
 import { AwningTrim } from '../components/store/AwningTrim';
 import { AccordionCard } from '../components/store/AccordionCard';
 import { useTheme } from '../context/ThemeContext';
+import { useAccessibility } from '../context/AccessibilityContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
 import { RootStackParamList, MainTabParamList } from '../navigation/AppNavigator';
@@ -100,6 +102,7 @@ const CoinPackCard: React.FC<{ pack: CoinPack; disabled: boolean; onBuy: () => v
 
 export const ShopScreen: React.FC = () => {
   const { palette: colors, themePreset, setThemePreset } = useTheme();
+  const { reduceEffects } = useAccessibility();
   const { t } = useTranslation();
   const navigation = useNavigation<ShopNavigationProp>();
   const { pet, setPet, profile, shopItems, ownedItemIds, setOwnedItemIds } = useLocalStorage();
@@ -334,16 +337,25 @@ export const ShopScreen: React.FC = () => {
           })}
         </View>
 
-        <ChunkyButton
-          emoji="✕"
-          label={t('common.close')}
-          onPress={() => navigation.navigate('Home')}
-          fill="#F3B0C3"
-          ledge="#D98AA3"
-          outline="#5C4530"
-          radius={32}
-          style={styles.closeButton}
-        />
+        <Pressable onPress={() => navigation.navigate('Home')} style={styles.closeButton}>
+          {reduceEffects ? (
+            <View style={[styles.closeButtonSurface, styles.closeButtonFallback]}>
+              <Text style={styles.closeButtonText}>✕ {t('common.close')}</Text>
+            </View>
+          ) : (
+            <BlurView intensity={50} tint="light" style={styles.closeButtonSurface}>
+              <LinearGradient
+                colors={['rgba(244,114,182,0.6)', 'rgba(225,29,72,0.4)']}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={StyleSheet.absoluteFill}
+                pointerEvents="none"
+              />
+              <View style={styles.closeButtonBorder} pointerEvents="none" />
+              <Text style={styles.closeButtonText}>✕ {t('common.close')}</Text>
+            </BlurView>
+          )}
+        </Pressable>
       </ScrollView>
     </MeshBackground>
   );
@@ -370,6 +382,8 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.md,
   },
   scroll: {
+    flexGrow: 1,
+    justifyContent: 'center',
     padding: spacing.md,
     paddingBottom: TAB_BAR_CLEARANCE,
     gap: spacing.sm,
@@ -472,5 +486,41 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
     alignSelf: 'center',
     width: '70%',
+    borderRadius: 30,
+    shadowColor: '#9F1246',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.35,
+    shadowRadius: 20,
+    elevation: 10,
+  },
+  closeButtonSurface: {
+    borderRadius: 30,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 14,
+  },
+  closeButtonFallback: {
+    backgroundColor: 'rgba(225, 29, 72, 0.55)',
+  },
+  closeButtonBorder: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 30,
+    borderTopWidth: 1.5,
+    borderLeftWidth: 1.5,
+    borderRightWidth: 1,
+    borderBottomWidth: 1,
+    borderTopColor: 'rgba(255,255,255,0.9)',
+    borderLeftColor: 'rgba(255,255,255,0.75)',
+    borderRightColor: 'rgba(255,255,255,0.2)',
+    borderBottomColor: 'rgba(255,255,255,0.15)',
+  },
+  closeButtonText: {
+    color: '#FFFFFF',
+    fontWeight: '800',
+    fontSize: fontSizes.md,
+    textShadowColor: 'rgba(0,0,0,0.35)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
 });

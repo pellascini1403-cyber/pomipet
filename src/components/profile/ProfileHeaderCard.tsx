@@ -3,16 +3,12 @@ import { Image, Pressable, StyleSheet, Text, TextInput, View, ViewStyle } from '
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Defs, LinearGradient as SvgLinearGradient, Rect, Stop } from 'react-native-svg';
-import { useTheme } from '../../context/ThemeContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { fontFamily, fontSizes, radii, spacing } from '../../theme/styles';
 
 const CARD_RADIUS = 24;
 const BANNER_HEIGHT = 92;
 const AVATAR_SIZE = 76;
-// Same pink -> soft violet blend used for the tab bar's active orb, so the
-// banner reads as this app's signature gradient rather than a generic one.
-const BANNER_GRADIENT: [string, string] = ['#FBC7DC', '#C9A8F5'];
 
 let gradientIdCounter = 0;
 
@@ -39,7 +35,6 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
   stats,
   style,
 }) => {
-  const { palette: colors } = useTheme();
   const { reduceEffects } = useAccessibility();
   const Surface = reduceEffects ? View : BlurView;
   const surfaceProps = reduceEffects ? {} : { intensity: 55, tint: 'light' as const };
@@ -66,7 +61,7 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
         style={[styles.surface, reduceEffects && styles.surfaceFallback]}
       >
         <LinearGradient
-          colors={['rgba(255,255,255,0.55)', 'rgba(233,213,255,0.45)']}
+          colors={['rgba(168,85,247,0.45)', 'rgba(126,34,206,0.55)']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
@@ -74,18 +69,13 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
         />
         <View style={styles.innerHighlight} pointerEvents="none" />
 
-        <LinearGradient
-          colors={BANNER_GRADIENT}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.banner}
-        />
+        <View style={styles.banner} />
 
         <Pressable onPress={onPickAvatar} style={styles.avatarWrap} accessibilityLabel="Change profile photo">
           {avatarUri ? (
             <Image source={{ uri: avatarUri }} style={styles.avatarImage} />
           ) : (
-            <View style={[styles.avatarPlaceholder, { backgroundColor: colors.glassBg }]}>
+            <View style={styles.avatarPlaceholder}>
               <Text style={styles.avatarPlaceholderText}>👤</Text>
             </View>
           )}
@@ -104,10 +94,10 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
                 onBlur={commitEdit}
                 autoFocus
                 maxLength={24}
-                style={[styles.nameInput, { color: colors.textPrimary, borderBottomColor: colors.textPrimary }]}
+                style={styles.nameInput}
               />
             ) : (
-              <Text style={[styles.displayName, { color: colors.textPrimary }]} numberOfLines={1}>
+              <Text style={styles.displayName} numberOfLines={1}>
                 {displayName}
               </Text>
             )}
@@ -119,13 +109,13 @@ export const ProfileHeaderCard: React.FC<ProfileHeaderCardProps> = ({
           <View style={styles.statsRow}>
             {stats.map((stat) => (
               <View key={stat.label} style={styles.statColumn}>
-                <View style={[styles.statPill, { backgroundColor: colors.glassBg, borderColor: colors.glassBorder }]}>
+                <View style={styles.statPill}>
                   <Text style={styles.statIcon}>{stat.icon}</Text>
-                  <Text style={[styles.statValue, { color: colors.textPrimary }]} numberOfLines={1}>
+                  <Text style={styles.statValue} numberOfLines={1}>
                     {stat.value}
                   </Text>
                 </View>
-                <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{stat.label}</Text>
+                <Text style={styles.statLabel}>{stat.label}</Text>
               </View>
             ))}
           </View>
@@ -159,7 +149,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   surfaceFallback: {
-    backgroundColor: 'rgba(233, 213, 255, 0.65)',
+    backgroundColor: 'rgba(126, 34, 206, 0.7)',
   },
   innerHighlight: {
     position: 'absolute',
@@ -192,6 +182,7 @@ const styles = StyleSheet.create({
     borderRadius: AVATAR_SIZE / 2,
     borderWidth: 3,
     borderColor: '#FFFFFF',
+    backgroundColor: 'rgba(255,255,255,0.25)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -230,13 +221,19 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.lg,
     fontWeight: '700',
     fontFamily,
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.5)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   nameInput: {
     flexShrink: 1,
     fontSize: fontSizes.lg,
     fontWeight: '700',
     fontFamily,
+    color: '#FFFFFF',
     borderBottomWidth: 1.5,
+    borderBottomColor: '#FFFFFF',
     paddingVertical: 0,
     minWidth: 100,
   },
@@ -260,6 +257,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.round,
     paddingHorizontal: spacing.sm,
     paddingVertical: 6,
+    backgroundColor: 'rgba(255,255,255,0.22)',
+    borderColor: 'rgba(255,255,255,0.4)',
   },
   statIcon: {
     fontSize: fontSizes.sm,
@@ -267,11 +266,19 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: fontSizes.sm,
     fontWeight: '700',
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.5)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   statLabel: {
     fontSize: fontSizes.xs,
     fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 0.4,
+    color: '#FFFFFF',
+    textShadowColor: 'rgba(0,0,0,0.5)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
 });

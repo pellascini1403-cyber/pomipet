@@ -191,7 +191,8 @@ export const HabitsScreen: React.FC = () => {
       <FlatList
         data={categoryHabits}
         keyExtractor={(item) => item.habitId}
-        contentContainerStyle={styles.list}
+        style={styles.list}
+        contentContainerStyle={styles.listContent}
         ListEmptyComponent={<Text style={[styles.empty, { color: colors.textSecondary }]}>{t('habits.empty')}</Text>}
         renderItem={({ item }) => (
           <HabitCard
@@ -236,11 +237,11 @@ const styles = StyleSheet.create({
   },
   segmentWrap: {
     paddingHorizontal: spacing.md,
-    marginBottom: spacing.sm,
+    marginBottom: spacing.md,
   },
   addForm: {
     paddingHorizontal: spacing.md,
-    marginBottom: spacing.sm,
+    marginBottom: spacing.md,
   },
   addRow: {
     flexDirection: 'row',
@@ -280,7 +281,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: spacing.sm,
     paddingHorizontal: spacing.md,
-    marginBottom: spacing.sm,
+    marginBottom: spacing.md,
   },
   toolButton: {
     flex: 1,
@@ -293,8 +294,13 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   list: {
+    flex: 1,
+  },
+  listContent: {
     padding: spacing.md,
+    gap: spacing.md,
     paddingBottom: TAB_BAR_CLEARANCE,
+    flexGrow: 1,
   },
   empty: {
     textAlign: 'center',

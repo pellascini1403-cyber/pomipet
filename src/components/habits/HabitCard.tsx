@@ -303,7 +303,6 @@ export const HabitCard: React.FC<HabitCardProps> = ({ habit, logs, onComplete, o
 const styles = StyleSheet.create({
   shadowWrap: {
     borderRadius: 24,
-    marginBottom: spacing.md,
     shadowColor: '#4C1D95',
     shadowOffset: { width: 0, height: 16 },
     shadowOpacity: 0.2,
