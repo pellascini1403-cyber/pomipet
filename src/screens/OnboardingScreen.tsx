@@ -9,8 +9,9 @@ import { GlassButton } from '../components/common/GlassButton';
 import { PetLottieView } from '../components/pet/PetLottieView';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
-import { PetSpecies } from '../models/types';
+import { Habit, PetSpecies } from '../models/types';
 import { FREE_PET_SPECIES, DEFAULT_PET_SPECIES } from '../constants/pets';
+import { DEFAULT_HABIT_TEMPLATES } from '../constants/defaultHabits';
 import { spacing, fontSizes, radii, fontFamily } from '../theme/styles';
 
 const SPECIES_OPTIONS = FREE_PET_SPECIES.map((p) => ({ value: p.id, label: `${p.emoji} ${p.name}` }));
@@ -23,7 +24,7 @@ export const OnboardingScreen: React.FC = () => {
   const { palette: colors } = useTheme();
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { setPet, setProfile } = useLocalStorage();
+  const { setPet, setProfile, setHabits } = useLocalStorage();
   const [step, setStep] = useState(0);
   const [displayName, setDisplayName] = useState('');
   const [petName, setPetName] = useState('');
@@ -43,9 +44,22 @@ export const OnboardingScreen: React.FC = () => {
 
   const finish = () => {
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'UTC';
+    const userId = generateUserId();
+
+    setHabits((prev) => [
+      ...prev,
+      ...DEFAULT_HABIT_TEMPLATES.map(
+        (template, index): Habit => ({
+          ...template,
+          habitId: `${Date.now()}-${index}`,
+          userId,
+          createdAt: Date.now(),
+        }),
+      ),
+    ]);
 
     setProfile({
-      userId: generateUserId(),
+      userId,
       email: '',
       displayName: displayName.trim() || 'Friend',
       language: i18n.language,

@@ -52,6 +52,16 @@ export interface PetState {
 
 export type HabitIconKey = 'water' | 'reading' | 'workout' | 'meditation' | 'study' | 'timer';
 
+// Which interactive control the habit's progress ring renders:
+// - 'timer': inline play/pause countdown toward goalMinutes.
+// - 'counter': tap-to-increment badge toward goalCount.
+// - 'toggle': single tap marks it done (undoable with a second tap).
+// - 'hold': 1-second press-and-hold gesture marks it done.
+// Absent means 'hold' - the original tap/swipe-to-complete habits created
+// before this field existed keep working unchanged.
+export type HabitMechanic = 'timer' | 'counter' | 'toggle' | 'hold';
+export type HabitCategory = 'focus' | 'wellness' | 'routine';
+
 export interface Habit {
   habitId: string;
   userId: string;
@@ -66,6 +76,12 @@ export interface Habit {
   reminderType: 'time' | 'context';
   reminderValue?: string;
   icon?: HabitIconKey;
+  mechanic?: HabitMechanic;
+  goalMinutes?: number;
+  goalCount?: number;
+  // Drives the Habits screen's Focus/Wellness/Routine filter; absent means
+  // 'routine', matching habits created before this field existed.
+  category?: HabitCategory;
 }
 
 export interface HabitLog {
@@ -75,6 +91,9 @@ export interface HabitLog {
   status: 'done' | 'skipped' | 'started';
   completedAt?: number;
   usedSurvivalMode: boolean;
+  // Running progress toward today's goal for 'counter' (glasses) and
+  // 'timer' (minutes elapsed) mechanics.
+  progressValue?: number;
 }
 
 export interface ShopItem {

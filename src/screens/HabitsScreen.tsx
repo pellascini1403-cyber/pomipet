@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { TopHeader } from '../components/common/TopHeader';
@@ -7,23 +7,34 @@ import { GlassButton } from '../components/common/GlassButton';
 import { HabitCard } from '../components/habits/HabitCard';
 import { StartNowModal } from '../components/habits/StartNowModal';
 import { HabitIconPicker } from '../components/habits/HabitIcon';
+import { CategorySegmentedControl, SegmentOption } from '../components/habits/CategorySegmentedControl';
 import { AICoachModal } from '../components/modals/AICoachModal';
 import { BrainDumpModal } from '../components/modals/BrainDumpModal';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
-import { Habit, HabitIconKey, HabitLog } from '../models/types';
-import { isDoneOn, todayKey } from '../utils/habitStats';
+import { Habit, HabitCategory, HabitIconKey, HabitLog } from '../models/types';
+import { computeStreak, isDoneOn, todayKey } from '../utils/habitStats';
 import { spacing, fontSizes, radii } from '../theme/styles';
 import { TAB_BAR_CLEARANCE } from '../navigation/CustomTabBar';
+
+// Category labels are plain English literals, not i18n keys - this filter
+// and the default habit set behind it are English-only by spec.
+const CATEGORY_OPTIONS: SegmentOption<HabitCategory>[] = [
+  { key: 'focus', label: 'Focus' },
+  { key: 'wellness', label: 'Wellness' },
+  { key: 'routine', label: 'Routine' },
+];
 
 export const HabitsScreen: React.FC = () => {
   const { palette: colors } = useTheme();
   const { t } = useTranslation();
   const { habits, setHabits, habitLogs, setHabitLogs, profile } = useLocalStorage();
   const { rewardHabitCompletion } = usePet();
+  const [activeCategory, setActiveCategory] = useState<HabitCategory>('focus');
   const [newHabitTitle, setNewHabitTitle] = useState('');
   const [newSmallestStep, setNewSmallestStep] = useState('');
+  const [newHabitCategory, setNewHabitCategory] = useState<HabitCategory>('routine');
   const [survivalModeEnabled, setSurvivalModeEnabled] = useState(false);
   const [newHabitIcon, setNewHabitIcon] = useState<HabitIconKey | undefined>();
   const [pendingStartHabit, setPendingStartHabit] = useState<Habit | null>(null);
@@ -31,7 +42,9 @@ export const HabitsScreen: React.FC = () => {
   const [showBrainDump, setShowBrainDump] = useState(false);
 
   const visibleHabits = habits.filter((habit) => habit.active);
+  const categoryHabits = visibleHabits.filter((habit) => (habit.category ?? 'routine') === activeCategory);
   const logsFor = (habitId: string) => habitLogs.filter((log) => log.habitId === habitId);
+  const streak = computeStreak(habitLogs);
 
   const addHabit = () => {
     const trimmed = newHabitTitle.trim();
@@ -47,12 +60,14 @@ export const HabitsScreen: React.FC = () => {
       survivalModeEnabled,
       reminderType: 'time',
       icon: newHabitIcon,
+      category: newHabitCategory,
     };
     setHabits((prev) => [...prev, habit]);
     setNewHabitTitle('');
     setNewSmallestStep('');
     setSurvivalModeEnabled(false);
     setNewHabitIcon(undefined);
+    setNewHabitCategory('routine');
     setPendingStartHabit(habit);
   };
 
@@ -82,9 +97,42 @@ export const HabitsScreen: React.FC = () => {
     });
   };
 
+  // Drives the 'counter' (glasses) and 'timer' (minutes) mechanics: logs
+  // running progress toward today's goal, only rewarding tokens the moment
+  // the goal is actually reached.
+  const setHabitProgress = (habit: Habit, progressValue: number, isDone: boolean) => {
+    const today = todayKey();
+    const already = isDoneOn(logsFor(habit.habitId), today);
+    replaceTodayLog(habit.habitId, {
+      habitId: habit.habitId,
+      date: today,
+      status: isDone ? 'done' : 'started',
+      completedAt: isDone ? Date.now() : undefined,
+      usedSurvivalMode: false,
+      progressValue,
+    });
+    if (isDone && !already) rewardHabitCompletion();
+  };
+
   return (
     <LinearGradient colors={colors.backgroundGradient} style={styles.container}>
-      <TopHeader title={t('habits.title')} />
+      <TopHeader
+        title={t('habits.title')}
+        rightSlot={
+          <View style={styles.streakPill}>
+            <Text style={styles.streakPillText}>🔥 {streak}</Text>
+          </View>
+        }
+      />
+
+      <View style={styles.segmentWrap}>
+        <CategorySegmentedControl options={CATEGORY_OPTIONS} value={activeCategory} onChange={setActiveCategory} />
+      </View>
+
+      <View style={styles.toolsRow}>
+        <GlassButton style={styles.toolButton} title={`🤖 ${t('home.askCoach')}`} onPress={() => setShowCoach(true)} />
+        <GlassButton style={styles.toolButton} title={`🧠 ${t('common.brainDump')}`} onPress={() => setShowBrainDump(true)} />
+      </View>
 
       <View style={styles.addForm}>
         <View style={styles.addRow}>
@@ -111,24 +159,48 @@ export const HabitsScreen: React.FC = () => {
           <HabitIconPicker selected={newHabitIcon} onSelect={setNewHabitIcon} />
         </View>
 
+        <View style={styles.categoryPickerBlock}>
+          <Text style={[styles.iconPickerLabel, { color: colors.textSecondary }]}>Category</Text>
+          <View style={styles.categoryChipRow}>
+            {CATEGORY_OPTIONS.map((option) => (
+              <Pressable
+                key={option.key}
+                onPress={() => setNewHabitCategory(option.key)}
+                style={[
+                  styles.categoryChip,
+                  {
+                    borderColor: colors.glassBorder,
+                    backgroundColor: newHabitCategory === option.key ? colors.accent : 'transparent',
+                  },
+                ]}
+              >
+                <Text style={{ color: newHabitCategory === option.key ? colors.textInverse : colors.textPrimary }}>
+                  {option.label}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+
         <View style={styles.survivalRow}>
           <Text style={{ color: colors.textPrimary }}>{t('habits.survivalMode')}</Text>
           <Switch value={survivalModeEnabled} onValueChange={setSurvivalModeEnabled} />
         </View>
       </View>
 
-      <View style={styles.toolsRow}>
-        <GlassButton style={styles.toolButton} title={`🤖 ${t('home.askCoach')}`} onPress={() => setShowCoach(true)} />
-        <GlassButton style={styles.toolButton} title={`🧠 ${t('common.brainDump')}`} onPress={() => setShowBrainDump(true)} />
-      </View>
-
       <FlatList
-        data={visibleHabits}
+        data={categoryHabits}
         keyExtractor={(item) => item.habitId}
         contentContainerStyle={styles.list}
         ListEmptyComponent={<Text style={[styles.empty, { color: colors.textSecondary }]}>{t('habits.empty')}</Text>}
         renderItem={({ item }) => (
-          <HabitCard habit={item} logs={logsFor(item.habitId)} onComplete={completeHabit} onSkip={skipHabit} />
+          <HabitCard
+            habit={item}
+            logs={logsFor(item.habitId)}
+            onComplete={completeHabit}
+            onSkip={skipHabit}
+            onSetProgress={setHabitProgress}
+          />
         )}
       />
 
@@ -151,6 +223,21 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  streakPill: {
+    borderRadius: radii.round,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 5,
+    backgroundColor: '#D9F0DE',
+  },
+  streakPillText: {
+    fontSize: fontSizes.sm,
+    fontWeight: '700',
+    color: '#5C4530',
+  },
+  segmentWrap: {
+    paddingHorizontal: spacing.md,
+    marginBottom: spacing.sm,
+  },
   addForm: {
     paddingHorizontal: spacing.md,
     marginBottom: spacing.sm,
@@ -169,6 +256,19 @@ const styles = StyleSheet.create({
   iconPickerLabel: {
     fontSize: fontSizes.sm,
     marginBottom: spacing.xs,
+  },
+  categoryPickerBlock: {
+    marginBottom: spacing.sm,
+  },
+  categoryChipRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  categoryChip: {
+    borderWidth: 1,
+    borderRadius: radii.round,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
   },
   survivalRow: {
     flexDirection: 'row',
