@@ -296,6 +296,7 @@ export const ShopScreen: React.FC = () => {
             tint="pink"
             onPress={alreadyClaimedToday ? undefined : () => claimDailyReward()}
             style={styles.dailyGlow}
+            compact
           />
         ) : (
           <View style={styles.grid}>

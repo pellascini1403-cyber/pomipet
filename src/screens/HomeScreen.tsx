@@ -7,15 +7,12 @@ import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GlassCard } from '../components/common/GlassCard';
-import { GlassButton } from '../components/common/GlassButton';
 import { GlowCard } from '../components/common/GlowCard';
 import { HabitIcon } from '../components/habits/HabitIcon';
 import { PetStageCard } from '../components/pet/PetStageCard';
 import { SCENE_IDS, SceneId } from '../components/pet/BackgroundScene';
 import { usePetAnimState } from '../hooks/usePetAnimState';
 import { FocusTimerModal } from '../components/focus/FocusTimerModal';
-import { AICoachModal } from '../components/modals/AICoachModal';
-import { BrainDumpModal } from '../components/modals/BrainDumpModal';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
@@ -55,8 +52,6 @@ export const HomeScreen: React.FC = () => {
   const animState = usePetAnimState(pet);
   const [now, setNow] = useState(() => Date.now());
   const [showFocus, setShowFocus] = useState(false);
-  const [showCoach, setShowCoach] = useState(false);
-  const [showBrainDump, setShowBrainDump] = useState(false);
   const [oneMinHabitId, setOneMinHabitId] = useState<string | undefined>();
   const [focusDuration, setFocusDuration] = useState(25);
 
@@ -209,17 +204,10 @@ export const HomeScreen: React.FC = () => {
               </>
             )}
           </GlassCard>
-
-          <View style={styles.actions}>
-            <GlassButton title={`🤖 ${t('home.askCoach')}`} onPress={() => setShowCoach(true)} style={styles.actionButton} />
-            <GlassButton title={`🧠 ${t('common.brainDump')}`} onPress={() => setShowBrainDump(true)} style={styles.actionButton} />
-          </View>
         </View>
       </ScrollView>
 
       <FocusTimerModal visible={showFocus} durationMinutes={focusDuration} onClose={() => setShowFocus(false)} />
-      <AICoachModal visible={showCoach} onClose={() => setShowCoach(false)} />
-      <BrainDumpModal visible={showBrainDump} onClose={() => setShowBrainDump(false)} />
       <FocusTimerModal
         visible={Boolean(oneMinHabitId)}
         durationMinutes={1}
@@ -339,11 +327,5 @@ const styles = StyleSheet.create({
   taskProgressText: {
     fontSize: fontSizes.sm,
     textAlign: 'center',
-  },
-  actions: {
-    gap: spacing.sm,
-  },
-  actionButton: {
-    width: '100%',
   },
 });

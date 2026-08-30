@@ -23,6 +23,10 @@ interface GlowCardProps {
   tint: GlowTint;
   onPress?: () => void;
   style?: ViewStyle;
+  // Single-row layout with a much shorter minHeight, for banners that sit
+  // alongside other controls (e.g. Store's daily-reward strip) rather than
+  // standing alone as a featured card.
+  compact?: boolean;
 }
 
 let gradientIdCounter = 0;
@@ -33,7 +37,7 @@ let gradientIdCounter = 0;
 // for the app's few genuine standout surfaces (a primary CTA, a featured
 // banner) - most buttons and cards keep the plain frosted GlassCard/
 // GlassButton look; this is deliberately not a blanket replacement.
-export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint, onPress, style }) => {
+export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint, onPress, style, compact }) => {
   const { reduceEffects } = useAccessibility();
   const colors = TINTS[tint];
   const gradientId = React.useMemo(() => `glow-gradient-${gradientIdCounter++}`, []);
@@ -41,11 +45,11 @@ export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint,
   const content = (
     <View style={[styles.glowWrap, { shadowColor: colors.glow }, style]}>
       {reduceEffects ? (
-        <View style={[styles.surface, styles.solidFallback, { backgroundColor: colors.edge }]}>
-          <CardBody icon={icon} title={title} subtitle={subtitle} />
+        <View style={[styles.surface, compact ? styles.surfaceCompact : styles.solidFallback, { backgroundColor: colors.edge }]}>
+          <CardBody icon={icon} title={title} subtitle={subtitle} compact={compact} />
         </View>
       ) : (
-        <BlurView intensity={50} tint="light" style={styles.surface}>
+        <BlurView intensity={50} tint="light" style={[styles.surface, compact && styles.surfaceCompact]}>
           <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
             <Defs>
               <RadialGradient id={gradientId} cx="28%" cy="22%" r="85%">
@@ -56,7 +60,7 @@ export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint,
             <Rect width="100%" height="100%" fill={`url(#${gradientId})`} />
           </Svg>
           <View style={styles.borderHighlight} pointerEvents="none" />
-          <CardBody icon={icon} title={title} subtitle={subtitle} />
+          <CardBody icon={icon} title={title} subtitle={subtitle} compact={compact} />
         </BlurView>
       )}
     </View>
@@ -71,12 +75,17 @@ export const GlowCard: React.FC<GlowCardProps> = ({ icon, title, subtitle, tint,
   );
 };
 
-const CardBody: React.FC<{ icon: string; title: string; subtitle?: string }> = ({ icon, title, subtitle }) => (
-  <View style={styles.content}>
-    <View style={styles.iconPill}>
+const CardBody: React.FC<{ icon: string; title: string; subtitle?: string; compact?: boolean }> = ({
+  icon,
+  title,
+  subtitle,
+  compact,
+}) => (
+  <View style={[styles.content, compact && styles.contentCompact]}>
+    <View style={[styles.iconPill, compact && styles.iconPillCompact]}>
       <Text style={styles.iconText}>{icon}</Text>
     </View>
-    <View style={styles.textBlock}>
+    <View style={[styles.textBlock, compact && styles.textBlockCompact]}>
       <Text style={styles.title} numberOfLines={1}>
         {title}
       </Text>
@@ -106,6 +115,9 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     minHeight: 120,
   },
+  surfaceCompact: {
+    minHeight: 64,
+  },
   solidFallback: {
     minHeight: 120,
   },
@@ -126,6 +138,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: 16,
   },
+  contentCompact: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    padding: 12,
+    gap: 12,
+  },
   iconPill: {
     width: 42,
     height: 42,
@@ -137,11 +156,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'flex-start',
   },
+  iconPillCompact: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignSelf: 'center',
+  },
   iconText: {
     fontSize: 20,
   },
   textBlock: {
     marginTop: 12,
+  },
+  textBlockCompact: {
+    flex: 1,
+    marginTop: 0,
   },
   title: {
     fontSize: 16,

@@ -84,7 +84,9 @@ const BAR_BOTTOM_OFFSET = 28;
 
 // Screens must pad their scrollable content by at least this much - a custom
 // tabBar isn't auto-inset by react-navigation the way the built-in one is.
-export const TAB_BAR_CLEARANCE = BAR_HEIGHT + BAR_BOTTOM_OFFSET + 16;
+// Generous on purpose (bar height + its bottom offset + extra breathing room)
+// so the last bit of content never feels cramped against the floating pill.
+export const TAB_BAR_CLEARANCE = 120;
 
 const styles = StyleSheet.create({
   wrapper: {

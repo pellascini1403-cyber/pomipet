@@ -7,6 +7,8 @@ import { GlassButton } from '../components/common/GlassButton';
 import { HabitCard } from '../components/habits/HabitCard';
 import { StartNowModal } from '../components/habits/StartNowModal';
 import { HabitIconPicker } from '../components/habits/HabitIcon';
+import { AICoachModal } from '../components/modals/AICoachModal';
+import { BrainDumpModal } from '../components/modals/BrainDumpModal';
 import { useTheme } from '../context/ThemeContext';
 import { useLocalStorage } from '../context/LocalStorageContext';
 import { usePet } from '../context/PetContext';
@@ -25,6 +27,8 @@ export const HabitsScreen: React.FC = () => {
   const [survivalModeEnabled, setSurvivalModeEnabled] = useState(false);
   const [newHabitIcon, setNewHabitIcon] = useState<HabitIconKey | undefined>();
   const [pendingStartHabit, setPendingStartHabit] = useState<Habit | null>(null);
+  const [showCoach, setShowCoach] = useState(false);
+  const [showBrainDump, setShowBrainDump] = useState(false);
 
   const visibleHabits = habits.filter((habit) => habit.active);
   const logsFor = (habitId: string) => habitLogs.filter((log) => log.habitId === habitId);
@@ -113,6 +117,11 @@ export const HabitsScreen: React.FC = () => {
         </View>
       </View>
 
+      <View style={styles.toolsRow}>
+        <GlassButton style={styles.toolButton} title={`🤖 ${t('home.askCoach')}`} onPress={() => setShowCoach(true)} />
+        <GlassButton style={styles.toolButton} title={`🧠 ${t('common.brainDump')}`} onPress={() => setShowBrainDump(true)} />
+      </View>
+
       <FlatList
         data={visibleHabits}
         keyExtractor={(item) => item.habitId}
@@ -131,6 +140,9 @@ export const HabitsScreen: React.FC = () => {
           if (pendingStartHabit) completeHabit(pendingStartHabit, true);
         }}
       />
+
+      <AICoachModal visible={showCoach} onClose={() => setShowCoach(false)} />
+      <BrainDumpModal visible={showBrainDump} onClose={() => setShowBrainDump(false)} />
     </LinearGradient>
   );
 };
@@ -163,6 +175,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.xs,
+  },
+  toolsRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    marginBottom: spacing.sm,
+  },
+  toolButton: {
+    flex: 1,
   },
   input: {
     flex: 1,
