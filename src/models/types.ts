@@ -9,6 +9,7 @@ export interface UserProfile {
   language: string;
   timezone: string;
   locationEnabled: boolean;
+  notificationsEnabled: boolean;
   createdAt: number;
   tokens: number;
   // Premium currency: earned via mocked gem-bundle IAP in the Store, spent

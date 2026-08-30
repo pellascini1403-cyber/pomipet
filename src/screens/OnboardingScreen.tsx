@@ -51,6 +51,7 @@ export const OnboardingScreen: React.FC = () => {
       language: i18n.language,
       timezone,
       locationEnabled,
+      notificationsEnabled: false,
       createdAt: Date.now(),
       tokens: 20,
       gems: 0,
